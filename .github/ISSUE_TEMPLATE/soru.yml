@@ -1,0 +1,11 @@
+name: Soru
+description: Yöntem, protokol ya da sonuçlar hakkında soru
+labels: ["soru"]
+body:
+  - type: textarea
+    id: soru
+    attributes:
+      label: Soru
+      description: İlgili makale bölümünü ya da dosyayı belirtirseniz yanıtlamak kolaylaşır.
+    validations:
+      required: true

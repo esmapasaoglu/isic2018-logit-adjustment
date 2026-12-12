@@ -1,0 +1,12 @@
+# Eğitim ve test ortamı (Google Colab, Tesla T4, Python 3.12, CUDA 13.0).
+# Tam kilit dosyası: deney/env/requirements-colab.lock
+# CUDA tekerlekleri için:  pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu130
+torch==2.14.1
+torchvision==0.29.1
+timm==1.0.31
+numpy==2.4.6
+pandas==2.2.3
+scipy==1.16.3
+scikit-learn==1.6.1
+pillow==11.3.0
+tqdm==4.67.3

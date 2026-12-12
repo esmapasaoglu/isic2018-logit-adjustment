@@ -1,0 +1,38 @@
+name: Tekrar üretim sorunu
+description: Bir sonucu yeniden üretirken karşılaşılan fark ya da hata
+labels: ["tekrar-üretim"]
+body:
+  - type: dropdown
+    id: duzey
+    attributes:
+      label: Düzey
+      description: docs/TEKRAR-URETIM.md'deki düzey
+      options:
+        - "A · kayıtlı tahminlerden istatistik"
+        - "B · yayımlanan ağırlıklardan test tahmini"
+        - "C · bütün deney"
+        - "Makale derleme"
+    validations:
+      required: true
+  - type: textarea
+    id: komut
+    attributes:
+      label: Çalıştırılan komut
+      render: bash
+    validations:
+      required: true
+  - type: textarea
+    id: beklenen
+    attributes:
+      label: Beklenen ve gözlenen sonuç
+      description: Mümkünse ilgili çıktı satırlarını ya da sayıları ekleyin.
+    validations:
+      required: true
+  - type: textarea
+    id: ortam
+    attributes:
+      label: Ortam
+      description: İşletim sistemi, Python, torch / timm / scipy sürümleri, GPU
+      placeholder: "Ubuntu 24.04, Python 3.12, torch 2.14.1+cu130, timm 1.0.31, Tesla T4"
+    validations:
+      required: true

@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "Bu yazılımı ya da sonuçlarını kullanırsanız lütfen aşağıdaki makaleye atıf yapın."
+title: "isic2018-logit-adjustment: ISIC 2018'de dengeli doğruluk kazancının ayrıştırılması"
+type: software
+version: 1.0.0
+date-released: 2026-12-12
+license: MIT
+repository-code: "https://github.com/esmapasaoglu/isic2018-logit-adjustment"
+keywords:
+  - dermoscopy
+  - skin lesion classification
+  - class imbalance
+  - logit adjustment
+  - ISIC 2018
+  - pre-registration
+authors:
+  - family-names: Paşaoğlu
+    given-names: Esmanur
+    orcid: "https://orcid.org/0009-0003-4251-3576"
+    affiliation: "OSTİM Teknik Üniversitesi"
+  - family-names: Yoncacı
+    given-names: İlker
+    orcid: "https://orcid.org/0009-0005-4263-9632"
+    affiliation: "OSTİM Teknik Üniversitesi"
+preferred-citation:
+  type: article
+  title: "ISIC 2018'de Dengeli Doğruluk Kazancının Ayrıştırılması: Eğitim-Zamanı ve Eğitimsiz Logit Ayarının Eşleştirilmiş Karşılaştırması"
+  status: submitted
+  year: 2026
+  authors:
+    - family-names: Paşaoğlu
+      given-names: Esmanur
+      orcid: "https://orcid.org/0009-0003-4251-3576"
+    - family-names: Yoncacı
+      given-names: İlker
+      orcid: "https://orcid.org/0009-0005-4263-9632"

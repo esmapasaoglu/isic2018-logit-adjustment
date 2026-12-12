@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kod:
+    name: Kod bütünlüğü
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Bütün Python dosyaları derleniyor mu
+        run: python -m compileall -q deney/scripts deney/varyantlar tools paper/figures/scripts assets
+      - name: JSON / JSONL dosyaları geçerli mi
+        run: |
+          python - <<'EOF'
+          import json, pathlib, sys
+          bad = 0
+          for p in pathlib.Path(".").rglob("*.json"):
+              try:
+                  json.loads(p.read_text(encoding="utf-8"))
+              except Exception as e:
+                  print(f"GEÇERSİZ: {p}: {e}"); bad += 1
+          for p in pathlib.Path("deney/kuyruk").glob("*.jsonl"):
+              for i, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+                  if line.strip():
+                      try:
+                          json.loads(line)
+                      except Exception as e:
+                          print(f"GEÇERSİZ: {p}:{i}: {e}"); bad += 1
+          print("geçersiz dosya:", bad); sys.exit(1 if bad else 0)
+          EOF
+
+  sonuclar:
+    name: Test istatistiklerinin yeniden üretimi
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Bağımlılıklar
+        run: pip install numpy==2.4.6 pandas==2.2.3 scipy==1.16.3 scikit-learn==1.6.1
+      - name: K5 test analizi (30 kayıtlı test koşumundan)
+        working-directory: deney
+        run: python scripts/k5_test_analiz.py --mod test --cikti "$RUNNER_TEMP/k5-test"
+      - name: Kayıtlı sonuçlarla karşılaştır
+        working-directory: deney
+        run: python ../tools/sonuc_dogrula.py --beklenen sonuclar/k5-test --uretilen "$RUNNER_TEMP/k5-test"
+
+  makale:
+    name: Makale derleme
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: wtfjoke/setup-tectonic@v3
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: tectonic
+        working-directory: paper
+        run: tectonic --keep-logs main.tex
+      - name: Taşma ve tanımsız referans denetimi
+        working-directory: paper
+        run: |
+          if grep -E "Overfull \\\\hbox|undefined references|Citation .* undefined|Reference .* undefined" main.log; then
+            echo "::error::main.log taşma ya da tanımsız referans içeriyor"; exit 1
+          fi
+          echo "Overfull 0, tanımsız referans 0"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: makale-pdf
+          path: paper/main.pdf
