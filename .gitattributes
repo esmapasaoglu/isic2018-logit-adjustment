@@ -1,0 +1,18 @@
+# Repo dosyaları LF ile tutulur.
+* text=auto eol=lf
+*.sh  text eol=lf
+
+# deney/ bayt bayt korunur: ön-kayıt belgelerinin, bölmelerin ve tahminlerin SHA256 özetleri
+# (ör. test.csv, k5-protokol.md) kayıtlıdır ve satır sonu normalleştirmesi bunları bozar.
+deney/** -text
+
+*.pdf binary
+*.png binary
+
+# GitHub dil istatistikleri
+*.ipynb linguist-documentation
+deney/runs/** linguist-generated
+deney/sonuclar/** linguist-generated
+paper/sn-jnl.cls linguist-vendored
+paper/*.bst linguist-vendored
+paper/bst/** linguist-vendored

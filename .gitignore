@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv*/
+env/.venv*/
+*.egg-info/
+
+# Veri ve büyük çıktılar (ISIC 2018 yeniden dağıtılmaz; bkz. docs/VERI.md)
+deney/data/raw/
+deney/data/isic2018/
+deney/data/onbellek_*/
+deney/data/hf_cache/
+*.zip
+
+# Model ağırlıkları (GitHub Release v1.0.0 ekinde)
+*.pt
+*.pth
+*.ckpt
+
+# Koşum sarmalayıcısının geçici dosyaları
+heartbeat*
+*.pid
+pid
+
+# LaTeX ara dosyaları
+paper/*.aux
+paper/*.log
+paper/*.blg
+paper/*.bbl
+paper/*.out
+paper/*.synctex.gz
+paper/_readme_*
+
+# İşletim sistemi / editör
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
