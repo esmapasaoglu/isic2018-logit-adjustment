@@ -1,0 +1,28 @@
+# 2026-12-01T16:12:47 $ C:/Users/1esma/.venvs/isic34-rakip/Scripts/python.exe scripts/rakip_kos.py --veri-kok data/isic2018 --onbellek data/onbellek_256 --splits data/splits --run-dir 'C:\Users\1esma\Downloads\yzmakaleuretimskill1\yzmakaleuretimskill\deney_workspace\3-4-isic2018-dengesizlik\runs\20261201-161247_yerel-cpu-duman_s0' --seed 0 --asama 1 --epoch 2 --max-ornek 200 --max-val 150 --cihaz cpu --workers 2
+[rakip] 2026-12-01T16:12:57 cihaz=cpu / AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD (8 cekirdek) amp=False torch=2.15.0+cpu timm=1.0.31
+[rakip] train 205/8511  val 156/1504  resmi_val 193  sinif(train)={'MEL': 22, 'NV': 134, 'BCC': 10, 'AKIEC': 7, 'BKL': 22, 'DF': 5, 'VASC': 5}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\1esma\.venvs\isic34-rakip\Lib\site-packages\huggingface_hub\file_download.py:150: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\1esma\Downloads\yzmakaleuretimskill1\yzmakaleuretimskill\deney_workspace\3-4-isic2018-dengesizlik\data\hf_cache\hub. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+C:\Users\1esma\.venvs\isic34-rakip\Lib\site-packages\huggingface_hub\file_download.py:150: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\1esma\Downloads\yzmakaleuretimskill1\yzmakaleuretimskill\deney_workspace\3-4-isic2018-dengesizlik\data\hf_cache\hub\models--timm--efficientnet_b0.ra_in1k. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+[rakip] egitim donusumu: Compose(
+    RandomResizedCropAndInterpolation(size=(224, 224), scale=(0.08, 1.0), ratio=(0.75, 1.3333), interpolation=bicubic)
+    RandomHorizontalFlip(p=0.5)
+    RandomVerticalFlip(p=0.5)
+    ColorJitter(brightness=(0.8, 1.2), contrast=(0.8, 1.2), saturation=(0.8, 1.2), hue=None)
+    MaybeToTensor()
+    Normalize(mean=tensor([0.4850, 0.4560, 0.4060]), std=tensor([0.2290, 0.2240, 0.2250]))
+)
+[rakip] degerlendirme donusumu: Compose(
+    Resize(size=(224, 224), interpolation=bicubic, max_size=None, antialias=True)
+    CenterCrop(size=(224, 224))
+    MaybeToTensor()
+    Normalize(mean=tensor([0.4850, 0.4560, 0.4060]), std=tensor([0.2290, 0.2240, 0.2250]))
+)
+[rakip] onbellek: data/onbellek_256 kisa_kenar=256 boyut=[341, 256]
+[rakip] epoch 1/2 lr=1.00e-04 train_loss=3.7246 val_bacc=0.1500 val_auc=0.5295 val_acc=0.2885 resmi_val_bacc=0.0771 (91.8s)
+[rakip] epoch 2/2 lr=1.00e-04 train_loss=2.7535 val_bacc=0.1675 val_auc=0.5957 val_acc=0.4744 resmi_val_bacc=0.1345 (62.2s)
+[rakip] BITTI en_iyi_epoch=2 val_bacc=0.1675 val_auc_makro=0.5957 sure=154.0s → C:\Users\1esma\Downloads\yzmakaleuretimskill1\yzmakaleuretimskill\deney_workspace\3-4-isic2018-dengesizlik\runs\20261201-161247_yerel-cpu-duman_s0\metrics.json

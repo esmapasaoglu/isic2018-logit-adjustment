@@ -1,0 +1,26 @@
+{
+ "zaman": "2026-12-04T08:45:47",
+ "mod": "prova",
+ "B": 10000,
+ "tohum": 20261203,
+ "parca": 500,
+ "tabaka": "gercek sinif (sinif sayilari sabit)",
+ "n_goruntu": 1504,
+ "kosum_sayisi": 29,
+ "numpy": "2.5.4",
+ "betik_sha256": "1f5cbc0aa2a6d8d4c9b2f68cbeab26b183cf1ed828a9bc16853bf149206517b9",
+ "bayraklar": {
+  "R1": "PROVA: degerlendirilmedi",
+  "R2": [],
+  "R3": [],
+  "R4": [],
+  "R6": [],
+  "hijyen": [],
+  "ikinci_acilis": []
+ },
+ "spearman_resmi_val_vs": {
+  "rho": 0.9523809523809524,
+  "p": 0.000260400024387251,
+  "n_kol": 8
+ }
+}

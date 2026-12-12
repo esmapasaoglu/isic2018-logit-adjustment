@@ -1,0 +1,43 @@
+[GECTI] K0 kayit+argparse+kopya yok: H05 modulu ortak=True; H01 ortak=True; ARTIRMALAR=['geo_randaug_m9', 'standart']; deg./standart donusum import sonrasi orijinal=True; yasak desen: yok
+[GECTI] K0b rakip_kos / onbellek_olustur / H01 / H05 kosuculari degismedi (tur2 paketi sha256): {'scripts/rakip_kos.py': True, 'scripts/onbellek_olustur.py': True, 'varyantlar/h01-la-kayip/kos.py': True, 'varyantlar/h05-cozunurluk-384/kos.py': True}
+[GECTI] K1a H07 rakip_kos cosine kancasi (kaynak): CosineLRScheduler(t_initial=epoch, warmup_t=isinma_epoch, warmup_lr_init=lr_min=0.01 lr); lr epoch basinda okunur, step(ep) epoch sonunda
+[GECTI] K1b H07 cizelge benzetimi = formul = kart plasebo degerleri: {20: {1: '1.000e-04', 2: '9.939e-05', 10: '5.824e-05', 20: '1.609e-06'}, 2: ['1.000e-04', '5.050e-05'], 3: ['1.000e-04', '7.525e-05', '2.575e-05']}
+[GECTI] K1c H07 lr plasebo denetimi: cosine gecmisi kabul=True; sabit-lr gecmisi reddedildi=True
+[GECTI] K1d H07 tek fark zamanlayici; tf_egitim/tf_deger = H05: arguman farki={'zamanlayici': ('sabit', 'cosine')}; egitim esit=True; degerlendirme esit=True
+[h08] egitim hatti: ['RandomResizedCropAndInterpolation', 'RandomHorizontalFlip', 'RandomVerticalFlip', 'RandAugment', 'ColorJitter', 'MaybeToTensor', 'Normalize']
+[h08] RandAugment n=2 m=9 mstd=0.5 p=0.5 islemler=['Rotate', 'ShearX', 'ShearY', 'TranslateXRel', 'TranslateYRel'] aa_params={'translate_const': 172, 'img_mean': (124, 116, 104), 'interpolation': 'BICUBIC'}
+[h08] ColorJitter korundu: ColorJitter(brightness=(0.8, 1.2), contrast=(0.8, 1.2), saturation=(0.8, 1.2), hue=None)
+[GECTI] K2a H08 hat sirasi + ColorJitter korundu: ['RandomResizedCropAndInterpolation', 'RandomHorizontalFlip', 'RandomVerticalFlip', 'RandAugment', 'ColorJitter', 'MaybeToTensor', 'Normalize']; CJ=ColorJitter(brightness=(0.8, 1.2), contrast=(0.8, 1.2), saturation=(0.8, 1.2), hue=None)
+[GECTI] K2b H08 ebeveyn_hatti (AA=None) = rakip artirma_standart (384): dizge esit=True; ayni tohumla 4 goruntu (val ilk 4 (onbellek_384)) tensor bit-bit esit=True
+[GECTI] K2c H08 RandAugment disindaki ogeler H05 hattiyla ayni: 6 oge karsilastirildi
+[GECTI] K2d H08 islem listesi yalniz geometrik (renk islemi yok): n=2 m=9 mstd=0.5 p=0.5 agirlik=None islemler=['Rotate', 'ShearX', 'ShearY', 'TranslateXRel', 'TranslateYRel']; fotometrik=yok
+[GECTI] K2e H08 islem parametreleri = timm'in kendi rand-m9-mstd0.5-inc1 RA'si (ayni adli islemler): hparams={'translate_const': 172, 'img_mean': (124, 116, 104), 'interpolation': 'BICUBIC', 'magnitude_std': 0.5}; kwargs={'fillcolor': (124, 116, 104), 'resample': 'BICUBIC'}; farkli: yok
+[GECTI] K2f H08 tf_deger = H05: degerlendirme dizgesi bit-bit ayni (yalniz train hatti degisir)
+[GECTI] K2g H08 seed bagliligi + degisiklik etkin (R5): ayni seed ayni=True, s0!=s1=True, H08!=H05 (ayni seed)=True
+[GECTI] K2h H08 tek fark aug: arguman farki={'aug': ('standart', 'geo_randaug_m9')}
+[h01] kayip: CE(z + 1.0*log pi, y)  pi(train)={'MEL': 0.11103, 'NV': 0.6696, 'BCC': 0.05123, 'AKIEC': 0.03266, 'BKL': 0.10974, 'DF': 0.01151, 'VASC': 0.01422}
+[GECTI] K2i la_tau1 log pi = H05 s0 kayip_meta: max |fark| = 1.54e-07; n_train 8511 vs 8511
+[GECTI] K3a A(a) tek fark: H01'e gore onbellek, H05'e gore img: vs H01 {'onbellek': ('C:\\Users\\1esma\\Downloads\\yzmakaleuretimskill1\\yzmakaleuretimskill\\deney_workspace\\3-4-isic2018-dengesizlik\\data\\onbellek_256', 'C:\\Users\\1esma\\Downloads\\yzmakaleuretimskill1\\yzmakaleuretimskill\\deney_workspace\\3-4-isic2018-dengesizlik\\data\\onbellek_384')}; vs H05 {'img': (384, 224)}
+[GECTI] K3b A(a) egitim/degerlendirme dizgeleri = H01 (224) = H05 (384->224): girdi boyutu 224
+[h05] onbellek denetimi GECTI: C:\Users\1esma\Downloads\yzmakaleuretimskill1\yzmakaleuretimskill\deney_workspace\3-4-isic2018-dengesizlik\data\onbellek_384 kisa_kenar=384 boyut=[512, 384] split_sha256={'train.csv': '0d5c2a689617', 'val.csv': '686b131ab85f', 'resmi_val.csv': '74b384aeef5c'}
+[GECTI] K3c A(a) onbellek korumasi (384 zorunlu): 256 reddedildi=True; 384 kabul=True
+[GECTI] K3d A(a) onbellek_384 meta = onbellek_256 (split sha256, n, interpolasyon): 384: kisa=384 boyut=[512, 384] n=10208; split esit=True
+[GECTI] K4a tur3: tek fark kartin argumani; A(a) = H01 + onbellek_384 + img 224 = H05 (img 224); ref kolu = tur2 H05: 20 satir; kollar={'h05-abl-a-onbellek384-img224-duman': 1, 'h07-cosine-lr-duman': 1, 'h08-geometrik-ra-duman': 1, 'ebeveyn-h05-onucus': 2, 'h05-abl-a-onbellek384-img224-onucus': 2, 'h07-cosine-lr-onucus': 2, 'h08-geometrik-ra-onucus': 2, 'h05-abl-a-onbellek384-img224': 3, 'h07-cosine-lr': 3, 'h08-geometrik-ra': 3}; tam sira A(a)->H07->H08=True
+[GECTI] K4b tur3b: H05/H01 s3,s4 = tur2/tur1 tam satiri, yalniz --seed: [('h05-cozunurluk-384', '3'), ('h05-cozunurluk-384', '4'), ('h01-la-kayip', '3'), ('h01-la-kayip', '4')]
+[GECTI] K4c kuyruk/tur3.jsonl = plan (Colab yollari): 20 satir
+[GECTI] K4c kuyruk/tur3b.jsonl = plan (Colab yollari): 4 satir
+[GECTI] K4d ebeveyn kosumlari damgali rc=0: 12 ebeveyn id
+[GECTI] K5 plasebo/ikinci-degisken/yanlis-onbellek korumalari: h07 --zamanlayici yok: reddedildi; h07 --isinma-epoch 1: reddedildi; h07 --img yok (H05 denetimi): reddedildi; h07 onbellek_256: reddedildi; h08 --aug yok: reddedildi; h08 --img yok: reddedildi; h08 + cosine: reddedildi; h08 onbellek_256: reddedildi; abl-a --img 384: reddedildi; abl-a --img yok: reddedildi; abl-a onbellek_256: reddedildi; abl-a + cosine: reddedildi
+[GECTI] K6 tur3 zaman damgasi kart < beklenti < kuyruk: kart 1796249829 < beklenti 1796250308 < kuyruk 1796250368 (fark 479s / 60s)
+[GECTI] K6 tur3b zaman damgasi kart < beklenti < kuyruk: kart 1796249829 < beklenti 1796250308 < kuyruk 1796250369 (fark 479s / 61s)
+
+[tur3-birim] 27/27 GECTI
+rc=0
+--- yerel CPU duman log denetimi ---
+[GECTI] LOG 20261203-012622_h05-abl-a-onbellek384-img224-yerel-duman_s0: varyant=h05-abl-a-onbellek384-img224-yerel-duman val_bacc=0.09361702127659575 param=4016515 ob=384 img=224 lr=['1.000e-04', '1.000e-04']..['1.000e-04'] egitim_sure_sn=80.5
+[GECTI] LOG 20261203-012755_h07-cosine-lr-yerel-duman_s0: varyant=h07-cosine-lr-yerel-duman val_bacc=0.0844984802431611 param=4016515 ob=384 img=384 lr=['1.000e-04', '5.050e-05']..['5.050e-05'] egitim_sure_sn=216.1
+[GECTI] LOG 20261203-013146_h08-geometrik-ra-yerel-duman_s0: varyant=h08-geometrik-ra-yerel-duman val_bacc=0.04680851063829788 param=4016515 ob=384 img=384 lr=['1.000e-04', '1.000e-04']..['1.000e-04'] egitim_sure_sn=201.0
+[GECTI] LOG 20261202-182722_h05-cozunurluk-384-yerel-duman_s0: varyant=h05-cozunurluk-384-yerel-duman val_bacc=0.08753799392097264 param=4016515 ob=384 img=384 lr=['1.000e-04', '1.000e-04']..['1.000e-04'] egitim_sure_sn=244.2
+
+[tur3-birim] 4/4 GECTI
+rc=0

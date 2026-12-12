@@ -1,0 +1,57 @@
+# 2026-12-02T21:19:15 $ python varyantlar/h06-renk-sog/kos.py --veri-kok /content/isic34/data/isic2018 --splits data/splits --run-dir /content/isic34/WS/runs/20261202-211914_h06-renk-sog_s2 --seed 2 --asama 3 --epoch 20 --onbellek /content/isic34/data/onbellek_256 --cihaz cuda --workers 2 --loss la_tau1 --aug standart_sog
+[h06] Shades of Gray p=6: egitim + degerlendirme hattinin ilk ogesi; degerlendirme yamasi etkin (rakip_kos.degerlendirme_donusumu -> degerlendirme_sog)
+[h06] SoG saglik ISIC_0024307: kanal ort once=[216.4, 124.3, 130.6] sonra=[165.9, 159.1, 157.5]
+[h06] SoG saglik ISIC_0024311: kanal ort once=[228.6, 137.8, 143.1] sonra=[181.2, 169.2, 165.6]
+[h06] SoG saglik ISIC_0024324: kanal ort once=[166.6, 142.8, 162.7] sonra=[159.7, 157.9, 155.8]
+[h06] SoG saglik ISIC_0024338: kanal ort once=[183.9, 146.2, 147.3] sonra=[161.1, 159.8, 158.9]
+[h06] SoG saglik ISIC_0024348: kanal ort once=[200.9, 113.1, 103.0] sonra=[148.2, 143.4, 140.1]
+[h06] SoG saglik ISIC_0024353: kanal ort once=[226.6, 138.8, 139.8] sonra=[177.3, 169.5, 167.6]
+[h06] SoG saglik ISIC_0024354: kanal ort once=[238.4, 156.5, 165.7] sonra=[192.1, 189.0, 188.2]
+[h06] SoG saglik ISIC_0024360: kanal ort once=[180.4, 146.8, 156.8] sonra=[163.7, 162.0, 159.7]
+[h06] SoG saglik ozet: kanal-arasi (max-min) ort once=68.2 sonra=7.0 (gri-dunya yonu: sonra < once beklenir)
+[rakip] 2026-12-02T21:19:20 cihaz=cuda:0 / Tesla T4 amp=True torch=2.14.1+cu130 timm=1.0.31
+[rakip] train 8511/8511  val 1504/1504  resmi_val 193  sinif(train)={'MEL': 945, 'NV': 5699, 'BCC': 436, 'AKIEC': 278, 'BKL': 934, 'DF': 98, 'VASC': 121}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[rakip] egitim donusumu: Compose(
+    ShadesOfGray(p=6)
+    Compose(
+    RandomResizedCropAndInterpolation(size=(224, 224), scale=(0.08, 1.0), ratio=(0.75, 1.3333), interpolation=bicubic)
+    RandomHorizontalFlip(p=0.5)
+    RandomVerticalFlip(p=0.5)
+    ColorJitter(brightness=(0.8, 1.2), contrast=(0.8, 1.2), saturation=(0.8, 1.2), hue=None)
+    MaybeToTensor()
+    Normalize(mean=tensor([0.4850, 0.4560, 0.4060]), std=tensor([0.2290, 0.2240, 0.2250]))
+)
+)
+[rakip] degerlendirme donusumu: Compose(
+    ShadesOfGray(p=6)
+    Compose(
+    Resize(size=(224, 224), interpolation=bicubic, max_size=None, antialias=True)
+    CenterCrop(size=(224, 224))
+    MaybeToTensor()
+    Normalize(mean=tensor([0.4850, 0.4560, 0.4060]), std=tensor([0.2290, 0.2240, 0.2250]))
+)
+)
+[rakip] onbellek: /content/isic34/data/onbellek_256 kisa_kenar=256 boyut=[341, 256]
+[h01] kayip: CE(z + 1.0*log pi, y)  pi(train)={'MEL': 0.11103, 'NV': 0.6696, 'BCC': 0.05123, 'AKIEC': 0.03266, 'BKL': 0.10974, 'DF': 0.01151, 'VASC': 0.01422}
+[rakip] epoch 1/20 lr=1.00e-04 train_loss=1.1759 val_bacc=0.5479 val_auc=0.8873 val_acc=0.6749 resmi_val_bacc=0.6436 (136.9s)
+[rakip] epoch 2/20 lr=1.00e-04 train_loss=0.7031 val_bacc=0.6088 val_auc=0.9119 val_acc=0.6436 resmi_val_bacc=0.6076 (94.2s)
+[rakip] epoch 3/20 lr=1.00e-04 train_loss=0.5975 val_bacc=0.6556 val_auc=0.9263 val_acc=0.6769 resmi_val_bacc=0.7435 (94.8s)
+[rakip] epoch 4/20 lr=1.00e-04 train_loss=0.5114 val_bacc=0.6903 val_auc=0.9390 val_acc=0.7261 resmi_val_bacc=0.7654 (95.2s)
+[rakip] epoch 5/20 lr=1.00e-04 train_loss=0.4512 val_bacc=0.6879 val_auc=0.9425 val_acc=0.7354 resmi_val_bacc=0.7826 (95.7s)
+[rakip] epoch 6/20 lr=1.00e-04 train_loss=0.4226 val_bacc=0.6966 val_auc=0.9447 val_acc=0.7227 resmi_val_bacc=0.7626 (95.1s)
+[rakip] epoch 7/20 lr=1.00e-04 train_loss=0.3933 val_bacc=0.6954 val_auc=0.9464 val_acc=0.7207 resmi_val_bacc=0.8042 (95.6s)
+[rakip] epoch 8/20 lr=1.00e-04 train_loss=0.3690 val_bacc=0.6923 val_auc=0.9537 val_acc=0.7453 resmi_val_bacc=0.8059 (96.0s)
+[rakip] epoch 9/20 lr=1.00e-04 train_loss=0.3335 val_bacc=0.6980 val_auc=0.9539 val_acc=0.7812 resmi_val_bacc=0.8393 (95.4s)
+[rakip] epoch 10/20 lr=1.00e-04 train_loss=0.3101 val_bacc=0.7345 val_auc=0.9518 val_acc=0.7500 resmi_val_bacc=0.8482 (96.0s)
+[rakip] epoch 11/20 lr=1.00e-04 train_loss=0.2842 val_bacc=0.7180 val_auc=0.9554 val_acc=0.7826 resmi_val_bacc=0.8159 (94.5s)
+[rakip] epoch 12/20 lr=1.00e-04 train_loss=0.2872 val_bacc=0.7157 val_auc=0.9568 val_acc=0.7879 resmi_val_bacc=0.8407 (94.3s)
+[rakip] epoch 13/20 lr=1.00e-04 train_loss=0.2645 val_bacc=0.7241 val_auc=0.9596 val_acc=0.7859 resmi_val_bacc=0.7834 (94.5s)
+[rakip] epoch 14/20 lr=1.00e-04 train_loss=0.2386 val_bacc=0.7137 val_auc=0.9556 val_acc=0.7713 resmi_val_bacc=0.8459 (93.6s)
+[rakip] epoch 15/20 lr=1.00e-04 train_loss=0.2359 val_bacc=0.7370 val_auc=0.9602 val_acc=0.7866 resmi_val_bacc=0.8454 (93.6s)
+[rakip] epoch 16/20 lr=1.00e-04 train_loss=0.2173 val_bacc=0.7018 val_auc=0.9520 val_acc=0.7773 resmi_val_bacc=0.7939 (92.8s)
+[rakip] epoch 17/20 lr=1.00e-04 train_loss=0.2180 val_bacc=0.7185 val_auc=0.9585 val_acc=0.8045 resmi_val_bacc=0.8108 (93.2s)
+[rakip] epoch 18/20 lr=1.00e-04 train_loss=0.1964 val_bacc=0.7216 val_auc=0.9599 val_acc=0.8052 resmi_val_bacc=0.8189 (94.3s)
+[rakip] epoch 19/20 lr=1.00e-04 train_loss=0.1828 val_bacc=0.7215 val_auc=0.9590 val_acc=0.8198 resmi_val_bacc=0.8151 (94.0s)
+[rakip] epoch 20/20 lr=1.00e-04 train_loss=0.1773 val_bacc=0.7132 val_auc=0.9593 val_acc=0.8092 resmi_val_bacc=0.8128 (93.8s)
+[rakip] BITTI en_iyi_epoch=15 val_bacc=0.7370 val_auc_makro=0.9602 sure=1933.8s → /content/isic34/WS/runs/20261202-211914_h06-renk-sog_s2/metrics.json

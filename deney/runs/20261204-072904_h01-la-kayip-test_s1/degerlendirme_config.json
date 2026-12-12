@@ -1,0 +1,35 @@
+{
+  "zaman": "2026-12-04T07:29:30",
+  "kaynak_run_id": "20261202-121201_h01-la-kayip_s1",
+  "kaynak_varyant": "h01-la-kayip",
+  "kaynak_seed": "1",
+  "kaynak_kuyruk": "tur1",
+  "kaynak_asama": 3,
+  "kaynak_tam_protokol": 1,
+  "kaynak_val_bacc": 0.7419582136841009,
+  "kaynak_en_iyi_epoch": 20,
+  "img": 224,
+  "model": "efficientnet_b0.ra_in1k",
+  "loss": "la_tau1",
+  "onbellek_kisa_kenar": 256,
+  "onbellek_boyut_wh": [
+    341,
+    256
+  ],
+  "metadata": false,
+  "ckpt": "runs/20261202-121201_h01-la-kayip_s1/ckpt/best.pt",
+  "ckpt_sha256": "8090e05de378ef045a85361f1a536321dd1264b1e20f08b60d03b922f05eb324",
+  "ckpt_epoch": 20,
+  "test_csv_sha256": "296ef2363bbbf398d130494c49637bb2c3ef10aef62097323105657e9072e855",
+  "goruntu": "jpeg -> onbellek_olustur._isle (boyut_wh kaynaktan, BICUBIC) -> degerlendirme_donusumu",
+  "degerlendirme_donusumu": "Compose(\n    Resize(size=(224, 224), interpolation=bicubic, max_size=None, antialias=True)\n    CenterCrop(size=(224, 224))\n    MaybeToTensor()\n    Normalize(mean=tensor([0.4850, 0.4560, 0.4060]), std=tensor([0.2290, 0.2240, 0.2250]))\n)",
+  "amp": true,
+  "maske_modlari": [
+    "tam"
+  ],
+  "metadata_kodlama": null,
+  "test_metadata_eksiklik": null,
+  "onceki_test_kosumlari": [],
+  "ikinci_acilis_beyan": null,
+  "betik_sha256": "43b45a645c0a234a59bb179cbf651189689b06952aabc462f732ec6f3c11e95e"
+}

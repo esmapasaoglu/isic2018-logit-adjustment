@@ -1,0 +1,78 @@
+{
+  "_aciklama": "ON-KAYIT (deney-yurutucu, K4b tur 2, 2026-12-02; kartlar H04/H05/H06 mtime 18:04-18:06 ve SIRALAMA 18:08'den SONRA, kuyruk/tur2.jsonl'den ONCE yazildi). Kurallar kartlarin 'Kuyruk beklenti taslagi' bolumlerinden alinmistir; kosum sonrasi DEGISTIRILMEZ — duzeltme kaynagiyla ve yeni kuyruk adiyla (tur2-v2). Varyant adlari (kartlardaki gibi): asama 1 '<ad>-duman', asama 2 '<ad>-onucus', asama 3 '<ad>'; ad = h04-randaugment | h05-cozunurluk-384 | h06-renk-sog. Ebeveyn = h01-la-kayip (tur1). H06 KOSULLU kart: duman + on-ucus bu kuyrukta, TAM asama ayri kuyruk 'tur2b' (kuyruk/tur2b.beklenti.json) — kuyruk.py kosullu satir desteklemez; SIRALAMA tur 2 butce kapisi (tur-2 kumulatif <= 8.5 GPU-saat) sef kararidir. TEKNIK NOT 1 (referans kolu): beklenti_kontrol.py kosumlari kuyruk adina gore suzer; tur1 kuyrugundaki h01-la-kayip-onucus bu kapida GORUNMEZ. Kartlarin istedigi gibi asama 2'ye ebeveyn referans kolu 'ebeveyn-h01-onucus' (seed 0,1; varyantlar/h01-la-kayip/kos.py --loss la_tau1, tur1 H01 on-ucus komutuyla birebir ayni — tur2_birim_kontrol.py K5) eklendi; ad, tur1 kosumlariyla havuzlanmasin diye farklidir. TEKNIK NOT 2 (paylasilan kurallar): beklenti_kontrol.py'de 'sure_orani' ve 'ikincil_aralik' kurallari varyanta gore SUZULEMEZ (her basarili kosuma uygulanir). Bir kuyrukta farkli kart degerleri oldugunda tek deger zorunludur; bir varyantin mesru degeri (H05: ~3x sure) diger kollari durdurmasin diye paylasilan kurallarda kartlardaki EN GENIS deger yazildi ve kaynagi belirtildi: asama 2 sure_orani en_cok 4.0 (H05 kart ust tablosu oldurme esigi 4.0x; kart taslaginda H05 3.5, H04/H06 1.5; sef talimati 4.0), egitim_sure_sn ust 1800/3000/5400 (H05 degerleri). Varyant-ozel kart degerleri (H04/H06 sure orani taslak 1.5 + oldurme 2.0x epoch suresi; H05 taslak 3.5 + oldurme 4.0x; H04/H06 egitim_sure_sn 900/1500/3600) mekanik olarak scripts/tur2_ikincil.py ile (on-ucus orani 'kural' satiri) degerlendirilir. Bu bir gevsetme degil, arac kisiti: kurallar kosumdan ONCE yazildi. TEKNIK NOT 3: asama 3 'tavan' ve 'sure_orani' referansi h01-la-kayip tur1 kuyrugunda -> beklenti_kontrol.py 'veri yok' UYARISI verir (son asama, kapi degil); bu kurallar scripts/tur2_ikincil.py ile H01 tam kosumlarina (20261202-115232/121201/123126) karsi eslestirilmis olarak denetlenir. TEKNIK NOT 4 (log denetimleri): kart asama-1 'Ek denetim (log)' maddeleri kosucularin icinde zorlanir (H04: RandAugment+ColorJitter yoksa SystemExit; H05: onbellek kisa_kenar/boyut 384/[512,384] degilse SystemExit, OOM -> rc!=0 -> mekanik IHLAL; H06: ShadesOfGray ilk oge, saglik logu) ve ayrica scripts/tur2_birim_kontrol.py --log-denetim ile raporlanir. param_sayisi butun kollarda ayni olmali (4 016 515; H05 karti 'farkliysa duman BASARISIZ') -> paylasilan ikincil_aralik. Sans duzeyi 7 sinif BAcc = 0.143.",
+  "metrik": "val_bacc",
+  "yon": "max",
+  "asama": {
+    "1": {
+      "aciklama": "DUMAN — uc varyantin kod yolu GPU'da (H05: 384 px + b32 bellek denetimi; yerel CPU dumani yetmez). Her varyant 1 seed, 2 epoch, 700 train / 350 val tabakali alt kume. Sans ustu sart KOSULMAZ (tur1 dumaniyla ayni gerekce; tur1 h01-la-kayip-duman 0.363).",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "aralik", "alt": 0.0, "ust": 1.0, "kaynak": "metrik tanimi geregi balanced accuracy in [0,1] (H04/H05/H06 kart taslaklari asama 1)"},
+        {"tur": "ikincil_aralik", "metrik": "val_auc_makro", "alt": 0.0, "ust": 1.0},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 1, "ust": 1800},
+        {"tur": "ikincil_aralik", "metrik": "param_sayisi", "alt": 4016515, "ust": 4016515},
+        {"tur": "min_kosum", "n": 3}
+      ],
+      "_paylasilan_not": "egitim_sure_sn ust 1800 = H05 karti (H04/H06 kartlari 900; TEKNIK NOT 2). param_sayisi: H05 karti yan-etki (3) 'ayni olmali: 4.0 M'; ebeveyn metrics.json param_sayisi 4016515."
+    },
+    "2": {
+      "aciklama": "ON-UCUS — tam veri, tam kod yolu, kisaltilmis (3/20 epoch); ebeveyn referans kolu ebeveyn-h01-onucus seed 0,1 (once) + her varyant seed 0,1. P: cokme yok, sonlu, seed'ler farkli, kollar (ebeveyn dahil) bit-bit farkli (plasebo). E: her varyant ebeveyne gore toleransli yonde, 3 epoch icin genisletilmis tavanin altinda; sure orani (paylasilan) <= 4.0. dLA kapisi YOK (tahlil-tur1 §6b).",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "farkli_seedler_farkli"},
+        {"tur": "kollar_farkli"},
+        {"tur": "min_kosum", "n": 8},
+        {"tur": "aralik", "varyant": "ebeveyn-h01-onucus", "alt": 0.30, "ust": 0.84,
+         "kaynak": "tur1.beklenti.json asama 2 (ayni komut h01-la-kayip-onucus; tur1 olcumu 0.6501/0.6622, n=2); k3 asama-2 gerekcesi: tam egitim YESIL [0.62,0.80], sizinti tavani 0.84 (notlar/literatur-cipa.md §3.3); 3 epoch alt sinir 0.30 = sans 0.143 + ~0.16"},
+        {"tur": "aralik", "varyant": "h04-randaugment-onucus", "alt": 0.30, "ust": 0.84,
+         "kaynak": "H04 karti asama 2: k3 asama-2 gerekcesi; ust = KIRMIZI tavan 0.84 (literatur-cipa §3.3)"},
+        {"tur": "aralik", "varyant": "h05-cozunurluk-384-onucus", "alt": 0.30, "ust": 0.84,
+         "kaynak": "H05 karti asama 2: k3 asama-2 gerekcesi; ust = KIRMIZI tavan 0.84 (literatur-cipa §3.3)"},
+        {"tur": "aralik", "varyant": "h06-renk-sog-onucus", "alt": 0.30, "ust": 0.84,
+         "kaynak": "H06 karti asama 2: k3 asama-2 gerekcesi; ust = KIRMIZI tavan 0.84 (literatur-cipa §3.3)"},
+        {"tur": "yon_vs", "varyant": "h04-randaugment-onucus", "referans": "ebeveyn-h01-onucus", "beklenen": "+", "en_az": -0.06,
+         "kaynak": "H04 karti: epoch-arasi gurultu 2.0 +- 0.3 puan (sonuclar/hata-analizi.md §6) x 2 + guclu artirmanin ilk epoch'larda ogrenmeyi yavaslatmasi; yalniz saglik kapisi, karar degil"},
+        {"tur": "yon_vs", "varyant": "h05-cozunurluk-384-onucus", "referans": "ebeveyn-h01-onucus", "beklenen": "+", "en_az": -0.04,
+         "kaynak": "H05 karti: epoch-arasi gurultu 2.0 +- 0.3 puan x 2; ImageNet-224 agirliklarinin 384'e uyumu ilk epoch'larda yavas olabilir; yalniz saglik kapisi"},
+        {"tur": "yon_vs", "varyant": "h06-renk-sog-onucus", "referans": "ebeveyn-h01-onucus", "beklenen": "+", "en_az": -0.04,
+         "kaynak": "H06 karti: epoch-arasi gurultu x 2; beklenen yon zayif (literatur-cipa §5 SoG -1...+2); yalniz saglik"},
+        {"tur": "tavan", "varyant": "h04-randaugment-onucus", "referans": "ebeveyn-h01-onucus", "en_cok": 0.08,
+         "kaynak": "H04 karti: tam-egitim esigi 0.04 (literatur-cipa §5 RandAugment '> +4') x 2; yalniz kisaltilmis asama"},
+        {"tur": "tavan", "varyant": "h05-cozunurluk-384-onucus", "referans": "ebeveyn-h01-onucus", "en_cok": 0.10,
+         "kaynak": "H05 karti: tam-egitim esigi 0.05 (literatur-cipa §5 cozunurluk '> +5'; Gessert 2020 MethodsX Tab.1 +2.0/+3.0) x 2; yalniz kisaltilmis asama"},
+        {"tur": "tavan", "varyant": "h06-renk-sog-onucus", "referans": "ebeveyn-h01-onucus", "en_cok": 0.08,
+         "kaynak": "H06 karti: tam-egitim esigi 0.04 (literatur-cipa §5 SoG '> +4') x 2; yalniz kisaltilmis asama"},
+        {"tur": "sure_orani", "referans": "ebeveyn-h01-onucus", "en_cok": 4.0,
+         "kaynak": "PAYLASILAN (TEKNIK NOT 2): H05 karti ust tablo oldurme kurali 'on-ucus epoch_sure_ort_sn > 4.0 x ebeveyn-h01-onucus' (FLOP orani (384/224)^2 = 2.94 + CPU payi; kart butcesi 2.5-3.2x); sef talimati 4.0. Kart taslak degerleri H05 3.5 / H04 1.5 / H06 1.5 ve H04/H06 oldurme 2.0x -> scripts/tur2_ikincil.py"},
+        {"tur": "ikincil_aralik", "metrik": "val_auc_makro", "alt": 0.70, "ust": 0.995},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 1, "ust": 3000},
+        {"tur": "ikincil_aralik", "metrik": "param_sayisi", "alt": 4016515, "ust": 4016515}
+      ],
+      "_auc_kaynak": "k3-baseline / tur1 beklenti: makro AUC literaturu 0.95-0.98 (Gessert 2018 Tab.II 0.976); 3 epoch icin alt 0.70; 0.995 ustu sizinti supheli. egitim_sure_sn ust 3000 = H05 karti (H04/H06 1500; TEKNIK NOT 2)."
+    },
+    "3": {
+      "aciklama": "TAM — H04 ve H05 seed 0,1,2, 20 epoch, ebeveynle (h01-la-kayip) birebir ayni protokol, tek fark kartin degisikligi. Kuyruk son asamadan sonra kapi kosmaz; bu kurallar `beklenti_kontrol.py --kuyruk tur2 --asama 3` ile (Colab betigi kosar), 'tavan'/'sure_orani' (referans h01-la-kayip tur1 kuyrugunda) ayrica scripts/tur2_ikincil.py ile denetlenir. yon_vs bu asamada KAPI DEGIL (hipotez sonucu; kart kurali ile karar — deney-tahlilci).",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "farkli_seedler_farkli"},
+        {"tur": "kollar_farkli"},
+        {"tur": "min_kosum", "n": 6},
+        {"tur": "aralik", "varyant": "h04-randaugment", "alt": 0.62, "ust": 0.84,
+         "kaynak": "H04 karti asama 3: notlar/literatur-cipa.md §3.3 YESIL alt 0.62, KIRMIZI sizinti tavani 0.84"},
+        {"tur": "aralik", "varyant": "h05-cozunurluk-384", "alt": 0.62, "ust": 0.84,
+         "kaynak": "H05 karti asama 3: literatur-cipa §3.3"},
+        {"tur": "tavan", "varyant": "h04-randaugment", "referans": "h01-la-kayip", "en_cok": 0.04,
+         "kaynak": "H04 karti: literatur-cipa §5 RandAugment '> +4' (TEKNIK NOT 3: referans tur1 kuyrugunda; tur2_ikincil.py ile)"},
+        {"tur": "tavan", "varyant": "h05-cozunurluk-384", "referans": "h01-la-kayip", "en_cok": 0.05,
+         "kaynak": "H05 karti: literatur-cipa §5 cozunurluk '> +5'; Gessert 2020 MethodsX Tab.1 +2.0/+3.0 (TEKNIK NOT 3)"},
+        {"tur": "ikincil_aralik", "metrik": "val_auc_makro", "alt": 0.90, "ust": 0.995},
+        {"tur": "ikincil_aralik", "metrik": "tam_protokol", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 60, "ust": 5400},
+        {"tur": "ikincil_aralik", "metrik": "param_sayisi", "alt": 4016515, "ust": 4016515},
+        {"tur": "sure_orani", "referans": "h01-la-kayip", "en_cok": 3.5,
+         "kaynak": "PAYLASILAN (TEKNIK NOT 2+3): H05 karti asama 3 sure_orani 3.5 (H04 karti 1.5 -> tur2_ikincil.py); referans tur1 kuyrugunda -> 'suresi yok' UYARISI beklenir; H01 egitim_sure_sn ~1156 s"}
+      ],
+      "_paylasilan_not": "egitim_sure_sn ust 5400 = H05 karti (H04 karti 3600; TEKNIK NOT 2)."
+    }
+  }
+}

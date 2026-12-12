@@ -1,0 +1,28 @@
+{
+  "surum": 1,
+  "kisa_kenar": 384,
+  "boyut_wh": [
+    512,
+    384
+  ],
+  "kaynak_boyut_wh": [
+    600,
+    450
+  ],
+  "interpolasyon": "PIL.BICUBIC (antialias)",
+  "n": 10208,
+  "bolumler": [
+    "train",
+    "val",
+    "resmi_val"
+  ],
+  "split_sha256": {
+    "train.csv": "0d5c2a689617e8c3fef88dd22a543d8d0339e0d285bc19cc6c6eeb0535a76e79",
+    "val.csv": "686b131ab85f0b3d77a7435db9d7125efc0931a804fa3e956286d826c9738901",
+    "resmi_val.csv": "74b384aeef5c2c5e844020aee39e889779de94bdfbcb720ee0fae77371155562"
+  },
+  "tamam": true,
+  "olusturma": "2026-12-04T05:43:04",
+  "sure_sn": 131.3,
+  "boyut_bayt": 6020923520
+}

@@ -1,0 +1,12 @@
+{
+  "varyant": "h09-metadata-fuzyon",
+  "durum": "bitti",
+  "zaman": "2026-12-04T06:11:30",
+  "cihaz": "Tesla T4",
+  "gpu_bellek_max_allocated_mb": 2186.3,
+  "gpu_bellek_max_reserved_mb": 2554.0,
+  "gpu_toplam_mb": 14912.7,
+  "oom": false,
+  "hata": null,
+  "kaydi_yazan": "ebeveyn sarmalayicisinin _bellek_yaz'i (varyant alani h09 sarmalayicisinca duzeltildi)"
+}

@@ -1,0 +1,13 @@
+# 2026-12-04T07:48:18 $ python scripts/k5_test_degerlendir.py degerlendir --kaynak 20261203-170707_baseline-onbellek384-meta_s2 --split test --run-dir /content/isic34/WS/runs/20261204-074816_baseline-onbellek384-meta-test_s2 --kilit-ac K5-TEST-TEK-ACILIS --cihaz cuda --veri-kok /content/isic34/data/isic2018 --workers 2
+[k5-test] TEST 20261203-170707_baseline-onbellek384-meta_s2 mod=tam bacc=0.7103 auc=0.9610
+[k5-test] TEST 20261203-170707_baseline-onbellek384-meta_s2 mod=hepsi_maskeli bacc=0.6892 auc=0.9554
+[k5-test] TEST 20261203-170707_baseline-onbellek384-meta_s2 mod=yas_maskeli bacc=0.6980 auc=0.9565
+[k5-test] TEST 20261203-170707_baseline-onbellek384-meta_s2 mod=cinsiyet_maskeli bacc=0.7029 auc=0.9608
+[k5-test] TEST 20261203-170707_baseline-onbellek384-meta_s2 mod=konum_maskeli bacc=0.7016 auc=0.9602
+/usr/local/lib/python3.13/dist-packages/sklearn/metrics/_classification.py:2524: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/usr/local/lib/python3.13/dist-packages/sklearn/metrics/_classification.py:2524: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/usr/local/lib/python3.13/dist-packages/sklearn/metrics/_classification.py:2524: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[k5-test] BITTI 20261203-170707_baseline-onbellek384-meta_s2 -> /content/isic34/WS/runs/20261204-074816_baseline-onbellek384-meta-test_s2/metrics.json test_bacc=0.7103

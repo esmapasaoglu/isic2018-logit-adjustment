@@ -1,0 +1,48 @@
+{
+  "run_id": "20261203-091024_h09-metadata-fuzyon-384_s0",
+  "varyant": "h09-metadata-fuzyon-384",
+  "seed": "0",
+  "etiket": "H09 metadata fuzyonu YEDEK MOD (ebeveyn H05 384 px; ayri havuz)",
+  "ebeveyn": "20261202-174254_h05-cozunurluk-384_s0",
+  "hipotez": "H09",
+  "kuyruk": "tur4y",
+  "asama": 3,
+  "kural": {
+    "nan_kes": true,
+    "min_adim": 3,
+    "alt_sinir": {
+      "val_bacc": 0.25
+    },
+    "sabit_sn": 900,
+    "ilerleme_zorunlu_sn": 900
+  },
+  "komut": [
+    "python",
+    "varyantlar/h09-metadata-fuzyon/kos.py",
+    "--veri-kok",
+    "/content/isic34/data/isic2018",
+    "--splits",
+    "data/splits",
+    "--run-dir",
+    "/content/isic34/WS/runs/20261203-091024_h09-metadata-fuzyon-384_s0",
+    "--seed",
+    "0",
+    "--asama",
+    "3",
+    "--epoch",
+    "20",
+    "--onbellek",
+    "/content/isic34/data/onbellek_384",
+    "--cihaz",
+    "cuda",
+    "--workers",
+    "2",
+    "--loss",
+    "la_tau1",
+    "--img",
+    "384"
+  ],
+  "cwd": "/content/isic34/WS",
+  "baslangic": "2026-12-03T09:10:26",
+  "makine": "2f7f46b4c297"
+}

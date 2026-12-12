@@ -1,0 +1,114 @@
+{
+  "varyant": "h06-renk-sog",
+  "p": 6,
+  "konum": "egitim+degerlendirme hattinin ilk ogesi (RRC/squash oncesi)",
+  "formul": "e_c=(mean I_c^p)^(1/p); g_c=1/(sqrt3*e_c/||e||); I'=clip(I*g,0,255) -> rint -> uint8",
+  "saglik_8_val": [
+    {
+      "image_id": "ISIC_0024307",
+      "once_RGB": [
+        216.4,
+        124.3,
+        130.6
+      ],
+      "sonra_RGB": [
+        165.9,
+        159.1,
+        157.5
+      ]
+    },
+    {
+      "image_id": "ISIC_0024311",
+      "once_RGB": [
+        228.6,
+        137.8,
+        143.1
+      ],
+      "sonra_RGB": [
+        181.2,
+        169.2,
+        165.6
+      ]
+    },
+    {
+      "image_id": "ISIC_0024324",
+      "once_RGB": [
+        166.6,
+        142.8,
+        162.7
+      ],
+      "sonra_RGB": [
+        159.7,
+        157.9,
+        155.8
+      ]
+    },
+    {
+      "image_id": "ISIC_0024338",
+      "once_RGB": [
+        183.9,
+        146.2,
+        147.3
+      ],
+      "sonra_RGB": [
+        161.1,
+        159.8,
+        158.9
+      ]
+    },
+    {
+      "image_id": "ISIC_0024348",
+      "once_RGB": [
+        200.9,
+        113.1,
+        103.0
+      ],
+      "sonra_RGB": [
+        148.2,
+        143.4,
+        140.1
+      ]
+    },
+    {
+      "image_id": "ISIC_0024353",
+      "once_RGB": [
+        226.6,
+        138.8,
+        139.8
+      ],
+      "sonra_RGB": [
+        177.3,
+        169.5,
+        167.6
+      ]
+    },
+    {
+      "image_id": "ISIC_0024354",
+      "once_RGB": [
+        238.4,
+        156.5,
+        165.7
+      ],
+      "sonra_RGB": [
+        192.1,
+        189.0,
+        188.2
+      ]
+    },
+    {
+      "image_id": "ISIC_0024360",
+      "once_RGB": [
+        180.4,
+        146.8,
+        156.8
+      ],
+      "sonra_RGB": [
+        163.7,
+        162.0,
+        159.7
+      ]
+    }
+  ],
+  "kanal_arasi_fark_once_ort": 68.20667327254398,
+  "kanal_arasi_fark_sonra_ort": 6.968327586601902
+}

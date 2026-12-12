@@ -1,0 +1,135 @@
+train 10015 goruntu, okunamayan: 0
+val 193 goruntu, okunamayan: 0
+test 1512 goruntu, okunamayan: 0
+capraz pHash bitti
+train ici pHash bitti
+{
+ "sizinti_id": {
+  "train∩val": 0,
+  "train∩test": 0,
+  "val∩test": 0
+ },
+ "sizinti_sha256": {
+  "ayni_split_icinde_kopya_grubu": 2,
+  "splitler_arasi_kopya_grubu": 0
+ },
+ "lezyon_train": {
+  "goruntu": 10015,
+  "lezyon_id_eksik": 0,
+  "lezyon": 7470,
+  "coklu_goruntulu_lezyon": 1956,
+  "coklu_lezyondaki_goruntu": 4501,
+  "tek_goruntulu_lezyon": 5514,
+  "lezyon_basina_goruntu_dagilimi": {
+   "1": 5514,
+   "2": 1423,
+   "3": 490,
+   "4": 34,
+   "5": 5,
+   "6": 4
+  },
+  "etiketi_tutarsiz_lezyon": 0,
+  "lesiongroupings_vs_ham10000_lesion_id_uyusmazligi": 0,
+  "gt_vs_ham10000_dx_uyusmazligi": 0,
+  "ham10000_metadata_satir": 10015,
+  "sinif_bazinda_lezyon": {
+   "MEL": 614,
+   "NV": 5403,
+   "BCC": 327,
+   "AKIEC": 228,
+   "BKL": 727,
+   "DF": 73,
+   "VASC": 98
+  }
+ },
+ "lezyon_test": {
+  "satir": 1512,
+  "lezyon": 1223,
+  "coklu_goruntulu_lezyon": 226,
+  "coklu_lezyondaki_goruntu": 515,
+  "resmi_test_gt_ile_id_uyumu": 1512,
+  "dx_uyusmazligi": 0,
+  "lesion_id_train_ile_ortak": 0
+ }
+}
+{
+ "hash": "imagehash.phash 64-bit (hash_size=8, DCT 32x32), Hamming mesafesi",
+ "dogrulama": "dHash (64-bit) mesafesi ayni ciftte raporlanir",
+ "esikler": [
+  0,
+  2,
+  4,
+  6,
+  8,
+  10
+ ],
+ "val_vs_train": {
+  "cift_sayisi_esik": {
+   "0": 1,
+   "2": 3,
+   "4": 9,
+   "6": 55,
+   "8": 171,
+   "10": 615
+  },
+  "val_goruntusu_en_yakin_train_mesafe_min": 0,
+  "val_goruntusu_en_yakin_train_mesafe_medyan": 12.0,
+  "en_yakin_mesafe<=8_olan_goruntu": 31
+ },
+ "test_vs_train": {
+  "cift_sayisi_esik": {
+   "0": 1,
+   "2": 8,
+   "4": 80,
+   "6": 344,
+   "8": 1438,
+   "10": 4579
+  },
+  "test_goruntusu_en_yakin_train_mesafe_min": 0,
+  "test_goruntusu_en_yakin_train_mesafe_medyan": 12.0,
+  "en_yakin_mesafe<=8_olan_goruntu": 289
+ },
+ "test_vs_val": {
+  "cift_sayisi_esik": {
+   "0": 0,
+   "2": 0,
+   "4": 0,
+   "6": 0,
+   "8": 17,
+   "10": 68
+  },
+  "test_goruntusu_en_yakin_val_mesafe_min": 8,
+  "test_goruntusu_en_yakin_val_mesafe_medyan": 18.0,
+  "en_yakin_mesafe<=8_olan_goruntu": 17
+ },
+ "train_ici": {
+  "cift_sayisi_esik": {
+   "0": 19,
+   "2": 96,
+   "4": 425,
+   "6": 1690,
+   "8": 5810,
+   "10": 17741
+  },
+  "train_goruntusu_en_yakin_train_mesafe_min": 0,
+  "train_goruntusu_en_yakin_train_mesafe_medyan": 12.0,
+  "en_yakin_mesafe<=8_olan_goruntu": 1562,
+  "esik_bazinda_farkli_lezyon_cifti": {
+   "0": 1,
+   "2": 33,
+   "4": 313,
+   "6": 1534,
+   "8": 5621,
+   "10": 17503
+  },
+  "esik_bazinda_ayni_lezyon_cifti": {
+   "0": 18,
+   "2": 63,
+   "4": 112,
+   "6": 156,
+   "8": 189,
+   "10": 238
+  },
+  "ayni_lezyon_cifti_toplam": 3207
+ }
+}

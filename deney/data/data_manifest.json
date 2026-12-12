@@ -1,0 +1,526 @@
+{
+  "veri_seti": "ISIC 2018 Task 3 (HAM10000 tabanli), 7 sinif",
+  "konu": "3.4 / med-4",
+  "tarih": "2026-12-01",
+  "hedef_makine": "yerel Windows 11 (indirme/denetim); egitim: Google Colab",
+  "ortam": "WS/env/.venv-veri (Python 3.12.10)",
+  "indirme_komutu": "env/.venv-veri/Scripts/python.exe -I scripts/veri_indir.py --hedef data --baglanti 16",
+  "dosyalar": [
+    {
+      "dosya": "ISIC2018_Task3_Training_GroundTruth.zip",
+      "url": "https://isic-archive.s3.amazonaws.com/challenges/2018/ISIC2018_Task3_Training_GroundTruth.zip",
+      "boyut_olculen": 36681,
+      "sunucu_hash": "s3etag:8302427e4ce0c107559531b9f444abe9",
+      "sunucu_eslesme": true,
+      "sha256": "33e8d4f1eac869facaaf309d2c04be0faedbe0dc0402d887c12326322cf72339",
+      "sha256_eslesme": true
+    },
+    {
+      "dosya": "ISIC2018_Task3_Training_LesionGroupings.csv",
+      "url": "https://isic-archive.s3.amazonaws.com/challenges/2018/ISIC2018_Task3_Training_LesionGroupings.csv",
+      "boyut_olculen": 492996,
+      "sunucu_hash": "s3etag:9517b6aa6902d6c27e234bac8279a64a",
+      "sunucu_eslesme": true,
+      "sha256": "b0352393dc54843e39a7c108781c54cc8a0ef282240330ac239a88c46ea0cc0f",
+      "sha256_eslesme": true
+    },
+    {
+      "dosya": "ISIC2018_Task3_Training_Supplement.csv",
+      "url": "https://isic-archive.s3.amazonaws.com/challenges/2018/ISIC2018_Task3_Training_Supplement.csv",
+      "boyut_olculen": 358193,
+      "sunucu_hash": "s3etag:87c2eca78d6f9c1f95c5fa62bbf8cf14",
+      "sunucu_eslesme": true,
+      "sha256": "b22643055840ee031a98e797f49542ef369aa2f03799a523d90c8404870bf299",
+      "sha256_eslesme": true
+    },
+    {
+      "dosya": "ISIC2018_Task3_Validation_GroundTruth.zip",
+      "url": "https://isic-archive.s3.amazonaws.com/challenges/2018/ISIC2018_Task3_Validation_GroundTruth.zip",
+      "boyut_olculen": 7619,
+      "sunucu_hash": "s3etag:1e5e1ce4872b0e0e3409b4657533606c",
+      "sunucu_eslesme": true,
+      "sha256": "de4a775ef3ed0b041712f8d89e8f35e5d74bbf4f51a378726bad03c4aeba472d",
+      "sha256_eslesme": true
+    },
+    {
+      "dosya": "ISIC2018_Task3_Test_Supplement.csv",
+      "url": "https://isic-archive.s3.amazonaws.com/challenges/2018/ISIC2018_Task3_Test_Supplement.csv",
+      "boyut_olculen": 52519,
+      "sunucu_hash": "s3etag:6277c4538a1490d422c2a64ce16f4eeb",
+      "sunucu_eslesme": true,
+      "sha256": "a64317b08f64f29daadde9431cb6cb64215ffa6ce31106243d076a8199b87428",
+      "sha256_eslesme": true
+    },
+    {
+      "dosya": "ISIC2018_Task3_Test_GroundTruth.zip",
+      "url": "https://isic-archive.s3.amazonaws.com/challenges/2018/ISIC2018_Task3_Test_GroundTruth.zip",
+      "boyut_olculen": 12202,
+      "sunucu_hash": "s3etag:8f569bac0205fa0f70575026e8c27223",
+      "sunucu_eslesme": true,
+      "sha256": "461561de4d490b9f44bd6f2efd87046cd91ac7ee430ef8e97443c7c33b2912ce",
+      "sha256_eslesme": true
+    },
+    {
+      "dosya": "HAM10000_metadata.csv",
+      "url": "https://dataverse.harvard.edu/api/access/datafile/4338392?format=original",
+      "boyut_olculen": 690218,
+      "sunucu_hash": "md5:8f85fb1aa29d80a2797247e434deb79d",
+      "sunucu_eslesme": true,
+      "sha256": "de17ec44cb25ea9c3f6378ba18d69224c740afd62e86ec2edc6a894d6aa663d3",
+      "sha256_eslesme": true
+    },
+    {
+      "dosya": "Dataverse_ISIC2018_Task3_Test_GroundTruth.csv",
+      "url": "https://dataverse.harvard.edu/api/access/datafile/6924466?format=original",
+      "boyut_olculen": 108383,
+      "sunucu_hash": "md5:2b5663aacc9644740f27e355cf7f369a",
+      "sunucu_eslesme": true,
+      "sha256": "40ec93c1a1264586cd1a3b636b2fbc2c46c7c4c17eb5c05115939c045ffa7896",
+      "sha256_eslesme": true
+    },
+    {
+      "dosya": "ISIC2018_Task3_Training_Input.zip",
+      "url": "https://isic-archive.s3.amazonaws.com/challenges/2018/ISIC2018_Task3_Training_Input.zip",
+      "boyut_olculen": 2771732744,
+      "sunucu_hash": "s3etag:9b312b624f6fac8bc3b8356e6cc68d75-53",
+      "sunucu_eslesme": true,
+      "sha256": "4151b6de5e31eb21586732d2dc0df047737501d5f5333cb52b071ad704364cc0",
+      "sha256_eslesme": true
+    },
+    {
+      "dosya": "ISIC2018_Task3_Validation_Input.zip",
+      "url": "https://isic-archive.s3.amazonaws.com/challenges/2018/ISIC2018_Task3_Validation_Input.zip",
+      "boyut_olculen": 53292381,
+      "sunucu_hash": "s3etag:f626fc95af27e90ad49bea1fc5436696-2",
+      "sunucu_eslesme": true,
+      "sha256": "a6517ff488d7ac46c799bfe39718ec9ea6bdab78283c6d75e468b511b1d469a8",
+      "sha256_eslesme": true
+    },
+    {
+      "dosya": "ISIC2018_Task3_Test_Input.zip",
+      "url": "https://isic-archive.s3.amazonaws.com/challenges/2018/ISIC2018_Task3_Test_Input.zip",
+      "boyut_olculen": 420586171,
+      "sunucu_hash": "s3etag:4692ad660f5ded7adaac06621445d582-9",
+      "sunucu_eslesme": true,
+      "sha256": "aa90bd5308259bf5fdcc6048b09dd70416d527d1200e5148aef8ae94f8678b60",
+      "sha256_eslesme": true
+    }
+  ],
+  "disk": {
+    "raw_bayt_toplam_(11 veri dosyasi)": 3247370107,
+    "train_jpg": 10015,
+    "train_jpg_bayt": 2770215559,
+    "val_jpg": 193,
+    "val_jpg_bayt": 53254597,
+    "test_jpg": 1512,
+    "test_jpg_bayt": 420372390,
+    "isic2018_klasoru_dosya_sayisi": 11741
+  },
+  "butunluk": {
+    "train": {
+      "okunamayan": 0,
+      "cozunurluk": {
+        "600x450": 10015
+      },
+      "renk_modu": {
+        "RGB": 10015
+      },
+      "gt_tek_sicak": true,
+      "gt_var_goruntu_yok": 0,
+      "goruntu_var_gt_yok": 0
+    },
+    "val": {
+      "okunamayan": 0,
+      "cozunurluk": {
+        "600x450": 193
+      },
+      "renk_modu": {
+        "RGB": 193
+      },
+      "gt_tek_sicak": true,
+      "gt_var_goruntu_yok": 0,
+      "goruntu_var_gt_yok": 0
+    },
+    "test": {
+      "okunamayan": 0,
+      "cozunurluk": {
+        "600x450": 1512
+      },
+      "renk_modu": {
+        "RGB": 1512
+      },
+      "gt_tek_sicak": true,
+      "gt_var_goruntu_yok": 0,
+      "goruntu_var_gt_yok": 0
+    }
+  },
+  "resmi_split_sinif": {
+    "train": {
+      "MEL": 1113,
+      "NV": 6705,
+      "BCC": 514,
+      "AKIEC": 327,
+      "BKL": 1099,
+      "DF": 115,
+      "VASC": 142
+    },
+    "val": {
+      "MEL": 21,
+      "NV": 123,
+      "BCC": 15,
+      "AKIEC": 8,
+      "BKL": 22,
+      "DF": 1,
+      "VASC": 3
+    },
+    "test": {
+      "MEL": 171,
+      "NV": 909,
+      "BCC": 93,
+      "AKIEC": 43,
+      "BKL": 217,
+      "DF": 44,
+      "VASC": 35
+    }
+  },
+  "deney_split": {
+    "seed": 42,
+    "yontem": "sklearn 1.9.1 StratifiedGroupKFold(n_splits=20, shuffle=True, random_state=42); val = katlar 0..2 (3/20 = 15%); grup = lesion_id (ISIC2018_Task3_Training_LesionGroupings.csv) + GRUP_BIRLESTIR; tabaka = 7 sinif",
+    "val_oran_hedef": 0.15,
+    "val_oran_gercek": 0.1502,
+    "train": {
+      "n": 8511,
+      "lezyon": 6349,
+      "sinif": {
+        "MEL": 945,
+        "NV": 5699,
+        "BCC": 436,
+        "AKIEC": 278,
+        "BKL": 934,
+        "DF": 98,
+        "VASC": 121
+      }
+    },
+    "val": {
+      "n": 1504,
+      "lezyon": 1121,
+      "sinif": {
+        "MEL": 168,
+        "NV": 1006,
+        "BCC": 78,
+        "AKIEC": 49,
+        "BKL": 165,
+        "DF": 17,
+        "VASC": 21
+      }
+    },
+    "resmi_val": {
+      "n": 193,
+      "lezyon": null,
+      "sinif": {
+        "MEL": 21,
+        "NV": 123,
+        "BCC": 15,
+        "AKIEC": 8,
+        "BKL": 22,
+        "DF": 1,
+        "VASC": 3
+      }
+    },
+    "test": {
+      "n": 1512,
+      "lezyon": 1223,
+      "sinif": {
+        "MEL": 171,
+        "NV": 909,
+        "BCC": 93,
+        "AKIEC": 43,
+        "BKL": 217,
+        "DF": 44,
+        "VASC": 35
+      }
+    },
+    "grup_birlestir": [
+      [
+        "HAM_0004919",
+        "HAM_0000140"
+      ]
+    ],
+    "dosyalar": {
+      "train.csv": "0d5c2a689617e8c3fef88dd22a543d8d0339e0d285bc19cc6c6eeb0535a76e79",
+      "val.csv": "686b131ab85f0b3d77a7435db9d7125efc0931a804fa3e956286d826c9738901",
+      "resmi_val.csv": "74b384aeef5c2c5e844020aee39e889779de94bdfbcb720ee0fae77371155562",
+      "test.csv": "296ef2363bbbf398d130494c49637bb2c3ef10aef62097323105657e9072e855"
+    },
+    "test_kilitli": true
+  },
+  "sizinti": {
+    "id": {
+      "train∩val": 0,
+      "train∩test": 0,
+      "val∩test": 0
+    },
+    "sha256": {
+      "ayni_split_icinde_kopya_grubu": 2,
+      "splitler_arasi_kopya_grubu": 0
+    },
+    "lezyon_train": {
+      "goruntu": 10015,
+      "lezyon_id_eksik": 0,
+      "lezyon": 7470,
+      "coklu_goruntulu_lezyon": 1956,
+      "coklu_lezyondaki_goruntu": 4501,
+      "tek_goruntulu_lezyon": 5514,
+      "lezyon_basina_goruntu_dagilimi": {
+        "1": 5514,
+        "2": 1423,
+        "3": 490,
+        "4": 34,
+        "5": 5,
+        "6": 4
+      },
+      "etiketi_tutarsiz_lezyon": 0,
+      "lesiongroupings_vs_ham10000_lesion_id_uyusmazligi": 0,
+      "gt_vs_ham10000_dx_uyusmazligi": 0,
+      "ham10000_metadata_satir": 10015,
+      "sinif_bazinda_lezyon": {
+        "MEL": 614,
+        "NV": 5403,
+        "BCC": 327,
+        "AKIEC": 228,
+        "BKL": 727,
+        "DF": 73,
+        "VASC": 98
+      }
+    },
+    "lezyon_test": {
+      "satir": 1512,
+      "lezyon": 1223,
+      "coklu_goruntulu_lezyon": 226,
+      "coklu_lezyondaki_goruntu": 515,
+      "resmi_test_gt_ile_id_uyumu": 1512,
+      "dx_uyusmazligi": 0,
+      "lesion_id_train_ile_ortak": 0
+    },
+    "phash": {
+      "hash": "imagehash.phash 64-bit (hash_size=8, DCT 32x32), Hamming mesafesi",
+      "dogrulama": "dHash (64-bit) mesafesi ayni ciftte raporlanir",
+      "esikler": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "val_vs_train": {
+        "cift_sayisi_esik": {
+          "0": 1,
+          "2": 3,
+          "4": 9,
+          "6": 55,
+          "8": 171,
+          "10": 615
+        },
+        "val_goruntusu_en_yakin_train_mesafe_min": 0,
+        "val_goruntusu_en_yakin_train_mesafe_medyan": 12.0,
+        "en_yakin_mesafe<=8_olan_goruntu": 31
+      },
+      "test_vs_train": {
+        "cift_sayisi_esik": {
+          "0": 1,
+          "2": 8,
+          "4": 80,
+          "6": 344,
+          "8": 1438,
+          "10": 4579
+        },
+        "test_goruntusu_en_yakin_train_mesafe_min": 0,
+        "test_goruntusu_en_yakin_train_mesafe_medyan": 12.0,
+        "en_yakin_mesafe<=8_olan_goruntu": 289
+      },
+      "test_vs_val": {
+        "cift_sayisi_esik": {
+          "0": 0,
+          "2": 0,
+          "4": 0,
+          "6": 0,
+          "8": 17,
+          "10": 68
+        },
+        "test_goruntusu_en_yakin_val_mesafe_min": 8,
+        "test_goruntusu_en_yakin_val_mesafe_medyan": 18.0,
+        "en_yakin_mesafe<=8_olan_goruntu": 17
+      },
+      "train_ici": {
+        "cift_sayisi_esik": {
+          "0": 19,
+          "2": 96,
+          "4": 425,
+          "6": 1690,
+          "8": 5810,
+          "10": 17741
+        },
+        "train_goruntusu_en_yakin_train_mesafe_min": 0,
+        "train_goruntusu_en_yakin_train_mesafe_medyan": 12.0,
+        "en_yakin_mesafe<=8_olan_goruntu": 1562,
+        "esik_bazinda_farkli_lezyon_cifti": {
+          "0": 1,
+          "2": 33,
+          "4": 313,
+          "6": 1534,
+          "8": 5621,
+          "10": 17503
+        },
+        "esik_bazinda_ayni_lezyon_cifti": {
+          "0": 18,
+          "2": 63,
+          "4": 112,
+          "6": 156,
+          "8": 189,
+          "10": 238
+        },
+        "ayni_lezyon_cifti_toplam": 3207
+      }
+    },
+    "piksel_dogrulama": {
+      "aday_kumesi": "pHash Hamming <= 10",
+      "olcut": "ncc_flip (96x72 gri, 8 yonelim)",
+      "esikler": [
+        0.9,
+        0.95,
+        0.98
+      ],
+      "tur": {
+        "test_vs_train": {
+          "aday_cift": 4579,
+          "ncc_flip>=0.9": 388,
+          "ncc_flip>=0.95": 31,
+          "ncc_flip>=0.98": 0,
+          "phash<=4_ve_ncc_flip>=0.9": 8,
+          "phash<=4_ve_ncc_flip>=0.95": 2,
+          "phash<=4_ve_ncc_flip>=0.98": 0,
+          "ncc_flip_max": 0.9774,
+          "ncc_flip_medyan": 0.7781,
+          "ncc_kenar_hesaplanan": 388,
+          "ncc_kenar>=0.3": 293,
+          "ncc_kenar>=0.5": 63,
+          "ncc_kenar>=0.7": 0,
+          "ncc_kenar>=0.9": 0,
+          "ncc_kenar_max": 0.6275,
+          "ncc_kenar_medyan": 0.3834
+        },
+        "test_vs_val": {
+          "aday_cift": 68,
+          "ncc_flip>=0.9": 6,
+          "ncc_flip>=0.95": 0,
+          "ncc_flip>=0.98": 0,
+          "phash<=4_ve_ncc_flip>=0.9": 0,
+          "phash<=4_ve_ncc_flip>=0.95": 0,
+          "phash<=4_ve_ncc_flip>=0.98": 0,
+          "ncc_flip_max": 0.9392,
+          "ncc_flip_medyan": 0.7575,
+          "ncc_kenar_hesaplanan": 6,
+          "ncc_kenar>=0.3": 4,
+          "ncc_kenar>=0.5": 1,
+          "ncc_kenar>=0.7": 0,
+          "ncc_kenar>=0.9": 0,
+          "ncc_kenar_max": 0.504,
+          "ncc_kenar_medyan": 0.3894
+        },
+        "train_ici_ayni_lezyon": {
+          "aday_cift": 238,
+          "ncc_flip>=0.9": 171,
+          "ncc_flip>=0.95": 141,
+          "ncc_flip>=0.98": 99,
+          "phash<=4_ve_ncc_flip>=0.9": 108,
+          "phash<=4_ve_ncc_flip>=0.95": 101,
+          "phash<=4_ve_ncc_flip>=0.98": 83,
+          "ncc_flip_max": 1.0,
+          "ncc_flip_medyan": 0.9673,
+          "ncc_kenar_hesaplanan": 171,
+          "ncc_kenar>=0.3": 150,
+          "ncc_kenar>=0.5": 98,
+          "ncc_kenar>=0.7": 45,
+          "ncc_kenar>=0.9": 9,
+          "ncc_kenar_max": 1.0,
+          "ncc_kenar_medyan": 0.5294
+        },
+        "train_ici_farkli_lezyon": {
+          "aday_cift": 17503,
+          "ncc_flip>=0.9": 1441,
+          "ncc_flip>=0.95": 119,
+          "ncc_flip>=0.98": 5,
+          "phash<=4_ve_ncc_flip>=0.9": 37,
+          "phash<=4_ve_ncc_flip>=0.95": 3,
+          "phash<=4_ve_ncc_flip>=0.98": 1,
+          "ncc_flip_max": 0.998,
+          "ncc_flip_medyan": 0.7729,
+          "ncc_kenar_hesaplanan": 1441,
+          "ncc_kenar>=0.3": 1015,
+          "ncc_kenar>=0.5": 228,
+          "ncc_kenar>=0.7": 4,
+          "ncc_kenar>=0.9": 0,
+          "ncc_kenar_max": 0.8957,
+          "ncc_kenar_medyan": 0.3762
+        },
+        "val_vs_train": {
+          "aday_cift": 615,
+          "ncc_flip>=0.9": 30,
+          "ncc_flip>=0.95": 3,
+          "ncc_flip>=0.98": 0,
+          "phash<=4_ve_ncc_flip>=0.9": 0,
+          "phash<=4_ve_ncc_flip>=0.95": 0,
+          "phash<=4_ve_ncc_flip>=0.98": 0,
+          "ncc_flip_max": 0.9597,
+          "ncc_flip_medyan": 0.7417,
+          "ncc_kenar_hesaplanan": 30,
+          "ncc_kenar>=0.3": 21,
+          "ncc_kenar>=0.5": 2,
+          "ncc_kenar>=0.7": 0,
+          "ncc_kenar>=0.9": 0,
+          "ncc_kenar_max": 0.5514,
+          "ncc_kenar_medyan": 0.3696
+        }
+      }
+    },
+    "deney_train_val_capraz": {
+      "lesion_ortak": 0,
+      "grup_ortak": 0,
+      "aday_cift_phash<=10": 4404,
+      "phash<=0": 1,
+      "phash<=2": 9,
+      "phash<=4": 89,
+      "phash<=6": 374,
+      "phash<=8": 1376,
+      "ncc_kenar>=0.85": 0,
+      "ncc_kenar_max": 0.7353
+    },
+    "dogrulanmis_kopya_farkli_lesion_id": [
+      {
+        "a": "ISIC_0025226",
+        "lesion_a": "HAM_0004919",
+        "b": "ISIC_0030074",
+        "lesion_b": "HAM_0000140",
+        "phash": 2,
+        "ncc_flip": 0.998,
+        "ncc_kenar": 0.8957,
+        "karar": "ayni gruba birlestirildi; ikisi de deney-val'de"
+      }
+    ]
+  },
+  "lisans": {
+    "ad": "CC BY-NC 4.0",
+    "kaynak": [
+      "challenge.isic-archive.com/data (2018: CC-BY-NC)",
+      "zip ici LICENSE.txt/ATTRIBUTION.txt",
+      "Harvard Dataverse doi:10.7910/DVN/DBW86T termsOfUse"
+    ],
+    "ticari_kullanim": "yasak",
+    "atif": [
+      "Tschandl et al. 2018 Sci Data 5:180161",
+      "Codella et al. 2019 arXiv:1902.03368"
+    ],
+    "klinik_iddia": "yok"
+  }
+}

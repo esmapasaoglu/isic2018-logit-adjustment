@@ -1,0 +1,25 @@
+{
+  "varyant": "h02-tersfrekans-ce",
+  "kayip": "ce_tersfrekans",
+  "formul": "w_c = N/(K*n_c), reduction=mean",
+  "kaynak": "rakip_kos.sinif_sayilari (yalniz train.csv satirlari / alt kumesi)",
+  "n_train": 205,
+  "sinif_sayilari": {
+    "MEL": 22,
+    "NV": 134,
+    "BCC": 10,
+    "AKIEC": 7,
+    "BKL": 22,
+    "DF": 5,
+    "VASC": 5
+  },
+  "agirlik": {
+    "MEL": 1.3311688311688312,
+    "NV": 0.21855010660980811,
+    "BCC": 2.9285714285714284,
+    "AKIEC": 4.183673469387755,
+    "BKL": 1.3311688311688312,
+    "DF": 5.857142857142857,
+    "VASC": 5.857142857142857
+  }
+}

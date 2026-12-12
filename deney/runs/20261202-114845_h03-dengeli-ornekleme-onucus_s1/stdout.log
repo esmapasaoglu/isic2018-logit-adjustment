@@ -1,0 +1,27 @@
+# 2026-12-02T11:48:47 $ python varyantlar/h03-dengeli-ornekleme/kos.py --veri-kok /content/isic34/data/isic2018 --splits data/splits --run-dir /content/isic34/WS/runs/20261202-114845_h03-dengeli-ornekleme-onucus_s1 --seed 1 --asama 2 --epoch 3 --onbellek /content/isic34/data/onbellek_256 --cihaz cuda --workers 2 --sampler sinif_dengeli
+[rakip] 2026-12-02T11:48:53 cihaz=cuda:0 / Tesla T4 amp=True torch=2.14.1+cu130 timm=1.0.31
+[rakip] train 8511/8511  val 1504/1504  resmi_val 193  sinif(train)={'MEL': 945, 'NV': 5699, 'BCC': 436, 'AKIEC': 278, 'BKL': 934, 'DF': 98, 'VASC': 121}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[rakip] egitim donusumu: Compose(
+    RandomResizedCropAndInterpolation(size=(224, 224), scale=(0.08, 1.0), ratio=(0.75, 1.3333), interpolation=bicubic)
+    RandomHorizontalFlip(p=0.5)
+    RandomVerticalFlip(p=0.5)
+    ColorJitter(brightness=(0.8, 1.2), contrast=(0.8, 1.2), saturation=(0.8, 1.2), hue=None)
+    MaybeToTensor()
+    Normalize(mean=tensor([0.4850, 0.4560, 0.4060]), std=tensor([0.2290, 0.2240, 0.2250]))
+)
+[rakip] degerlendirme donusumu: Compose(
+    Resize(size=(224, 224), interpolation=bicubic, max_size=None, antialias=True)
+    CenterCrop(size=(224, 224))
+    MaybeToTensor()
+    Normalize(mean=tensor([0.4850, 0.4560, 0.4060]), std=tensor([0.2290, 0.2240, 0.2250]))
+)
+[rakip] onbellek: /content/isic34/data/onbellek_256 kisa_kenar=256 boyut=[341, 256]
+[h03] WeightedRandomSampler: n_c={'MEL': 945, 'NV': 5699, 'BCC': 436, 'AKIEC': 278, 'BKL': 934, 'DF': 98, 'VASC': 121} num_samples=8511 replacement=True (seed'li generator)
+[h03] epoch 1 ornekleyici sinif histogrami: {'MEL': 1261, 'NV': 1203, 'BCC': 1233, 'AKIEC': 1217, 'BKL': 1207, 'DF': 1199, 'VASC': 1191} (toplam 8511, ilk 5 indeks [1861, 1955, 1503, 4783, 952])
+[rakip] epoch 1/3 lr=1.00e-04 train_loss=1.5421 val_bacc=0.5726 val_auc=0.8970 val_acc=0.6310 resmi_val_bacc=0.6783 (101.3s)
+[h03] epoch 2 ornekleyici sinif histogrami: {'MEL': 1268, 'NV': 1194, 'BCC': 1320, 'AKIEC': 1224, 'BKL': 1153, 'DF': 1185, 'VASC': 1167} (toplam 8511, ilk 5 indeks [8286, 2844, 7491, 289, 5782])
+[rakip] epoch 2/3 lr=1.00e-04 train_loss=0.8668 val_bacc=0.6384 val_auc=0.9235 val_acc=0.6755 resmi_val_bacc=0.7741 (56.7s)
+[h03] epoch 3 ornekleyici sinif histogrami: {'MEL': 1243, 'NV': 1203, 'BCC': 1189, 'AKIEC': 1244, 'BKL': 1219, 'DF': 1265, 'VASC': 1148} (toplam 8511, ilk 5 indeks [8142, 4693, 5942, 6776, 2190])
+[rakip] epoch 3/3 lr=1.00e-04 train_loss=0.6716 val_bacc=0.6578 val_auc=0.9304 val_acc=0.7035 resmi_val_bacc=0.7742 (57.6s)
+[rakip] BITTI en_iyi_epoch=3 val_bacc=0.6578 val_auc_makro=0.9304 sure=215.7s → /content/isic34/WS/runs/20261202-114845_h03-dengeli-ornekleme-onucus_s1/metrics.json

@@ -1,0 +1,12 @@
+satir_turu,kol,n,ic_val_ort,resmi_val_ort,test_ort,sira_ic_val,sira_resmi_val,sira_test,karsilastirma,rho,p,n_kol,not,etiket
+kol,baseline256,3,0.696093,0.817853,0.669417,8.0,7.0,7.0,,,,,,"KESIF — sonradan, on-kayitsiz, karar uretmez"
+kol,B384,3,0.711598,0.806224,0.648651,7.0,8.0,8.0,,,,,,"KESIF — sonradan, on-kayitsiz, karar uretmez"
+kol,H01,3,0.756968,0.830608,0.718851,6.0,6.0,5.0,,,,,,"KESIF — sonradan, on-kayitsiz, karar uretmez"
+kol,H05,3,0.771682,0.847403,0.733214,5.0,4.0,3.0,,,,,,"KESIF — sonradan, on-kayitsiz, karar uretmez"
+kol,K,3,0.779754,0.858152,0.723994,3.0,3.0,4.0,,,,,,"KESIF — sonradan, on-kayitsiz, karar uretmez"
+kol,H09-384,3,0.827687,0.868044,0.774653,1.0,1.0,1.0,,,,,,"KESIF — sonradan, on-kayitsiz, karar uretmez"
+kol,B384-meta,3,0.771722,0.841824,0.697329,4.0,5.0,6.0,,,,,,"KESIF — sonradan, on-kayitsiz, karar uretmez"
+kol,H09@K,3,0.802826,0.867216,0.760478,2.0,2.0,2.0,,,,,,"KESIF — sonradan, on-kayitsiz, karar uretmez"
+spearman,,3,,,,,,,ic_val(1504)<->test,0.857143,0.006530,8,,"KESIF — sonradan, on-kayitsiz, karar uretmez"
+spearman,,3,,,,,,,resmi_val(193)<->test,0.952381,0.000260,8,k5-test-bootstrap.json rho 0.952381 -> TEYIT (birebir),"KESIF — sonradan, on-kayitsiz, karar uretmez"
+spearman,,3,,,,,,,ic_val(1504)<->test [4 ondalik yuvarlanmis; duyarlilik],0.898220,0.002439,8,tablo yuvarlamasiyla H05 = B384-meta ic val (0.7717) baglanir; ana deger tam hassasiyetli satir,"KESIF — sonradan, on-kayitsiz, karar uretmez"

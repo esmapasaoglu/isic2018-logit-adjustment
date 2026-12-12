@@ -1,0 +1,21 @@
+metrik,deger,not
+val_bacc,0.329834,
+val_auc_makro,0.776075,
+val_auc_MEL,0.686582,
+val_auc_NV,0.825885,
+val_auc_BCC,0.795825,
+val_auc_AKIEC,0.884199,
+val_auc_BKL,0.797402,
+val_auc_DF,0.825764,
+val_auc_VASC,0.616864,
+val_recall_MEL,0.053571,
+val_recall_NV,0.305169,
+val_recall_BCC,0.307692,
+val_recall_AKIEC,0.244898,
+val_recall_BKL,0.181818,
+val_recall_DF,0.882353,
+val_recall_VASC,0.333333,
+karar_mekanik,,saglik araligi icinde
+oznitelikler,18,yas_z yas_eksik sex_male sex_female loc_abdomen loc_acral loc_back loc_chest loc_ear loc_face loc_foot loc_genital loc_hand loc_lower extremity loc_neck loc_scalp loc_trunk loc_upper extremity
+model,,"LogisticRegression(multinomial, class_weight=balanced, max_iter=5000), train.csv -> val.csv"
+zaman,,2026-12-03T12:35:36

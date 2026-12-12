@@ -1,0 +1,56 @@
+{
+  "kuyruk": "tur3-v2",
+  "toplam": 6,
+  "koşulan": 6,
+  "basarili": 6,
+  "basarisiz": 0,
+  "sure_sn": 12753.8,
+  "bitis": "2026-12-03T04:00:55",
+  "kademeli": true,
+  "durduruldu_asama": null,
+  "kapi_raporlari": [],
+  "sonuclar": [
+    {
+      "sira": 0,
+      "varyant": "h05-abl-a-onbellek384-img224",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 1,
+      "varyant": "h05-abl-a-onbellek384-img224",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 2,
+      "varyant": "h05-abl-a-onbellek384-img224",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 3,
+      "varyant": "h07-cosine-lr",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 4,
+      "varyant": "h07-cosine-lr",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 5,
+      "varyant": "h07-cosine-lr",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    }
+  ]
+}

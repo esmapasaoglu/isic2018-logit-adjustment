@@ -1,0 +1,3 @@
+[submodule "deney/rakip/pytorch-image-models"]
+	path = deney/rakip/pytorch-image-models
+	url = https://github.com/huggingface/pytorch-image-models.git

@@ -1,0 +1,46 @@
+{
+  "run_id": "20261202-131022_h02-tersfrekans-ce_s1",
+  "varyant": "h02-tersfrekans-ce",
+  "seed": "1",
+  "etiket": "H02 ters-frekans CE: weight w_c=N/(K*n_c), k=1, train.csv (Gessert 2018)",
+  "ebeveyn": "20261201-135513_baseline_s1",
+  "hipotez": "H02",
+  "kuyruk": "tur1",
+  "asama": 3,
+  "kural": {
+    "nan_kes": true,
+    "min_adim": 3,
+    "alt_sinir": {
+      "val_bacc": 0.25
+    },
+    "sabit_sn": 900,
+    "ilerleme_zorunlu_sn": 900
+  },
+  "komut": [
+    "python",
+    "varyantlar/h02-tersfrekans-ce/kos.py",
+    "--veri-kok",
+    "/content/isic34/data/isic2018",
+    "--splits",
+    "data/splits",
+    "--run-dir",
+    "/content/isic34/WS/runs/20261202-131022_h02-tersfrekans-ce_s1",
+    "--seed",
+    "1",
+    "--asama",
+    "3",
+    "--epoch",
+    "20",
+    "--onbellek",
+    "/content/isic34/data/onbellek_256",
+    "--cihaz",
+    "cuda",
+    "--workers",
+    "2",
+    "--loss",
+    "ce_tersfrekans"
+  ],
+  "cwd": "/content/isic34/WS",
+  "baslangic": "2026-12-02T13:10:23",
+  "makine": "2f7f46b4c297"
+}

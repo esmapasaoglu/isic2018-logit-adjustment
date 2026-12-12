@@ -1,0 +1,46 @@
+{
+  "_aciklama": "ON-KAYIT (rakip-kurucu, 2026-12-01, kuyruk baslatilmadan ONCE). Kosum sonrasi DEGISTIRILMEZ; duzeltme gerekirse kaynagiyla ve yeni kuyruk adiyla (k3-baseline-v2). Varyant adlari: asama 1 'baseline-duman', asama 2 'baseline-onucus', asama 3 'baseline' (replikasyon_kapisi.py/leaderboard.py asamaya gore suzmedigi icin kisaltilmis kosumlar baseline ortalamasina karismaz). Sans duzeyi: 7 sinif balanced accuracy = 1/7 = 0.143 (her seyi tek sinifa atayan model).",
+  "metrik": "val_bacc",
+  "yon": "max",
+  "asama": {
+    "1": {
+      "aciklama": "DUMAN — kod yolu GPU'da calisiyor mu (1 seed, 2 epoch, 700 train / 350 val alt kumesi). Alt kume ve 2 epoch nedeniyle sans ustu sart KOSULMAZ (yerel CPU dumani 205 goruntu/2 epoch'ta 0.168 verdi).",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "aralik", "alt": 0.0, "ust": 1.0, "kaynak": "metrik tanimi geregi balanced accuracy in [0,1]"},
+        {"tur": "ikincil_aralik", "metrik": "val_auc_makro", "alt": 0.0, "ust": 1.0},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 1, "ust": 900},
+        {"tur": "min_kosum", "n": 1}
+      ]
+    },
+    "2": {
+      "aciklama": "ON-UCUS — tam veri, tam kod yolu, kisaltilmis (3/20 epoch), 2 seed. Dogru VE beklendigi gibi mi: sans ustu, sizinti tavaninin alti, seed'ler farkli.",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "farkli_seedler_farkli"},
+        {"tur": "aralik", "varyant": "baseline-onucus", "alt": 0.30, "ust": 0.84,
+         "kaynak": "Cipa: Karabiyik et al. 2026 Sensors 26:7198 Tab.4 (EffNet-B0 duz CE, 20 epoch, Adam 1e-4: 0.658+-0.019) ve Gessert et al. 2018 arXiv:1808.01694 Tab.II (agirliksiz CE 0.757) -> tam egitim YESIL [0.62, 0.80], sizinti tavani 0.84 (notlar/literatur-cipa.md §3.3). Kisaltilmis egitim (3/20 epoch, sabit lr 1e-4) icin ALT sinir gevsetildi: 0.30 = sans (0.143) + ~0.16; 3 epoch'ta azinlik siniflari (DF, VASC) henuz ogrenilmemis olabilir. UST sinir GEVSETILMEDI (0.84 = KIRMIZI sizinti tavani)."},
+        {"tur": "ikincil_aralik", "metrik": "val_bacc", "alt": 0.143, "ust": 0.84},
+        {"tur": "ikincil_aralik", "metrik": "val_auc_makro", "alt": 0.70, "ust": 0.995},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 1, "ust": 1500},
+        {"tur": "sure_orani", "referans": "baseline-onucus", "en_cok": 3.0},
+        {"tur": "min_kosum", "n": 2}
+      ],
+      "_auc_kaynak": "makro AUC literaturu 0.95-0.98 (Gessert 2018 Tab.II agirliksiz 0.976; Shen 2022 Tab.2 0.975); 3 epoch icin alt sinir 0.70'e gevsetildi; 0.995 ustu sizinti supheli."
+    },
+    "3": {
+      "aciklama": "TAM — 20 epoch, 3 seed (0,1,2), Karabiyik 2026 Tab.4 protokolu (+ RRC, AMP, val-BAcc ile epoch secimi; rakip/KURULUM.md protokol farklari). Kuyruk son asamadan sonra kapi kosmaz; bu kurallar sef tarafindan `beklenti_kontrol.py --asama 3` ile ve replikasyon_kapisi.py ile denetlenir.",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "farkli_seedler_farkli"},
+        {"tur": "min_kosum", "n": 3},
+        {"tur": "aralik", "varyant": "baseline", "alt": 0.62, "ust": 0.80,
+         "kaynak": "notlar/literatur-cipa.md §3.3: lit 0.66 (Karabiyik et al. 2026 Sensors 26:7198 Tab.4, EffNet-B0 duz CE 224, lezyon-gruplu 5-kat OOF, 3 seed) - 0.76 (Gessert et al. 2018 arXiv:1808.01694 Tab.II DenseNet121 agirliksiz CE, lezyon-gruplu CV), tolerans +-0.04 (A1 seed std 0.0188 x2)"},
+        {"tur": "ikincil_aralik", "metrik": "val_bacc", "alt": 0.143, "ust": 0.84},
+        {"tur": "ikincil_aralik", "metrik": "val_auc_makro", "alt": 0.90, "ust": 0.995},
+        {"tur": "ikincil_aralik", "metrik": "tam_protokol", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 60, "ust": 3600}
+      ]
+    }
+  }
+}

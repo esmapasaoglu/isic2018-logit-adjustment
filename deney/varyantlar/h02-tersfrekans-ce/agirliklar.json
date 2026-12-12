@@ -1,0 +1,25 @@
+{
+  "kaynak": "data/splits/train.csv (rakip_kos.split_oku, sha256 dogrulamali)",
+  "N": 8511,
+  "K": 7,
+  "formul": "w_c = N/(K*n_c)",
+  "sinif_sayilari": {
+    "MEL": 945,
+    "NV": 5699,
+    "BCC": 436,
+    "AKIEC": 278,
+    "BKL": 934,
+    "DF": 98,
+    "VASC": 121
+  },
+  "agirlik": {
+    "MEL": 1.2866213151927437,
+    "NV": 0.21334569974682274,
+    "BCC": 2.7886631716906947,
+    "AKIEC": 4.373586844809866,
+    "BKL": 1.3017742428877332,
+    "DF": 12.406705539358601,
+    "VASC": 10.04840613931523
+  },
+  "uretici": "scripts/tur1_birim_kontrol.py"
+}

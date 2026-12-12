@@ -1,0 +1,21 @@
+{
+  "_aciklama": "ON-KAYIT (deney-yurutucu, K4b tur 3, 2026-12-03; SIRALAMA Tur 3 (mtime 01:17) SONRASI, kuyruk/tur3b.jsonl'den ONCE yazildi). Kuyruk 'tur3b' = GUC UZATMASI (SIRALAMA Tur 3 'Guc uzatmasi (H05 s3,s4 + H01 s3,s4) — on-kayitli okuma'): h05-cozunurluk-384 s3,s4 (onbellek_384, 384 px) -> h01-la-kayip s3,s4 (onbellek_256, 224 px). Komutlar tur2 (H05) / tur1 (H01) tam asama komutlarinin AYNISI, yalniz --seed farkli (tur3_birim_kontrol.py K4c); varyant adlari korunur -> leaderboard n=5 havuzlar. Komutlar tur 1/2'de duman + on-ucustan gectigi icin DOGRUDAN asama 3 (SIRALAMA). Karar degistirmez (M9): n=5 yalniz iddia gucu etiketi (tur3_ikincil.py --guc). Ayni seed'ler H07/H08 UZAT'inin ve A(a) kosullu s3,s4'un eslestirme ebeveynidir. tur3'ten BAGIMSIZ, ayri baslatilir (colab/tur3b_baslat.sh); tur3 bitince otomatik baslatma YOK. Tek asamali kuyrukta kademeli kapi kosmaz; `beklenti_kontrol.py --kuyruk tur3b --asama 3` Colab betiginde kosar. Kurallar kosum sonrasi DEGISTIRILMEZ (duzeltme: tur3b-v2).",
+  "metrik": "val_bacc",
+  "yon": "max",
+  "asama": {
+    "3": {
+      "aciklama": "TAM — h05-cozunurluk-384 s3,s4 + h01-la-kayip s3,s4, 20 epoch, tur1/tur2 ile birebir ayni protokol.",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "farkli_seedler_farkli"},
+        {"tur": "kollar_farkli"},
+        {"tur": "min_kosum", "n": 4},
+        {"tur": "aralik", "varyant": "h05-cozunurluk-384", "alt": 0.62, "ust": 0.84,
+         "kaynak": "SIRALAMA Tur 3 guc uzatmasi beklentisi aralik [0.62, 0.84] (literatur-cipa §3.3 YESIL alt / KIRMIZI tavan); H05 s0-s2 0.7682/0.7694/0.7774"},
+        {"tur": "aralik", "varyant": "h01-la-kayip", "alt": 0.62, "ust": 0.84,
+         "kaynak": "SIRALAMA Tur 3 guc uzatmasi beklentisi aralik [0.62, 0.84] (literatur-cipa §3.3); H01 s0-s2 0.7524/0.7420/0.7766"},
+        {"tur": "ikincil_aralik", "metrik": "tam_protokol", "alt": 1, "ust": 1}
+      ]
+    }
+  }
+}

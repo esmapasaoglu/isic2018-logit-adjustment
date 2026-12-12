@@ -1,0 +1,6 @@
+[GECTI] LOG 20261203-040604_h05-cozunurluk-384_s3: varyant=h05-cozunurluk-384 val_bacc=0.7808714611220106 param=4016515 ob=384 img=384 lr=['1.000e-04', '1.000e-04', '1.000e-04']..['1.000e-04'] egitim_sure_sn=2888.4
+[GECTI] LOG 20261203-045435_h05-cozunurluk-384_s4: varyant=h05-cozunurluk-384 val_bacc=0.8105320342368044 param=4016515 ob=384 img=384 lr=['1.000e-04', '1.000e-04', '1.000e-04']..['1.000e-04'] egitim_sure_sn=2848.9
+[GECTI] LOG 20261203-054234_h01-la-kayip_s3: varyant=h01-la-kayip val_bacc=0.7549011891992424 param=4016515 ob=256 img=224 lr=['1.000e-04', '1.000e-04', '1.000e-04']..['1.000e-04'] egitim_sure_sn=1223.0
+[GECTI] LOG 20261203-060321_h01-la-kayip_s4: varyant=h01-la-kayip val_bacc=0.7969021735203754 param=4016515 ob=256 img=224 lr=['1.000e-04', '1.000e-04', '1.000e-04']..['1.000e-04'] egitim_sure_sn=1185.8
+
+[tur3-birim] 4/4 GECTI

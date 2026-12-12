@@ -1,0 +1,3 @@
+epoch,lr,train_loss,val_bacc,val_auc_makro,val_acc,val_nll,val_bacc_resmi_val,epoch_sure_sn
+1,1.000e-04,3.54266,0.10965,0.50140,0.07229,4.56144,0.08661,51.3
+2,1.000e-04,2.56771,0.11147,0.49717,0.18072,3.33326,0.05993,27.5

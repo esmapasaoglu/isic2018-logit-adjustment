@@ -1,0 +1,46 @@
+{
+  "run_id": "20261202-154634_ebeveyn-h01-onucus_s1",
+  "varyant": "ebeveyn-h01-onucus",
+  "seed": "1",
+  "etiket": "ebeveyn referans kolu: H01 la_tau1 komutu (varyantlar/h01-la-kayip/kos.py --loss la_tau1), asama 2; tur2 asama-2 beklenti kapisi (yon_vs/tavan/sure_orani/kollar_farkli) icin ayni oturumda yeniden olcum",
+  "ebeveyn": null,
+  "hipotez": null,
+  "kuyruk": "tur2",
+  "asama": 2,
+  "kural": {
+    "nan_kes": true,
+    "min_adim": 2,
+    "alt_sinir": {
+      "val_bacc": 0.2
+    },
+    "sabit_sn": 600,
+    "ilerleme_zorunlu_sn": 900
+  },
+  "komut": [
+    "python",
+    "varyantlar/h01-la-kayip/kos.py",
+    "--veri-kok",
+    "/content/isic34/data/isic2018",
+    "--splits",
+    "data/splits",
+    "--run-dir",
+    "/content/isic34/WS/runs/20261202-154634_ebeveyn-h01-onucus_s1",
+    "--seed",
+    "1",
+    "--asama",
+    "2",
+    "--epoch",
+    "3",
+    "--onbellek",
+    "/content/isic34/data/onbellek_256",
+    "--cihaz",
+    "cuda",
+    "--workers",
+    "2",
+    "--loss",
+    "la_tau1"
+  ],
+  "cwd": "/content/isic34/WS",
+  "baslangic": "2026-12-02T15:46:36",
+  "makine": "2f7f46b4c297"
+}

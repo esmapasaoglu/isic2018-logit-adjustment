@@ -1,0 +1,9 @@
+# 2026-12-04T07:32:49 $ python scripts/k5_test_degerlendir.py degerlendir --kaynak 20261203-040604_h05-cozunurluk-384_s3 --split test --run-dir /content/isic34/WS/runs/20261204-073248_h05-cozunurluk-384-test_s3 --kilit-ac K5-TEST-TEK-ACILIS --cihaz cuda --veri-kok /content/isic34/data/isic2018 --workers 2
+[k5-test] TEST 20261203-040604_h05-cozunurluk-384_s3 mod=tam bacc=0.7377 auc=0.9659
+/usr/local/lib/python3.13/dist-packages/sklearn/metrics/_classification.py:2524: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/usr/local/lib/python3.13/dist-packages/sklearn/metrics/_classification.py:2524: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/usr/local/lib/python3.13/dist-packages/sklearn/metrics/_classification.py:2524: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[k5-test] BITTI 20261203-040604_h05-cozunurluk-384_s3 -> /content/isic34/WS/runs/20261204-073248_h05-cozunurluk-384-test_s3/metrics.json test_bacc=0.7377

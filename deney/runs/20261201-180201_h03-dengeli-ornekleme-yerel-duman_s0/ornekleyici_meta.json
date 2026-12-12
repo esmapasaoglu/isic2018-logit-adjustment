@@ -1,0 +1,17 @@
+{
+  "varyant": "h03-dengeli-ornekleme",
+  "ornekleyici": "sinif_dengeli",
+  "formul": "w_i = 1/n_{y_i}, num_samples=len(train), replacement=True, generator=rakip_kos g (seed)",
+  "kaynak": "rakip_kos tr satirlari (yalniz train.csv / alt kumesi)",
+  "n_train": 205,
+  "sinif_sayilari": {
+    "MEL": 22,
+    "NV": 134,
+    "BCC": 10,
+    "AKIEC": 7,
+    "BKL": 22,
+    "DF": 5,
+    "VASC": 5
+  },
+  "beklenen_sinif_basina": 29.285714285714285
+}

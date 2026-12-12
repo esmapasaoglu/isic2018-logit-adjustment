@@ -1,0 +1,9 @@
+{
+ "zaman_utc": "2026-12-04T07:25:30",
+ "test_csv_sha256": "296ef2363bbbf398d130494c49637bb2c3ef10aef62097323105657e9072e855",
+ "test_csv_kaynak": "/content/drive/MyDrive/isic34_k5_test/kilit/test.csv",
+ "protokol_sha256": "6ede2857a2b568181f7d25e60ba236a5c7fb9f7a76c8e239aec27c18a7481a3a",
+ "r1_csv_sha256": "79c9a258c654c9037ebd94649f51c322bdfd47b4b67de9ecfe2632c21bb4cbc0",
+ "plan_sha256": "21f1173cff97dab83ea11962d5e89dbafe33653d5e43dc0f02071ffa334bd96b",
+ "not": "K5 tek acilis (k5-protokol \u00a74, SAPMA-1)"
+}

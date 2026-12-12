@@ -1,0 +1,13 @@
+[GECTI] LOG 20261202-223858_h05-abl-a-onbellek384-img224-duman_s0: varyant=h05-abl-a-onbellek384-img224-duman val_bacc=0.3156264787843735 param=4016515 ob=384 img=224 lr=['1.000e-04', '1.000e-04']..['1.000e-04'] egitim_sure_sn=67.4
+[GECTI] LOG 20261202-224016_h07-cosine-lr-duman_s0: varyant=h07-cosine-lr-duman val_bacc=0.26241594662647294 param=4016515 ob=384 img=384 lr=['1.000e-04', '5.050e-05']..['5.050e-05'] egitim_sure_sn=101.4
+[GECTI] LOG 20261202-224210_h08-geometrik-ra-duman_s0: varyant=h08-geometrik-ra-duman val_bacc=0.3367053998632946 param=4016515 ob=384 img=384 lr=['1.000e-04', '1.000e-04']..['1.000e-04'] egitim_sure_sn=115.1
+[GECTI] LOG 20261202-224415_ebeveyn-h05-onucus_s0: varyant=ebeveyn-h05-onucus val_bacc=0.6973533866906525 param=4016515 ob=384 img=384 lr=['1.000e-04', '1.000e-04', '1.000e-04']..['1.000e-04'] egitim_sure_sn=530.9
+[GECTI] LOG 20261202-225324_ebeveyn-h05-onucus_s1: varyant=ebeveyn-h05-onucus val_bacc=0.6637057711250013 param=4016515 ob=384 img=384 lr=['1.000e-04', '1.000e-04', '1.000e-04']..['1.000e-04'] egitim_sure_sn=526.9
+[GECTI] LOG 20261202-230237_h05-abl-a-onbellek384-img224-onucus_s0: varyant=h05-abl-a-onbellek384-img224-onucus val_bacc=0.6756073440671136 param=4016515 ob=384 img=224 lr=['1.000e-04', '1.000e-04', '1.000e-04']..['1.000e-04'] egitim_sure_sn=270.2
+[GECTI] LOG 20261202-230733_h05-abl-a-onbellek384-img224-onucus_s1: varyant=h05-abl-a-onbellek384-img224-onucus val_bacc=0.6723763150104263 param=4016515 ob=384 img=224 lr=['1.000e-04', '1.000e-04', '1.000e-04']..['1.000e-04'] egitim_sure_sn=259.0
+[GECTI] LOG 20261202-231212_h07-cosine-lr-onucus_s0: varyant=h07-cosine-lr-onucus val_bacc=0.7020820462174141 param=4016515 ob=384 img=384 lr=['1.000e-04', '7.525e-05', '2.575e-05']..['2.575e-05'] egitim_sure_sn=523.4
+[GECTI] LOG 20261202-232116_h07-cosine-lr-onucus_s1: varyant=h07-cosine-lr-onucus val_bacc=0.6753436106509741 param=4016515 ob=384 img=384 lr=['1.000e-04', '7.525e-05', '2.575e-05']..['2.575e-05'] egitim_sure_sn=530.6
+[GECTI] LOG 20261202-233035_h08-geometrik-ra-onucus_s0: varyant=h08-geometrik-ra-onucus val_bacc=0.7085584322805056 param=4016515 ob=384 img=384 lr=['1.000e-04', '1.000e-04', '1.000e-04']..['1.000e-04'] egitim_sure_sn=804.9
+[GECTI] LOG 20261202-234426_h08-geometrik-ra-onucus_s1: varyant=h08-geometrik-ra-onucus val_bacc=0.6700917915303869 param=4016515 ob=384 img=384 lr=['1.000e-04', '1.000e-04', '1.000e-04']..['1.000e-04'] egitim_sure_sn=799.1
+
+[tur3-birim] 11/11 GECTI

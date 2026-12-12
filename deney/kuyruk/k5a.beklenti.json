@@ -1,0 +1,71 @@
+{
+ "_aciklama": "ON-KAYIT (deney-yurutucu, K5 ablasyon kuyrugu k5a, 2026-12-03; sef K5 karari (orkestrasyon_durumu.md 'K4c/4d tur4 KARAR') ve hipotezler/H09.md SONRASI, kuyruk/k5a.jsonl'den ONCE yazildi; kosum sonrasi DEGISTIRILMEZ — duzeltme yeni adla (-v2)). Kollar: H09@K = h09-metadata-fuzyon (H09 karti ANA MOD; tur4a/tur4b satirlariyla BIREBIR ayni komut), B384-meta = baseline-onbellek384-meta (H09 karti Ablasyon (a): B384 + ayni metadata dali, duz CE; KART DEGIL). Kurallar: H09 icin H09.md 'Kuyruk beklenti taslagi' (ana mod) AYNEN; B384-meta icin ayni taslak (ayni dal, ayni 224/onbellek_384 hatti) + SIRALAMA Tur 4 adalet kolu saglik maddesinden gerekceli aralik (asama 3, asagida). TEKNIK NOT 1 (referans kollari): beklenti_kontrol.py kosumlari kuyruk adina gore suzer -> on-ucus referanslari kuyruk ICINDE: ebeveyn-k-onucus (K komutu aynen; tur4 REF_K satiri) ve ebeveyn-b384-onucus (B384 komutu aynen, asama 2; B384'un tur4y'de on-ucusu yoktu). TEKNIK NOT 2 (paylasilan kurallar): 'sure_orani' ve 'ikincil_aralik' varyanta gore suzulemez -> sure_orani tek referans ebeveyn-k-onucus'a gore (dort kolun hepsi 224 px / onbellek_384 hatti; B384 tam 1 345 s ~ K 1 365 s -> beklenen oran ~1.0-1.1; H09 karti 1.5); param_sayisi asama 2'de referanslar 4 016 515, metadata'li kollar 4 089 987 -> aralik [4 016 515, 4 089 987], asama 1/3'te yalniz metadata'li kollar -> tam esitlik 4 089 987 (plasebo yakalayici). TEKNIK NOT 3 (kuyruk-disi referans): asama-3 tavan/yon (H09@K vs K; B384-meta vs B384) referanslari tur3-v2 / tur4y kuyruklarinda -> kapida ifade edilemez; k5 ikincil okumasinda (k5-protokol §5) mekanik. TEKNIK NOT 4 (kademeli risk, tur3 dersi): asama-1/2 IHLALI butun kuyrugu durdurur. H09-384 on-ucusunda metadata kazanci +0.068 idi (0.7505 vs ebeveyn-h05-onucus 0.6822; tavan 0.08'in %85'i) -> B384-meta'da (DF tavan payi daha genis) tavan IHLALI olasidir; bu bir esik GEVSETME gerekcesi DEGILDIR. Ihlalde sef beklenti-ihlali.md teshisi yapar; devam karari verilirse hazir yedek kuyruk/k5a-v2 (yalniz asama 3, ayni 6 satir; beklentisi simdiden yazili). Sans duzeyi 7 sinif BAcc = 0.143. On-ucus yalniz SAGLIK kapisidir; karar/siralama icin kullanilmaz.",
+ "metrik": "val_bacc",
+ "yon": "max",
+ "asama": {
+  "1": {
+   "aciklama": "DUMAN — B384-meta ve H09@K kod yolu GPU'da; 1 seed, 2 epoch, 700/350. Sans ustu sart KOSULMAZ. Ek denetim (kosucularin kendi SystemExit korumalari + k5_birim_kontrol.py --log-denetim): meta_config 18 oznitelik, param 4 089 987, ilk batch metadata sifir degil; B384-meta loss=ce, H09@K loss=la_tau1; onbellek kisa_kenar 384; img 224.",
+   "kurallar": [
+    {"tur": "sonlu"},
+    {"tur": "aralik", "alt": 0.0, "ust": 1.0, "kaynak": "metrik tanimi geregi BAcc in [0,1] (H09 karti asama 1)"},
+    {"tur": "ikincil_aralik", "metrik": "val_auc_makro", "alt": 0.0, "ust": 1.0},
+    {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 1, "ust": 1800},
+    {"tur": "ikincil_aralik", "metrik": "param_sayisi", "alt": 4089987, "ust": 4089987,
+     "_not": "iki kol da metadata'li: B0 4 016 515 + dal 71 680 + bas farki 1 792 = 4 089 987 (tur4 birim K1g; H09-384 kosumlari)"},
+    {"tur": "ikincil_aralik", "metrik": "onbellek_kisa_kenar", "alt": 384, "ust": 384},
+    {"tur": "min_kosum", "n": 2}
+   ],
+   "_kollar": ["baseline-onbellek384-meta-duman", "h09-metadata-fuzyon-duman"]
+  },
+  "2": {
+   "aciklama": "ON-UCUS — tam veri, 3/20 epoch; referanslar ebeveyn-b384-onucus s0,s1 ve ebeveyn-k-onucus s0,s1 (once) + B384-meta, H09@K s0,s1. P: cokme yok, sonlu, seed'ler farkli, kollar (referanslar dahil) bit-bit farkli (plasebo). E: H09 kartinin toleransli yonu (-0.04) ve 3-epoch tavani (0.08) her metadata kolu kendi ebeveynine gore; sure orani 1.5.",
+   "kurallar": [
+    {"tur": "sonlu"},
+    {"tur": "farkli_seedler_farkli"},
+    {"tur": "kollar_farkli"},
+    {"tur": "min_kosum", "n": 8},
+    {"tur": "aralik", "varyant": "ebeveyn-k-onucus", "alt": 0.3, "ust": 0.84,
+     "kaynak": "ayni komut tur3 h05-abl-a-onbellek384-img224-onucus 0.6756 / 0.6724; k3 asama-2 gerekcesi alt 0.30 = sans 0.143 + ~0.16; ust KIRMIZI 0.84 (literatur-cipa §3.3)"},
+    {"tur": "aralik", "varyant": "ebeveyn-b384-onucus", "alt": 0.3, "ust": 0.84,
+     "kaynak": "k3 baseline-onucus (256) 0.5645 / 0.5512; ayni gerekce: alt 0.30, ust KIRMIZI 0.84 (literatur-cipa §3.3)"},
+    {"tur": "aralik", "varyant": "h09-metadata-fuzyon-onucus", "alt": 0.3, "ust": 0.84,
+     "kaynak": "H09 karti asama 2 aynen (alt 0.30, ust KIRMIZI 0.84)"},
+    {"tur": "aralik", "varyant": "baseline-onbellek384-meta-onucus", "alt": 0.3, "ust": 0.84,
+     "kaynak": "H09 karti asama 2 (ayni dal) aynen (alt 0.30, ust KIRMIZI 0.84)"},
+    {"tur": "yon_vs", "varyant": "h09-metadata-fuzyon-onucus", "referans": "ebeveyn-k-onucus", "beklenen": "+", "en_az": -0.04,
+     "kaynak": "H09 karti asama 2: yeni baslatilan dal ilk epoch'larda gurultu ekleyebilir; yalniz saglik"},
+    {"tur": "yon_vs", "varyant": "baseline-onbellek384-meta-onucus", "referans": "ebeveyn-b384-onucus", "beklenen": "+", "en_az": -0.04,
+     "kaynak": "H09 karti asama 2 kurali ayni dala, adalet ebeveynine (B384) gore; yalniz saglik"},
+    {"tur": "tavan", "varyant": "h09-metadata-fuzyon-onucus", "referans": "ebeveyn-k-onucus", "en_cok": 0.08,
+     "kaynak": "H09 karti asama 2: tam-egitim esigi 0.04 (literatur-cipa §5 '> +4') x 2; yalniz kisaltilmis asama"},
+    {"tur": "tavan", "varyant": "baseline-onbellek384-meta-onucus", "referans": "ebeveyn-b384-onucus", "en_cok": 0.08,
+     "kaynak": "H09 karti asama 2 (ayni dal) aynen: 0.04 x 2 (literatur-cipa §5); GEVSETILMEDI — risk TEKNIK NOT 4"},
+    {"tur": "sure_orani", "referans": "ebeveyn-k-onucus", "en_cok": 1.5,
+     "kaynak": "H09 karti asama 2 sure_orani en_cok 1.5 (metadata maliyet eklememeli); paylasilan (TEKNIK NOT 2)"},
+    {"tur": "ikincil_aralik", "metrik": "val_auc_makro", "alt": 0.7, "ust": 0.995,
+     "_not": "H09 karti asama 2; 0.995 ustu sizinti supheli"},
+    {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 1, "ust": 1500, "_not": "H09 karti asama 2 ust 1500"},
+    {"tur": "ikincil_aralik", "metrik": "param_sayisi", "alt": 4016515, "ust": 4089987, "_not": "TEKNIK NOT 2"},
+    {"tur": "ikincil_aralik", "metrik": "onbellek_kisa_kenar", "alt": 384, "ust": 384}
+   ]
+  },
+  "3": {
+   "aciklama": "TAM — B384-meta s0,s1,s2 -> H09@K s0,s1,s2 (20 ep). Son asama: kapi degil, kayit (Colab betigi beklenti_kontrol --asama 3). Kuyruk-disi referansli kurallar (H09@K tavan/sure vs K; B384-meta vs B384) k5-protokol §5 ikincil okumasinda.",
+   "kurallar": [
+    {"tur": "sonlu"},
+    {"tur": "farkli_seedler_farkli"},
+    {"tur": "kollar_farkli"},
+    {"tur": "min_kosum", "n": 6},
+    {"tur": "aralik", "varyant": "h09-metadata-fuzyon", "alt": 0.62, "ust": 0.84,
+     "kaynak": "H09 karti asama 3 aynen: literatur-cipa §3.3 YESIL alt 0.62, KIRMIZI sizinti tavani 0.84 (ortalama; her-seed okumasi k5 ikincilde, tahlil-tur4 §7-2)"},
+    {"tur": "aralik", "varyant": "baseline-onbellek384-meta", "alt": 0.62, "ust": 0.84,
+     "kaynak": "GEREKCELI (B384 adalet kolu [0.62, 0.80] -> metadata'li kol): alt 0.62 = B384 saglik alt siniri (cipa YESIL alt; metadata rakibi bu bandin altina dusurmemeli). Ust: B384'un 0.80'i GORUNTU-TEK literatur bandindan (0.66-0.76 + tol 0.04; literatur-cipa §3.3) turetilmisti; metadata'li kol icin bu bant gecersiz, cunku ayni dal tur-4'te +5.60 puan olculdu (H09-384 - H05; DF payi +4.20) ve B384'un DF recall'u (0.510) H05'inkinden (0.667) dusuk -> DF payi daha da buyuk olabilir. Beklenen merkez 0.7116 + 0.056 = 0.768; seed std 0.014-0.016 ile 2 sigma ust ~0.80 -> 'beklenen bant' [0.70, 0.80] (0.80-0.84 = SARI not, k5 ikincilde DF kirilimi zorunlu). Kapi ust siniri = cipa KIRMIZI sizinti tavani 0.84 (H09 karti asama 3 ile ayni; metadata'li kollarin ortak tavani). Gevsetme degil: B384'un kendi kurali degismedi; bu yeni kolun on-kayitli ilk araligidir."},
+    {"tur": "ikincil_aralik", "metrik": "val_auc_makro", "alt": 0.9, "ust": 0.995, "_not": "H09 karti asama 3"},
+    {"tur": "ikincil_aralik", "metrik": "tam_protokol", "alt": 1, "ust": 1},
+    {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 60, "ust": 2700, "_not": "H09 karti asama 3 (K 1 345-1 397 s; B384 1 321-1 359 s)"},
+    {"tur": "ikincil_aralik", "metrik": "param_sayisi", "alt": 4089987, "ust": 4089987},
+    {"tur": "ikincil_aralik", "metrik": "onbellek_kisa_kenar", "alt": 384, "ust": 384}
+   ]
+  }
+ }
+}

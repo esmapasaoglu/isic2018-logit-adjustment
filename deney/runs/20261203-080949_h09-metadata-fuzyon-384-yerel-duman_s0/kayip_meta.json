@@ -1,0 +1,35 @@
+{
+  "varyant": "h01-la-kayip",
+  "kayip": "la_tau1",
+  "tau": 1.0,
+  "kaynak": "rakip_kos.sinif_sayilari (yalniz train.csv satirlari / alt kumesi)",
+  "n_train": 57,
+  "sinif_sayilari": {
+    "MEL": 5,
+    "NV": 27,
+    "BCC": 5,
+    "AKIEC": 5,
+    "BKL": 5,
+    "DF": 5,
+    "VASC": 5
+  },
+  "pi": {
+    "MEL": 0.08771929824561403,
+    "NV": 0.47368421052631576,
+    "BCC": 0.08771929824561403,
+    "AKIEC": 0.08771929824561403,
+    "BKL": 0.08771929824561403,
+    "DF": 0.08771929824561403,
+    "VASC": 0.08771929824561403
+  },
+  "log_pi": {
+    "MEL": -2.4336133554004498,
+    "NV": -0.7472144018302211,
+    "BCC": -2.4336133554004498,
+    "AKIEC": -2.4336133554004498,
+    "BKL": -2.4336133554004498,
+    "DF": -2.4336133554004498,
+    "VASC": -2.4336133554004498
+  },
+  "cikarim": "ham z (rakip_kos.tahmin_et softmax(model(x))); kayip degerlendirmede kullanilmaz"
+}

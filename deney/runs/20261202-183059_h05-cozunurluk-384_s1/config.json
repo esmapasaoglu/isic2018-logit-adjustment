@@ -1,0 +1,48 @@
+{
+  "run_id": "20261202-183059_h05-cozunurluk-384_s1",
+  "varyant": "h05-cozunurluk-384",
+  "seed": "1",
+  "etiket": "H05 girdi cozunurlugu 224->384 px (onbellek kisa kenar 256->384), ebeveyn H01 la_tau1",
+  "ebeveyn": "20261202-121201_h01-la-kayip_s1",
+  "hipotez": "H05",
+  "kuyruk": "tur2",
+  "asama": 3,
+  "kural": {
+    "nan_kes": true,
+    "min_adim": 3,
+    "alt_sinir": {
+      "val_bacc": 0.25
+    },
+    "sabit_sn": 900,
+    "ilerleme_zorunlu_sn": 900
+  },
+  "komut": [
+    "python",
+    "varyantlar/h05-cozunurluk-384/kos.py",
+    "--veri-kok",
+    "/content/isic34/data/isic2018",
+    "--splits",
+    "data/splits",
+    "--run-dir",
+    "/content/isic34/WS/runs/20261202-183059_h05-cozunurluk-384_s1",
+    "--seed",
+    "1",
+    "--asama",
+    "3",
+    "--epoch",
+    "20",
+    "--onbellek",
+    "/content/isic34/data/onbellek_384",
+    "--cihaz",
+    "cuda",
+    "--workers",
+    "2",
+    "--loss",
+    "la_tau1",
+    "--img",
+    "384"
+  ],
+  "cwd": "/content/isic34/WS",
+  "baslangic": "2026-12-02T18:31:07",
+  "makine": "2f7f46b4c297"
+}

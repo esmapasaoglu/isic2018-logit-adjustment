@@ -1,0 +1,47 @@
+# 2026-12-03T09:10:26 $ python varyantlar/h09-metadata-fuzyon/kos.py --veri-kok /content/isic34/data/isic2018 --splits data/splits --run-dir /content/isic34/WS/runs/20261203-091024_h09-metadata-fuzyon-384_s0 --seed 0 --asama 3 --epoch 20 --onbellek /content/isic34/data/onbellek_384 --cihaz cuda --workers 2 --loss la_tau1 --img 384
+[h09] varyant=h09-metadata-fuzyon-384 ebeveyn=H05 (yedek); oznitelikler (18) = ['yas_z', 'yas_eksik', 'sex_male', 'sex_female', 'loc_abdomen', 'loc_acral', 'loc_back', 'loc_chest', 'loc_ear', 'loc_face', 'loc_foot', 'loc_genital', 'loc_hand', 'loc_lower extremity', 'loc_neck', 'loc_scalp', 'loc_trunk', 'loc_upper extremity']; yas ort/std (train) = 51.957/17.034; val yas-eksik orani = 0.0113; p_eksik(egitim) = 0.1
+[h05] onbellek denetimi GECTI: /content/isic34/data/onbellek_384 kisa_kenar=384 boyut=[512, 384] split_sha256={'train.csv': '0d5c2a689617', 'val.csv': '686b131ab85f', 'resmi_val.csv': '74b384aeef5c'}
+[rakip] 2026-12-03T09:10:32 cihaz=cuda:0 / Tesla T4 amp=True torch=2.14.1+cu130 timm=1.0.31
+[rakip] train 8511/8511  val 1504/1504  resmi_val 193  sinif(train)={'MEL': 945, 'NV': 5699, 'BCC': 436, 'AKIEC': 278, 'BKL': 934, 'DF': 98, 'VASC': 121}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[h09] model: MetaFuzyon(B0 num_classes=0 [1280] + meta_dal 2x256 BN ReLU Dropout0.4 -> Linear(1536, 7)); param_sayisi=4089987 (K 4016515; fark +73472)
+[rakip] egitim donusumu: Compose(
+    RandomResizedCropAndInterpolation(size=(384, 384), scale=(0.08, 1.0), ratio=(0.75, 1.3333), interpolation=bicubic)
+    RandomHorizontalFlip(p=0.5)
+    RandomVerticalFlip(p=0.5)
+    ColorJitter(brightness=(0.8, 1.2), contrast=(0.8, 1.2), saturation=(0.8, 1.2), hue=None)
+    MaybeToTensor()
+    Normalize(mean=tensor([0.4850, 0.4560, 0.4060]), std=tensor([0.2290, 0.2240, 0.2250]))
+)
+[rakip] degerlendirme donusumu: Compose(
+    Resize(size=(384, 384), interpolation=bicubic, max_size=None, antialias=True)
+    CenterCrop(size=(384, 384))
+    MaybeToTensor()
+    Normalize(mean=tensor([0.4850, 0.4560, 0.4060]), std=tensor([0.2290, 0.2240, 0.2250]))
+)
+[rakip] onbellek: /content/isic34/data/onbellek_384 kisa_kenar=384 boyut=[512, 384]
+[h01] kayip: CE(z + 1.0*log pi, y)  pi(train)={'MEL': 0.11103, 'NV': 0.6696, 'BCC': 0.05123, 'AKIEC': 0.03266, 'BKL': 0.10974, 'DF': 0.01151, 'VASC': 0.01422}
+[h09] ilk egitim batch'i: {'batch': 32, 'metadata_sifirdan_farkli_satir_orani': 1.0, 'yas_eksik_orani': 0.15625}
+[rakip] epoch 1/20 lr=1.00e-04 train_loss=0.7145 val_bacc=0.6704 val_auc=0.9386 val_acc=0.7121 resmi_val_bacc=0.5814 (223.4s)
+[rakip] epoch 2/20 lr=1.00e-04 train_loss=0.4999 val_bacc=0.7528 val_auc=0.9641 val_acc=0.7926 resmi_val_bacc=0.7018 (166.5s)
+[rakip] epoch 3/20 lr=1.00e-04 train_loss=0.4331 val_bacc=0.7473 val_auc=0.9565 val_acc=0.7460 resmi_val_bacc=0.7703 (165.0s)
+[rakip] epoch 4/20 lr=1.00e-04 train_loss=0.3696 val_bacc=0.8051 val_auc=0.9727 val_acc=0.7939 resmi_val_bacc=0.7017 (164.2s)
+[rakip] epoch 5/20 lr=1.00e-04 train_loss=0.3305 val_bacc=0.8282 val_auc=0.9757 val_acc=0.8092 resmi_val_bacc=0.8377 (164.1s)
+[rakip] epoch 6/20 lr=1.00e-04 train_loss=0.2952 val_bacc=0.8223 val_auc=0.9750 val_acc=0.8118 resmi_val_bacc=0.8484 (163.8s)
+[rakip] epoch 7/20 lr=1.00e-04 train_loss=0.2706 val_bacc=0.8072 val_auc=0.9659 val_acc=0.7733 resmi_val_bacc=0.8487 (162.1s)
+[rakip] epoch 8/20 lr=1.00e-04 train_loss=0.2442 val_bacc=0.7945 val_auc=0.9716 val_acc=0.8211 resmi_val_bacc=0.8145 (163.6s)
+[rakip] epoch 9/20 lr=1.00e-04 train_loss=0.2154 val_bacc=0.8327 val_auc=0.9724 val_acc=0.8132 resmi_val_bacc=0.8715 (162.4s)
+[rakip] epoch 10/20 lr=1.00e-04 train_loss=0.2044 val_bacc=0.7945 val_auc=0.9748 val_acc=0.8424 resmi_val_bacc=0.8811 (163.4s)
+[rakip] epoch 11/20 lr=1.00e-04 train_loss=0.1809 val_bacc=0.8231 val_auc=0.9699 val_acc=0.8092 resmi_val_bacc=0.8765 (170.8s)
+[rakip] epoch 12/20 lr=1.00e-04 train_loss=0.1866 val_bacc=0.8135 val_auc=0.9724 val_acc=0.8384 resmi_val_bacc=0.8812 (165.7s)
+[rakip] epoch 13/20 lr=1.00e-04 train_loss=0.1717 val_bacc=0.8287 val_auc=0.9751 val_acc=0.8431 resmi_val_bacc=0.8807 (166.7s)
+[rakip] epoch 14/20 lr=1.00e-04 train_loss=0.1517 val_bacc=0.8078 val_auc=0.9746 val_acc=0.8384 resmi_val_bacc=0.9033 (165.5s)
+[rakip] epoch 15/20 lr=1.00e-04 train_loss=0.1522 val_bacc=0.7999 val_auc=0.9728 val_acc=0.8285 resmi_val_bacc=0.7835 (164.2s)
+[rakip] epoch 16/20 lr=1.00e-04 train_loss=0.1440 val_bacc=0.8275 val_auc=0.9720 val_acc=0.8278 resmi_val_bacc=0.8481 (163.5s)
+[rakip] epoch 17/20 lr=1.00e-04 train_loss=0.1421 val_bacc=0.8431 val_auc=0.9739 val_acc=0.8338 resmi_val_bacc=0.8651 (163.7s)
+[rakip] epoch 18/20 lr=1.00e-04 train_loss=0.1407 val_bacc=0.7911 val_auc=0.9703 val_acc=0.8484 resmi_val_bacc=0.8665 (163.4s)
+[rakip] epoch 19/20 lr=1.00e-04 train_loss=0.1293 val_bacc=0.7949 val_auc=0.9719 val_acc=0.8225 resmi_val_bacc=0.9040 (162.5s)
+[rakip] epoch 20/20 lr=1.00e-04 train_loss=0.1168 val_bacc=0.8216 val_auc=0.9754 val_acc=0.8517 resmi_val_bacc=0.8278 (161.5s)
+[rakip] BITTI en_iyi_epoch=17 val_bacc=0.8431 val_auc_makro=0.9739 sure=3346.1s → /content/isic34/WS/runs/20261203-091024_h09-metadata-fuzyon-384_s0/metrics.json
+[h05] bellek_meta: durum=bitti cihaz=Tesla T4 max_allocated=6269.9 MB max_reserved=7196.0 MB oom=False
+[h09] maskeli degerlendirme: tam(yeniden)=0.8431 (metrics 0.8431) tum-maskeli=0.8143 yas-maskeli=0.8370 -> /content/isic34/WS/runs/20261203-091024_h09-metadata-fuzyon-384_s0/metadata_degerlendirme.json

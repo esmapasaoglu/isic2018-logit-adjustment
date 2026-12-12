@@ -1,0 +1,30 @@
+# 2026-12-03T07:55:50 $ C:/Users/1esma/.venvs/isic34-rakip/Scripts/python.exe varyantlar/h09-metadata-fuzyon/kos.py --veri-kok data/isic2018 --onbellek data/onbellek_384 --splits data/splits --run-dir 'C:\Users\1esma\Downloads\yzmakaleuretimskill1\yzmakaleuretimskill\deney_workspace\3-4-isic2018-dengesizlik\runs\20261203-075550_h09-metadata-fuzyon-yerel-duman_s0' --seed 0 --asama 1 --epoch 2 --max-ornek 80 --max-val 70 --cihaz cpu --workers 2 --loss la_tau1 --img 224
+[h09] varyant=h09-metadata-fuzyon ebeveyn=K (h05-abl-a-onbellek384-img224); oznitelikler (18) = ['yas_z', 'yas_eksik', 'sex_male', 'sex_female', 'loc_abdomen', 'loc_acral', 'loc_back', 'loc_chest', 'loc_ear', 'loc_face', 'loc_foot', 'loc_genital', 'loc_hand', 'loc_lower extremity', 'loc_neck', 'loc_scalp', 'loc_trunk', 'loc_upper extremity']; yas ort/std (train) = 51.957/17.034; val yas-eksik orani = 0.0113; p_eksik(egitim) = 0.1
+[h05] onbellek denetimi GECTI: data/onbellek_384 kisa_kenar=384 boyut=[512, 384] split_sha256={'train.csv': '0d5c2a689617', 'val.csv': '686b131ab85f', 'resmi_val.csv': '74b384aeef5c'}
+[abl-a] kol: H01 la_tau1 + onbellek data/onbellek_384 (kisa kenar 384) + --img 224 (H05 ablasyon (a); karar uretmez)
+[rakip] 2026-12-03T07:55:56 cihaz=cpu / AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD (8 cekirdek) amp=False torch=2.15.0+cpu timm=1.0.31
+[rakip] train 92/8511  val 83/1504  resmi_val 193  sinif(train)={'MEL': 9, 'NV': 54, 'BCC': 5, 'AKIEC': 5, 'BKL': 9, 'DF': 5, 'VASC': 5}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[h09] model: MetaFuzyon(B0 num_classes=0 [1280] + meta_dal 2x256 BN ReLU Dropout0.4 -> Linear(1536, 7)); param_sayisi=4089987 (K 4016515; fark +73472)
+[rakip] egitim donusumu: Compose(
+    RandomResizedCropAndInterpolation(size=(224, 224), scale=(0.08, 1.0), ratio=(0.75, 1.3333), interpolation=bicubic)
+    RandomHorizontalFlip(p=0.5)
+    RandomVerticalFlip(p=0.5)
+    ColorJitter(brightness=(0.8, 1.2), contrast=(0.8, 1.2), saturation=(0.8, 1.2), hue=None)
+    MaybeToTensor()
+    Normalize(mean=tensor([0.4850, 0.4560, 0.4060]), std=tensor([0.2290, 0.2240, 0.2250]))
+)
+[rakip] degerlendirme donusumu: Compose(
+    Resize(size=(224, 224), interpolation=bicubic, max_size=None, antialias=True)
+    CenterCrop(size=(224, 224))
+    MaybeToTensor()
+    Normalize(mean=tensor([0.4850, 0.4560, 0.4060]), std=tensor([0.2290, 0.2240, 0.2250]))
+)
+[rakip] onbellek: data/onbellek_384 kisa_kenar=384 boyut=[512, 384]
+[h01] kayip: CE(z + 1.0*log pi, y)  pi(train)={'MEL': 0.09783, 'NV': 0.58696, 'BCC': 0.05435, 'AKIEC': 0.05435, 'BKL': 0.09783, 'DF': 0.05435, 'VASC': 0.05435}
+[h09] ilk egitim batch'i: {'batch': 32, 'metadata_sifirdan_farkli_satir_orani': 1.0, 'yas_eksik_orani': 0.15625}
+[rakip] epoch 1/2 lr=1.00e-04 train_loss=1.4950 val_bacc=0.1107 val_auc=0.4621 val_acc=0.0602 resmi_val_bacc=0.2837 (48.6s)
+[rakip] epoch 2/2 lr=1.00e-04 train_loss=1.3553 val_bacc=0.1204 val_auc=0.5306 val_acc=0.0723 resmi_val_bacc=0.3104 (25.7s)
+[rakip] BITTI en_iyi_epoch=2 val_bacc=0.1204 val_auc_makro=0.5306 sure=74.4s → C:\Users\1esma\Downloads\yzmakaleuretimskill1\yzmakaleuretimskill\deney_workspace\3-4-isic2018-dengesizlik\runs\20261203-075550_h09-metadata-fuzyon-yerel-duman_s0\metrics.json
+[h05] bellek_meta: durum=bitti cihaz=cpu max_allocated=0.0 MB max_reserved=0.0 MB oom=False
+[h09] maskeli degerlendirme: tam(yeniden)=0.1204 (metrics 0.1204) tum-maskeli=0.0918 yas-maskeli=0.0918 -> C:\Users\1esma\Downloads\yzmakaleuretimskill1\yzmakaleuretimskill\deney_workspace\3-4-isic2018-dengesizlik\runs\20261203-075550_h09-metadata-fuzyon-yerel-duman_s0\metadata_degerlendirme.json

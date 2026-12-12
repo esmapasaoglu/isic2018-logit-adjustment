@@ -1,0 +1,11 @@
+[GECTI] LOG 20261203-150332_baseline-onbellek384-meta-duman_s0: baseline-onbellek384-meta-duman: val_bacc=0.24337066442329597 sorun=yok
+[GECTI] LOG 20261203-150447_h09-metadata-fuzyon-duman_s0: h09-metadata-fuzyon-duman: val_bacc=0.29715197083618133 sorun=yok
+[GECTI] LOG 20261203-150601_ebeveyn-b384-onucus_s0: ebeveyn-b384-onucus: val_bacc=0.5822655068029162 sorun=yok
+[GECTI] LOG 20261203-151041_ebeveyn-b384-onucus_s1: ebeveyn-b384-onucus: val_bacc=0.5560990249331988 sorun=yok
+[GECTI] LOG 20261203-151515_ebeveyn-k-onucus_s0: ebeveyn-k-onucus: val_bacc=0.6754653389549297 sorun=yok
+[GECTI] LOG 20261203-151950_ebeveyn-k-onucus_s1: ebeveyn-k-onucus: val_bacc=0.6725183201226104 sorun=yok
+[GECTI] LOG 20261203-152430_baseline-onbellek384-meta-onucus_s0: baseline-onbellek384-meta-onucus: val_bacc=0.6932497068793336 sorun=yok
+[GECTI] LOG 20261203-152950_baseline-onbellek384-meta-onucus_s1: baseline-onbellek384-meta-onucus: val_bacc=0.7046215752056935 sorun=yok
+[GECTI] LOG 20261203-153506_h09-metadata-fuzyon-onucus_s0: h09-metadata-fuzyon-onucus: val_bacc=0.7552026312180276 sorun=yok
+[GECTI] LOG 20261203-154023_h09-metadata-fuzyon-onucus_s1: h09-metadata-fuzyon-onucus: val_bacc=0.7608461579756858 sorun=yok
+[k5-birim] GECTI 10 / KALDI 0 / ATLANDI 0 (toplam 10)

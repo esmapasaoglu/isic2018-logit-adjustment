@@ -1,0 +1,63 @@
+{
+ "zaman": "2026-12-04T11:20:19",
+ "etiket": "KESIF — sonradan, on-kayitsiz, karar uretmez",
+ "betik": "scripts/makale_val_test_uyum.py",
+ "betik_sha256": "fb9894efd9650ac9be262afb6ede85f50422b70d25aaaa3bd0839bfc56537dc8",
+ "makale_ortak_sha256": "076b39d6a3554ee782595c36eb133a0ebeb7cf333ca42a12ddab28908a4aae13",
+ "k5_test_analiz_sha256": "1f5cbc0aa2a6d8d4c9b2f68cbeab26b183cf1ed828a9bc16853bf149206517b9",
+ "numpy": "2.5.4",
+ "python": "3.12.10",
+ "ciktilar": [
+  "sonuclar/makale-val-test-uyum.csv"
+ ],
+ "girdiler": [
+  "runs/20261204-072530_baseline-test_s0/test_pred.csv",
+  "runs/20261204-072559_baseline-test_s1/test_pred.csv",
+  "runs/20261204-072628_baseline-test_s2/test_pred.csv",
+  "runs/20261204-072657_baseline-onbellek384-test_s0/test_pred.csv",
+  "runs/20261204-072730_baseline-onbellek384-test_s1/test_pred.csv",
+  "runs/20261204-072803_baseline-onbellek384-test_s2/test_pred.csv",
+  "runs/20261204-072835_h01-la-kayip-test_s0/test_pred.csv",
+  "runs/20261204-072904_h01-la-kayip-test_s1/test_pred.csv",
+  "runs/20261204-072932_h01-la-kayip-test_s2/test_pred.csv",
+  "runs/20261204-073100_h05-cozunurluk-384-test_s0/test_pred.csv",
+  "runs/20261204-073136_h05-cozunurluk-384-test_s1/test_pred.csv",
+  "runs/20261204-073212_h05-cozunurluk-384-test_s2/test_pred.csv",
+  "runs/20261204-073400_h05-abl-a-onbellek384-img224-test_s0/test_pred.csv",
+  "runs/20261204-073432_h05-abl-a-onbellek384-img224-test_s1/test_pred.csv",
+  "runs/20261204-073504_h05-abl-a-onbellek384-img224-test_s2/test_pred.csv",
+  "runs/20261204-073644_h09-metadata-fuzyon-384-test_s0/test_pred.csv",
+  "runs/20261204-073910_h09-metadata-fuzyon-384-test_s1/test_pred.csv",
+  "runs/20261204-074137_h09-metadata-fuzyon-384-test_s2/test_pred.csv",
+  "runs/20261204-074405_baseline-onbellek384-meta-test_s0/test_pred.csv",
+  "runs/20261204-074609_baseline-onbellek384-meta-test_s1/test_pred.csv",
+  "runs/20261204-074816_baseline-onbellek384-meta-test_s2/test_pred.csv",
+  "runs/20261204-075021_h09-metadata-fuzyon-test_s0/test_pred.csv",
+  "runs/20261204-075225_h09-metadata-fuzyon-test_s1/test_pred.csv",
+  "runs/20261204-075428_h09-metadata-fuzyon-test_s2/test_pred.csv"
+ ],
+ "spearman": {
+  "ic_val(1504)<->test": {
+   "rho": 0.8571428571428572,
+   "p": 0.0065300172547152905,
+   "n_kol": 8
+  },
+  "resmi_val(193)<->test": {
+   "rho": 0.9523809523809524,
+   "p": 0.000260400024387251,
+   "n_kol": 8
+  },
+  "ic_val(1504)<->test [4 ondalik yuvarlanmis; duyarlilik]": {
+   "rho": 0.8982196964349441,
+   "p": 0.002438796796382354,
+   "n_kol": 8
+  }
+ },
+ "k5_referans": {
+  "rho": 0.9523809523809524,
+  "p": 0.00026040002438725105,
+  "n_kol": 8
+ },
+ "resmi_val_teyit": true,
+ "hijyen_max_abs_pred_bacc_eksi_metrics": 0.0
+}

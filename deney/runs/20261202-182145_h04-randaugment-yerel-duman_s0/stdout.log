@@ -1,0 +1,47 @@
+# 2026-12-02T18:21:45 $ C:/Users/1esma/.venvs/isic34-rakip/Scripts/python.exe varyantlar/h04-randaugment/kos.py --veri-kok data/isic2018 --onbellek data/onbellek_256 --splits data/splits --run-dir 'C:\Users\1esma\Downloads\yzmakaleuretimskill1\yzmakaleuretimskill\deney_workspace\3-4-isic2018-dengesizlik\runs\20261202-182145_h04-randaugment-yerel-duman_s0' --seed 0 --asama 1 --epoch 2 --max-ornek 200 --max-val 150 --cihaz cpu --workers 2 --loss la_tau1 --aug randaug_m9
+[rakip] 2026-12-02T18:21:52 cihaz=cpu / AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD (8 cekirdek) amp=False torch=2.15.0+cpu timm=1.0.31
+[rakip] train 205/8511  val 156/1504  resmi_val 193  sinif(train)={'MEL': 22, 'NV': 134, 'BCC': 10, 'AKIEC': 7, 'BKL': 22, 'DF': 5, 'VASC': 5}
+C:\Users\1esma\.venvs\isic34-rakip\Lib\site-packages\huggingface_hub\file_download.py:150: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\1esma\.cache\huggingface\hub. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+C:\Users\1esma\.venvs\isic34-rakip\Lib\site-packages\huggingface_hub\file_download.py:150: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\1esma\.cache\huggingface\hub\models--timm--efficientnet_b0.ra_in1k. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+[h04] egitim hatti: ['RandomResizedCropAndInterpolation', 'RandomHorizontalFlip', 'RandomVerticalFlip', 'RandAugment', 'ColorJitter', 'MaybeToTensor', 'Normalize']
+[h04] RandAugment n=2 m=[9] mstd=[0.5] p=[0.5] islemler=['AutoContrast', 'Equalize', 'Invert', 'Rotate', 'PosterizeIncreasing', 'SolarizeIncreasing', 'SolarizeAdd', 'ColorIncreasing', 'ContrastIncreasing', 'BrightnessIncreasing', 'SharpnessIncreasing', 'ShearX', 'ShearY', 'TranslateXRel', 'TranslateYRel']
+[h04] ColorJitter korundu (force_color_jitter=True): ColorJitter(brightness=(0.8, 1.2), contrast=(0.8, 1.2), saturation=(0.8, 1.2), hue=None)
+[rakip] egitim donusumu: Compose(
+    RandomResizedCropAndInterpolation(size=(224, 224), scale=(0.08, 1.0), ratio=(0.75, 1.3333), interpolation=bicubic)
+    RandomHorizontalFlip(p=0.5)
+    RandomVerticalFlip(p=0.5)
+    RandAugment(n=2, ops=
+	AugmentOp(name=AutoContrast, p=0.5, m=9, mstd=0.5)
+	AugmentOp(name=Equalize, p=0.5, m=9, mstd=0.5)
+	AugmentOp(name=Invert, p=0.5, m=9, mstd=0.5)
+	AugmentOp(name=Rotate, p=0.5, m=9, mstd=0.5)
+	AugmentOp(name=PosterizeIncreasing, p=0.5, m=9, mstd=0.5)
+	AugmentOp(name=SolarizeIncreasing, p=0.5, m=9, mstd=0.5)
+	AugmentOp(name=SolarizeAdd, p=0.5, m=9, mstd=0.5)
+	AugmentOp(name=ColorIncreasing, p=0.5, m=9, mstd=0.5)
+	AugmentOp(name=ContrastIncreasing, p=0.5, m=9, mstd=0.5)
+	AugmentOp(name=BrightnessIncreasing, p=0.5, m=9, mstd=0.5)
+	AugmentOp(name=SharpnessIncreasing, p=0.5, m=9, mstd=0.5)
+	AugmentOp(name=ShearX, p=0.5, m=9, mstd=0.5)
+	AugmentOp(name=ShearY, p=0.5, m=9, mstd=0.5)
+	AugmentOp(name=TranslateXRel, p=0.5, m=9, mstd=0.5)
+	AugmentOp(name=TranslateYRel, p=0.5, m=9, mstd=0.5))
+    ColorJitter(brightness=(0.8, 1.2), contrast=(0.8, 1.2), saturation=(0.8, 1.2), hue=None)
+    MaybeToTensor()
+    Normalize(mean=tensor([0.4850, 0.4560, 0.4060]), std=tensor([0.2290, 0.2240, 0.2250]))
+)
+[rakip] degerlendirme donusumu: Compose(
+    Resize(size=(224, 224), interpolation=bicubic, max_size=None, antialias=True)
+    CenterCrop(size=(224, 224))
+    MaybeToTensor()
+    Normalize(mean=tensor([0.4850, 0.4560, 0.4060]), std=tensor([0.2290, 0.2240, 0.2250]))
+)
+[rakip] onbellek: data/onbellek_256 kisa_kenar=256 boyut=[341, 256]
+[h01] kayip: CE(z + 1.0*log pi, y)  pi(train)={'MEL': 0.10732, 'NV': 0.65366, 'BCC': 0.04878, 'AKIEC': 0.03415, 'BKL': 0.10732, 'DF': 0.02439, 'VASC': 0.02439}
+[rakip] epoch 1/2 lr=1.00e-04 train_loss=2.8823 val_bacc=0.1129 val_auc=0.5224 val_acc=0.1410 resmi_val_bacc=0.0625 (78.4s)
+[rakip] epoch 2/2 lr=1.00e-04 train_loss=2.2339 val_bacc=0.1425 val_auc=0.5370 val_acc=0.2885 resmi_val_bacc=0.0831 (54.4s)
+[rakip] BITTI en_iyi_epoch=2 val_bacc=0.1425 val_auc_makro=0.5370 sure=132.9s → C:\Users\1esma\Downloads\yzmakaleuretimskill1\yzmakaleuretimskill\deney_workspace\3-4-isic2018-dengesizlik\runs\20261202-182145_h04-randaugment-yerel-duman_s0\metrics.json

@@ -1,0 +1,18 @@
+{
+  "varyant": "baseline-onbellek384-meta",
+  "ckpt_epoch": 19,
+  "n_val": 1504,
+  "kaynak": "val.csv (en iyi ckpt)",
+  "not": "yalniz rapor; metrics.json'a girmez; maskeler: hepsi = yas/cinsiyet/konum eksik, yas = yalniz yas eksik",
+  "val_bacc_yeniden": 0.7713286273987493,
+  "val_auc_makro_yeniden": 0.9646955729636063,
+  "val_recall_MEL_yeniden": 0.5416666666666666,
+  "val_bacc_meta_maskeli": 0.7054852055637857,
+  "val_auc_makro_meta_maskeli": 0.9576213767956959,
+  "val_recall_MEL_meta_maskeli": 0.47023809523809523,
+  "val_bacc_yas_maskeli": 0.7467392283594708,
+  "val_auc_makro_yas_maskeli": 0.9601364227654384,
+  "val_recall_MEL_yas_maskeli": 0.5238095238095238,
+  "val_bacc_metrics": 0.7713286273987493,
+  "yeniden_fark": 0.0
+}

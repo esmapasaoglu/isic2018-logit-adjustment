@@ -1,0 +1,350 @@
+{
+ "amac": "K5 GPU val yeniden-uretimi (baseline256 s0, K s0, H09-384 s0) + konum-maskeli (H09-384 s0-s2); test icermez",
+ "dosyalar": [
+  {
+   "yol": "isic34/WS/runs/20261201-133702_baseline_s0/.done",
+   "sha256": "73f7b8807decbb6eee714149c1b0333b0ce8e8112be278d9157444b950808c75",
+   "bayt": 1781
+  },
+  {
+   "yol": "isic34/WS/runs/20261201-133702_baseline_s0/.heartbeat",
+   "sha256": "a81d7bd67904aeb3cfa1db0e298fc656c02cb85fe6fe22903ef664a381be338e",
+   "bayt": 402
+  },
+  {
+   "yol": "isic34/WS/runs/20261201-133702_baseline_s0/ckpt/best.pt",
+   "sha256": "88dd6a8c25d25a0875309e61a16a313f02adc43e447c3025b04dd9b36499fef9",
+   "bayt": 16322853
+  },
+  {
+   "yol": "isic34/WS/runs/20261201-133702_baseline_s0/config.json",
+   "sha256": "966e0a67051071fc47cb751b5ceae08a959cd1bc580bee8929dcc391fc60c999",
+   "bayt": 919
+  },
+  {
+   "yol": "isic34/WS/runs/20261201-133702_baseline_s0/gecmis.csv",
+   "sha256": "4f3b92f86032565928ecad1246f41034ca83693546ff024ed0eee1bd838c3607",
+   "bayt": 1424
+  },
+  {
+   "yol": "isic34/WS/runs/20261201-133702_baseline_s0/metrics.json",
+   "sha256": "114e2bed0506909c7853e4a2efe12e59e815d11fa4f358e33efe72d7da62ff05",
+   "bayt": 1577
+  },
+  {
+   "yol": "isic34/WS/runs/20261201-133702_baseline_s0/progress.json",
+   "sha256": "bdf7787be856eda9ab84d5ed901bed1dd04005dd1bf9cc8f981e1aaf274d1d52",
+   "bayt": 300
+  },
+  {
+   "yol": "isic34/WS/runs/20261201-133702_baseline_s0/rakip_config.json",
+   "sha256": "b191e916f6b663a6d58d15c5c6e2ef40974c5784529c2a0a06ee877108b8c38e",
+   "bayt": 3205
+  },
+  {
+   "yol": "isic34/WS/runs/20261201-133702_baseline_s0/resmi_val_pred.csv",
+   "sha256": "6b18a3ed7962f1ee12db4699342e5a151b14af87f2adfb9986524b266e6974a9",
+   "bayt": 17054
+  },
+  {
+   "yol": "isic34/WS/runs/20261201-133702_baseline_s0/stdout.log",
+   "sha256": "1f9320af187ab317beb30e0965fe9764b8d521cf529d0b453a14967f18132949",
+   "bayt": 4093
+  },
+  {
+   "yol": "isic34/WS/runs/20261201-133702_baseline_s0/val_pred.csv",
+   "sha256": "4636e244c52278e5011f3cfa6f629d48df57d07986a6bb18ffeb00191443999c",
+   "bayt": 132120
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-002821_h05-abl-a-onbellek384-img224_s0/.done",
+   "sha256": "56dfd6ff052b7a2797280abe22fa3d68071d433c75d26bbd853ba50776a199f3",
+   "bayt": 1747
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-002821_h05-abl-a-onbellek384-img224_s0/.heartbeat",
+   "sha256": "3bcf0b34a71030416173c7a1e34fbda77556c5b4d2547c186c127c42c5cf3455",
+   "bayt": 421
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-002821_h05-abl-a-onbellek384-img224_s0/bellek_meta.json",
+   "sha256": "e6de86d88d164c7f40f2276bc236afa07447d1f6b9ef859ac03e5c8a9d1edc72",
+   "bayt": 373
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-002821_h05-abl-a-onbellek384-img224_s0/ckpt/best.pt",
+   "sha256": "89cd24046e8ef5892783e394bcd4fe009e1043f3efc826fb9f2c557d3c992fe6",
+   "bayt": 16322853
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-002821_h05-abl-a-onbellek384-img224_s0/config.json",
+   "sha256": "4a9b1085de2607a411dcce1312cfab9c671b82720874f5740e4e0a70fb2c492e",
+   "bayt": 1112
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-002821_h05-abl-a-onbellek384-img224_s0/gecmis.csv",
+   "sha256": "999799228e6893d3bacfb586fe90a35d2df80c8d2f216111486c797e1c4ceca2",
+   "bayt": 1425
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-002821_h05-abl-a-onbellek384-img224_s0/kayip_meta.json",
+   "sha256": "175994a54aec5a7e880f1d20f5b56c0a048de5ded9f49086e03af28d69c29ad4",
+   "bayt": 884
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-002821_h05-abl-a-onbellek384-img224_s0/metrics.json",
+   "sha256": "693e885a6cfee91aebc463328ab53815b2bf9504eb7edf57f88af9a8bbf8bf2f",
+   "bayt": 1543
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-002821_h05-abl-a-onbellek384-img224_s0/progress.json",
+   "sha256": "4e79fabf0fb30abb66b75401a276c10c443a44797366eb3b3414ed30352587aa",
+   "bayt": 304
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-002821_h05-abl-a-onbellek384-img224_s0/rakip_config.json",
+   "sha256": "79a15569ad6777aec7793cd64cebef6b9b1b616c96d1e13f49a26444fb6223da",
+   "bayt": 3230
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-002821_h05-abl-a-onbellek384-img224_s0/resmi_val_pred.csv",
+   "sha256": "9e8bc585a8be4d7ca7646b9724f984195d9134eeb416525df10000a401ca47d1",
+   "bayt": 17079
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-002821_h05-abl-a-onbellek384-img224_s0/stdout.log",
+   "sha256": "c6c7b631ca151964f98c1237ceebe2647198b9cf93d8a4e629bb5913beb01d7c",
+   "bayt": 4780
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-002821_h05-abl-a-onbellek384-img224_s0/val_pred.csv",
+   "sha256": "908963ff759934662a9b0520cdcecc3d282baea10ce003d8d6c15446786691ed",
+   "bayt": 132256
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-091024_h09-metadata-fuzyon-384_s0/.done",
+   "sha256": "03f78c9112be8c7024ae1f36322b3c06d84ac038e76fc88f7a9b3fd134de4b97",
+   "bayt": 1748
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-091024_h09-metadata-fuzyon-384_s0/.heartbeat",
+   "sha256": "36a317b90595c2019a911291301c21b8f45e2145b8d20c9589fdbfc9bec0fe66",
+   "bayt": 421
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-091024_h09-metadata-fuzyon-384_s0/bellek_meta.json",
+   "sha256": "c34d7b3804c962fe31f293e63b96c0bbbc7924143055b798f35d39c450f124b6",
+   "bayt": 367
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-091024_h09-metadata-fuzyon-384_s0/ckpt/best.pt",
+   "sha256": "a909334a2c1a0040aacdf453f994726a24179ae0078d3890d25cd1299edd25c1",
+   "bayt": 16626271
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-091024_h09-metadata-fuzyon-384_s0/config.json",
+   "sha256": "07091db118b8cd47c2488b133f1b26c35d18e92d1b4872046f00e88773b93b20",
+   "bayt": 1053
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-091024_h09-metadata-fuzyon-384_s0/gecmis.csv",
+   "sha256": "f0c1248aca12f5a391998e194cc98ca12f12f24fd52b55b75bfdc57de91ee4eb",
+   "bayt": 1444
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-091024_h09-metadata-fuzyon-384_s0/kayip_meta.json",
+   "sha256": "175994a54aec5a7e880f1d20f5b56c0a048de5ded9f49086e03af28d69c29ad4",
+   "bayt": 884
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-091024_h09-metadata-fuzyon-384_s0/meta_config.json",
+   "sha256": "dd74d7f7a7b6046702b7c277715fb665e006c42eb7301526edd9232f788f14d3",
+   "bayt": 2089
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-091024_h09-metadata-fuzyon-384_s0/metadata_degerlendirme.json",
+   "sha256": "823593111201324352c4be258a25a707a1789877e165d891ce90505ad76a5000",
+   "bayt": 735
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-091024_h09-metadata-fuzyon-384_s0/metrics.json",
+   "sha256": "425900f06e34550d485b9f37253e052e004beb8b1200831c9904909355f592a9",
+   "bayt": 1544
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-091024_h09-metadata-fuzyon-384_s0/progress.json",
+   "sha256": "29bc81e72ff1fa40d3c4f209ed7d92a2a6a011e827e343ee646b0fd6da9f320e",
+   "bayt": 304
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-091024_h09-metadata-fuzyon-384_s0/rakip_config.json",
+   "sha256": "931d36178873d04b738dd123a303334231106921ab51fb422e2f4448c3545d9f",
+   "bayt": 3225
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-091024_h09-metadata-fuzyon-384_s0/resmi_val_pred.csv",
+   "sha256": "00e062a22b255cb341bca791c42467cfbc8132bdd90146991eafd61d3acb369f",
+   "bayt": 17058
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-091024_h09-metadata-fuzyon-384_s0/stdout.log",
+   "sha256": "55fb8d42887fb7fce1d4769729079ddeb56f2e904220ff82573f9dc43fbd309b",
+   "bayt": 5530
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-091024_h09-metadata-fuzyon-384_s0/val_pred.csv",
+   "sha256": "09eb804cf36fde63eb67e8c8ca07dc779b2c05543f28ba8a36f09636229f2d4f",
+   "bayt": 132237
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-100713_h09-metadata-fuzyon-384_s1/.done",
+   "sha256": "5b3a8dd06de0b60cca7d7848a31f8b69098bb999e32cbbd58f7ef4d75203bb8e",
+   "bayt": 1745
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-100713_h09-metadata-fuzyon-384_s1/.heartbeat",
+   "sha256": "7b60c0c7c2138b47b3588fb3bfa55e6e3be31ef10cae365bba79c23033ad9e43",
+   "bayt": 420
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-100713_h09-metadata-fuzyon-384_s1/bellek_meta.json",
+   "sha256": "30986a33c658081506539fadcce8a40fba55400f958b4f9257680ab96822d740",
+   "bayt": 367
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-100713_h09-metadata-fuzyon-384_s1/ckpt/best.pt",
+   "sha256": "9dae12299124569b3b917f30ea1518cfe43985e567a4a97545a61ffcd276849e",
+   "bayt": 16626271
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-100713_h09-metadata-fuzyon-384_s1/config.json",
+   "sha256": "a3259c8407b755b1bedf5711d2dbf404ce590005476b0b7ac6cb75c780c6055d",
+   "bayt": 1053
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-100713_h09-metadata-fuzyon-384_s1/gecmis.csv",
+   "sha256": "d2ba6b2f315174c1bfcf50ed22ee50aecd7f4b9f56e88efdba5404cf8413acfd",
+   "bayt": 1444
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-100713_h09-metadata-fuzyon-384_s1/kayip_meta.json",
+   "sha256": "175994a54aec5a7e880f1d20f5b56c0a048de5ded9f49086e03af28d69c29ad4",
+   "bayt": 884
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-100713_h09-metadata-fuzyon-384_s1/meta_config.json",
+   "sha256": "a2f4992fab60a229a18bf9e435fc3c117b7bd500df00ad70276c21aa7d1cb1f7",
+   "bayt": 2087
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-100713_h09-metadata-fuzyon-384_s1/metadata_degerlendirme.json",
+   "sha256": "ad04ef8668c82415cd158285222083147ff0cfc203c00d4be39018474ca10d69",
+   "bayt": 735
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-100713_h09-metadata-fuzyon-384_s1/metrics.json",
+   "sha256": "cac57d2f13547584e1ee6c542b0f864b300f4c351eea64ef6a26116b5a81dd88",
+   "bayt": 1541
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-100713_h09-metadata-fuzyon-384_s1/progress.json",
+   "sha256": "886fbb6db519cd6635a9f103de7fd6ab79a35791c4dd678166a171217defa1e2",
+   "bayt": 303
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-100713_h09-metadata-fuzyon-384_s1/rakip_config.json",
+   "sha256": "88b27c10943598ecc387683c51d3530349f0cea7e4720be87b0afeb38394e886",
+   "bayt": 3225
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-100713_h09-metadata-fuzyon-384_s1/resmi_val_pred.csv",
+   "sha256": "81f13e91ae82a6b821c51253591290d2e3bed5d50772f70e8ff3c4f736c74f24",
+   "bayt": 17057
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-100713_h09-metadata-fuzyon-384_s1/stdout.log",
+   "sha256": "eda343fac2676b0e77744f5559adfd2a47f64c0252d228999b34c62ef312575d",
+   "bayt": 5528
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-100713_h09-metadata-fuzyon-384_s1/val_pred.csv",
+   "sha256": "02ef4b8b5a4ae58c7e3b34fc0693fe2e1db62179b3335863fce4eb5f57b7ccce",
+   "bayt": 132236
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-123538_h09-metadata-fuzyon-384_s2/.done",
+   "sha256": "2b00c581a9b3c19ab1775310199d5b001eb23a7c47716341f723a7dac5c5d77f",
+   "bayt": 1781
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-123538_h09-metadata-fuzyon-384_s2/.heartbeat",
+   "sha256": "6d28ec1959db673fe23079214323f678eee0a05eb6ce310254ca047366b08292",
+   "bayt": 419
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-123538_h09-metadata-fuzyon-384_s2/bellek_meta.json",
+   "sha256": "387d1f2648387b8067980c5969982f1a7626043829a9e9623462b1bd076c8049",
+   "bayt": 367
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-123538_h09-metadata-fuzyon-384_s2/ckpt/best.pt",
+   "sha256": "8e6cfc22b49cddb9faa9793ca37f384f874bb697f478a4d5067c0c6188285c51",
+   "bayt": 16626271
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-123538_h09-metadata-fuzyon-384_s2/config.json",
+   "sha256": "a789be3eafbc334d97f92c1d228412b63e58a4b77aff4d22e241527dec575081",
+   "bayt": 1055
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-123538_h09-metadata-fuzyon-384_s2/gecmis.csv",
+   "sha256": "3d106325f548be531456878f49485b91587d3147cd2ccce467e8b8260173cbb1",
+   "bayt": 1444
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-123538_h09-metadata-fuzyon-384_s2/kayip_meta.json",
+   "sha256": "175994a54aec5a7e880f1d20f5b56c0a048de5ded9f49086e03af28d69c29ad4",
+   "bayt": 884
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-123538_h09-metadata-fuzyon-384_s2/meta_config.json",
+   "sha256": "ef0ed96a25aabf97fa5046a52f61fc9506b8e75461ea95c1574ff5e299972be3",
+   "bayt": 2087
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-123538_h09-metadata-fuzyon-384_s2/metadata_degerlendirme.json",
+   "sha256": "eda0cc528dea9bdf3702e00853fc799a0d0dfabb445fbdd912db6c0077a56ab2",
+   "bayt": 732
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-123538_h09-metadata-fuzyon-384_s2/metrics.json",
+   "sha256": "7f61aad64b8e52d552d68ab999abc6982b0fd3b7a76c19982bc35c7b1226a648",
+   "bayt": 1577
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-123538_h09-metadata-fuzyon-384_s2/progress.json",
+   "sha256": "9f6206091e2aaadc455900df41c7d6623d54339caf63544e488738fd6a91259b",
+   "bayt": 302
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-123538_h09-metadata-fuzyon-384_s2/rakip_config.json",
+   "sha256": "b5e13c9771c29f55c71097ef62f48035f697b3fb968f1c013ee593360ce032e0",
+   "bayt": 3225
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-123538_h09-metadata-fuzyon-384_s2/resmi_val_pred.csv",
+   "sha256": "0db7356307db6079d6f8b3c8c5a998cf19d87e68ebb97c135c8db1408f0d2c24",
+   "bayt": 17067
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-123538_h09-metadata-fuzyon-384_s2/stdout.log",
+   "sha256": "c1bc5709252fa6bd7c23cbea3660ff626c0176eca29e75612db3a9de0770ce02",
+   "bayt": 5527
+  },
+  {
+   "yol": "isic34/WS/runs/20261203-123538_h09-metadata-fuzyon-384_s2/val_pred.csv",
+   "sha256": "6230fc9d79ea55f1b1d065f14ca523b65dccd762ae4db40ee69ff5fce9234856",
+   "bayt": 132264
+  }
+ ]
+}

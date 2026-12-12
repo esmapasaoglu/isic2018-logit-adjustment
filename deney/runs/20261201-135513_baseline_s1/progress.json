@@ -1,0 +1,14 @@
+{
+  "adim": 20,
+  "epoch": 20,
+  "iter": 5320,
+  "toplam_epoch": 20,
+  "asama": 3,
+  "loss": 0.1700336337737339,
+  "train_loss": 0.1700336337737339,
+  "val_bacc": 0.6737762500626493,
+  "val_auc_makro": 0.9668098521909403,
+  "en_iyi_val_bacc": 0.6913827639722571,
+  "en_iyi_epoch": 16,
+  "bitti": true
+}

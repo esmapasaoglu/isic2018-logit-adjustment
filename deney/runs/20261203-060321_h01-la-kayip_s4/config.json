@@ -1,0 +1,46 @@
+{
+  "run_id": "20261203-060321_h01-la-kayip_s4",
+  "varyant": "h01-la-kayip",
+  "seed": "4",
+  "etiket": "GUC UZATMASI tur3 (karar degil): H01 la_tau1 seed 3,4 (tur1 komutu aynen)",
+  "ebeveyn": null,
+  "hipotez": "H01",
+  "kuyruk": "tur3b",
+  "asama": 3,
+  "kural": {
+    "nan_kes": true,
+    "min_adim": 3,
+    "alt_sinir": {
+      "val_bacc": 0.25
+    },
+    "sabit_sn": 900,
+    "ilerleme_zorunlu_sn": 900
+  },
+  "komut": [
+    "python",
+    "varyantlar/h01-la-kayip/kos.py",
+    "--veri-kok",
+    "/content/isic34/data/isic2018",
+    "--splits",
+    "data/splits",
+    "--run-dir",
+    "/content/isic34/WS/runs/20261203-060321_h01-la-kayip_s4",
+    "--seed",
+    "4",
+    "--asama",
+    "3",
+    "--epoch",
+    "20",
+    "--onbellek",
+    "/content/isic34/data/onbellek_256",
+    "--cihaz",
+    "cuda",
+    "--workers",
+    "2",
+    "--loss",
+    "la_tau1"
+  ],
+  "cwd": "/content/isic34/WS",
+  "baslangic": "2026-12-03T06:03:24",
+  "makine": "2f7f46b4c297"
+}

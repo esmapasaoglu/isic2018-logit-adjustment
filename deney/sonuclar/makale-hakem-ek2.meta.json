@@ -1,0 +1,80 @@
+{
+ "zaman": "2026-12-04T20:25:14",
+ "etiket": "KESIF — sonradan, on-kayitsiz, karar uretmez",
+ "betik": "scripts/makale_hakem_ek2.py",
+ "betik_sha256": "90f5284aee8bd17a3b42159dfe631db36858c251df91a47eeb3c5dce3588391c",
+ "makale_ortak_sha256": "076b39d6a3554ee782595c36eb133a0ebeb7cf333ca42a12ddab28908a4aae13",
+ "k5_test_analiz_sha256": "1f5cbc0aa2a6d8d4c9b2f68cbeab26b183cf1ed828a9bc16853bf149206517b9",
+ "numpy": "2.5.4",
+ "python": "3.12.10",
+ "ciktilar": [
+  "sonuclar/makale-hakem-ek2.csv",
+  "sonuclar/makale-hakem-ek2.md",
+  "sonuclar/makale-hakem-ek2.evidence.json"
+ ],
+ "girdiler": "makale_ortak.kayitlar test+val (24+24 kosum)",
+ "denetim": {
+  "esitlik": [],
+  "tau_secim_val": {
+   "K": {
+    "seed": {
+     "0": 0.5,
+     "1": 0.25,
+     "2": 0.0
+    },
+    "ortak": 0.0
+   },
+   "H01": {
+    "seed": {
+     "0": 0.0,
+     "1": 0.75,
+     "2": 0.0
+    },
+    "ortak": 0.5
+   },
+   "H05": {
+    "seed": {
+     "0": 0.25,
+     "1": 0.5,
+     "2": 0.75
+    },
+    "ortak": 0.0
+   },
+   "H09@K": {
+    "seed": {
+     "0": 0.5,
+     "1": 0.0,
+     "2": 0.25
+    },
+    "ortak": 0.25
+   },
+   "baseline256": {
+    "seed": {
+     "0": 1.5,
+     "1": 1.25,
+     "2": 1.5
+    },
+    "ortak": 1.5
+   },
+   "B384": {
+    "seed": {
+     "0": 1.25,
+     "1": 1.5,
+     "2": 1.25
+    },
+    "ortak": 1.25
+   }
+  }
+ },
+ "makale_hakem_ek_sha256": "08f89cc9155fa4a9c89b34ef7cfbeada57d5cb4de9cede4e9dd5064d2b9f5e86",
+ "tau_grid": [
+  0.0,
+  0.25,
+  0.5,
+  0.75,
+  1.0,
+  1.25,
+  1.5,
+  2.0
+ ]
+}

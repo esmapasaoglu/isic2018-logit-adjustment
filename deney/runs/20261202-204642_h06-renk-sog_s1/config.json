@@ -1,0 +1,48 @@
+{
+  "run_id": "20261202-204642_h06-renk-sog_s1",
+  "varyant": "h06-renk-sog",
+  "seed": "1",
+  "etiket": "H06 Shades of Gray p=6 (train+eval basinda, goruntu-basina), ebeveyn H01 la_tau1",
+  "ebeveyn": "20261202-121201_h01-la-kayip_s1",
+  "hipotez": "H06",
+  "kuyruk": "tur2b",
+  "asama": 3,
+  "kural": {
+    "nan_kes": true,
+    "min_adim": 3,
+    "alt_sinir": {
+      "val_bacc": 0.25
+    },
+    "sabit_sn": 900,
+    "ilerleme_zorunlu_sn": 900
+  },
+  "komut": [
+    "python",
+    "varyantlar/h06-renk-sog/kos.py",
+    "--veri-kok",
+    "/content/isic34/data/isic2018",
+    "--splits",
+    "data/splits",
+    "--run-dir",
+    "/content/isic34/WS/runs/20261202-204642_h06-renk-sog_s1",
+    "--seed",
+    "1",
+    "--asama",
+    "3",
+    "--epoch",
+    "20",
+    "--onbellek",
+    "/content/isic34/data/onbellek_256",
+    "--cihaz",
+    "cuda",
+    "--workers",
+    "2",
+    "--loss",
+    "la_tau1",
+    "--aug",
+    "standart_sog"
+  ],
+  "cwd": "/content/isic34/WS",
+  "baslangic": "2026-12-02T20:46:45",
+  "makine": "2f7f46b4c297"
+}

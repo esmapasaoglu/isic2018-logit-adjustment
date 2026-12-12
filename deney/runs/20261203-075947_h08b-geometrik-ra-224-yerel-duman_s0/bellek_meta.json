@@ -1,0 +1,12 @@
+{
+  "varyant": "h08b-geometrik-ra-224",
+  "durum": "bitti",
+  "zaman": "2026-12-03T08:01:21",
+  "cihaz": "cpu",
+  "gpu_bellek_max_allocated_mb": 0.0,
+  "gpu_bellek_max_reserved_mb": 0.0,
+  "gpu_toplam_mb": 0.0,
+  "oom": false,
+  "hata": null,
+  "kaydi_yazan": "h05-cozunurluk-384/kos.py:_bellek_yaz (varyant alani h08b sarmalayicisinca duzeltildi)"
+}

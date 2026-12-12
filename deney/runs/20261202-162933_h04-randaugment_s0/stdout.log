@@ -1,0 +1,60 @@
+# 2026-12-02T16:29:36 $ python varyantlar/h04-randaugment/kos.py --veri-kok /content/isic34/data/isic2018 --splits data/splits --run-dir /content/isic34/WS/runs/20261202-162933_h04-randaugment_s0 --seed 0 --asama 3 --epoch 20 --onbellek /content/isic34/data/onbellek_256 --cihaz cuda --workers 2 --loss la_tau1 --aug randaug_m9
+[rakip] 2026-12-02T16:29:40 cihaz=cuda:0 / Tesla T4 amp=True torch=2.14.1+cu130 timm=1.0.31
+[rakip] train 8511/8511  val 1504/1504  resmi_val 193  sinif(train)={'MEL': 945, 'NV': 5699, 'BCC': 436, 'AKIEC': 278, 'BKL': 934, 'DF': 98, 'VASC': 121}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[h04] egitim hatti: ['RandomResizedCropAndInterpolation', 'RandomHorizontalFlip', 'RandomVerticalFlip', 'RandAugment', 'ColorJitter', 'MaybeToTensor', 'Normalize']
+[h04] RandAugment n=2 m=[9] mstd=[0.5] p=[0.5] islemler=['AutoContrast', 'Equalize', 'Invert', 'Rotate', 'PosterizeIncreasing', 'SolarizeIncreasing', 'SolarizeAdd', 'ColorIncreasing', 'ContrastIncreasing', 'BrightnessIncreasing', 'SharpnessIncreasing', 'ShearX', 'ShearY', 'TranslateXRel', 'TranslateYRel']
+[h04] ColorJitter korundu (force_color_jitter=True): ColorJitter(brightness=(0.8, 1.2), contrast=(0.8, 1.2), saturation=(0.8, 1.2), hue=None)
+[rakip] egitim donusumu: Compose(
+    RandomResizedCropAndInterpolation(size=(224, 224), scale=(0.08, 1.0), ratio=(0.75, 1.3333), interpolation=bicubic)
+    RandomHorizontalFlip(p=0.5)
+    RandomVerticalFlip(p=0.5)
+    RandAugment(n=2, ops=
+	AugmentOp(name=AutoContrast, p=0.5, m=9, mstd=0.5)
+	AugmentOp(name=Equalize, p=0.5, m=9, mstd=0.5)
+	AugmentOp(name=Invert, p=0.5, m=9, mstd=0.5)
+	AugmentOp(name=Rotate, p=0.5, m=9, mstd=0.5)
+	AugmentOp(name=PosterizeIncreasing, p=0.5, m=9, mstd=0.5)
+	AugmentOp(name=SolarizeIncreasing, p=0.5, m=9, mstd=0.5)
+	AugmentOp(name=SolarizeAdd, p=0.5, m=9, mstd=0.5)
+	AugmentOp(name=ColorIncreasing, p=0.5, m=9, mstd=0.5)
+	AugmentOp(name=ContrastIncreasing, p=0.5, m=9, mstd=0.5)
+	AugmentOp(name=BrightnessIncreasing, p=0.5, m=9, mstd=0.5)
+	AugmentOp(name=SharpnessIncreasing, p=0.5, m=9, mstd=0.5)
+	AugmentOp(name=ShearX, p=0.5, m=9, mstd=0.5)
+	AugmentOp(name=ShearY, p=0.5, m=9, mstd=0.5)
+	AugmentOp(name=TranslateXRel, p=0.5, m=9, mstd=0.5)
+	AugmentOp(name=TranslateYRel, p=0.5, m=9, mstd=0.5))
+    ColorJitter(brightness=(0.8, 1.2), contrast=(0.8, 1.2), saturation=(0.8, 1.2), hue=None)
+    MaybeToTensor()
+    Normalize(mean=tensor([0.4850, 0.4560, 0.4060]), std=tensor([0.2290, 0.2240, 0.2250]))
+)
+[rakip] degerlendirme donusumu: Compose(
+    Resize(size=(224, 224), interpolation=bicubic, max_size=None, antialias=True)
+    CenterCrop(size=(224, 224))
+    MaybeToTensor()
+    Normalize(mean=tensor([0.4850, 0.4560, 0.4060]), std=tensor([0.2290, 0.2240, 0.2250]))
+)
+[rakip] onbellek: /content/isic34/data/onbellek_256 kisa_kenar=256 boyut=[341, 256]
+[h01] kayip: CE(z + 1.0*log pi, y)  pi(train)={'MEL': 0.11103, 'NV': 0.6696, 'BCC': 0.05123, 'AKIEC': 0.03266, 'BKL': 0.10974, 'DF': 0.01151, 'VASC': 0.01422}
+[rakip] epoch 1/20 lr=1.00e-04 train_loss=1.3233 val_bacc=0.5083 val_auc=0.8607 val_acc=0.6423 resmi_val_bacc=0.4807 (116.5s)
+[rakip] epoch 2/20 lr=1.00e-04 train_loss=0.8773 val_bacc=0.5702 val_auc=0.8933 val_acc=0.6549 resmi_val_bacc=0.6900 (70.5s)
+[rakip] epoch 3/20 lr=1.00e-04 train_loss=0.7704 val_bacc=0.6322 val_auc=0.9124 val_acc=0.6755 resmi_val_bacc=0.6787 (71.0s)
+[rakip] epoch 4/20 lr=1.00e-04 train_loss=0.7139 val_bacc=0.6365 val_auc=0.9237 val_acc=0.7081 resmi_val_bacc=0.7559 (71.6s)
+[rakip] epoch 5/20 lr=1.00e-04 train_loss=0.6886 val_bacc=0.6604 val_auc=0.9289 val_acc=0.6941 resmi_val_bacc=0.7609 (69.7s)
+[rakip] epoch 6/20 lr=1.00e-04 train_loss=0.6532 val_bacc=0.6690 val_auc=0.9368 val_acc=0.7473 resmi_val_bacc=0.7522 (71.2s)
+[rakip] epoch 7/20 lr=1.00e-04 train_loss=0.6255 val_bacc=0.6929 val_auc=0.9430 val_acc=0.7400 resmi_val_bacc=0.7280 (69.8s)
+[rakip] epoch 8/20 lr=1.00e-04 train_loss=0.6035 val_bacc=0.6900 val_auc=0.9486 val_acc=0.7547 resmi_val_bacc=0.7977 (70.5s)
+[rakip] epoch 9/20 lr=1.00e-04 train_loss=0.5730 val_bacc=0.6909 val_auc=0.9475 val_acc=0.7354 resmi_val_bacc=0.8273 (70.5s)
+[rakip] epoch 10/20 lr=1.00e-04 train_loss=0.5506 val_bacc=0.6992 val_auc=0.9512 val_acc=0.7600 resmi_val_bacc=0.8083 (69.0s)
+[rakip] epoch 11/20 lr=1.00e-04 train_loss=0.5240 val_bacc=0.7321 val_auc=0.9561 val_acc=0.7553 resmi_val_bacc=0.8469 (70.4s)
+[rakip] epoch 12/20 lr=1.00e-04 train_loss=0.5287 val_bacc=0.6970 val_auc=0.9516 val_acc=0.7633 resmi_val_bacc=0.7902 (68.6s)
+[rakip] epoch 13/20 lr=1.00e-04 train_loss=0.4855 val_bacc=0.7174 val_auc=0.9565 val_acc=0.7633 resmi_val_bacc=0.8283 (70.5s)
+[rakip] epoch 14/20 lr=1.00e-04 train_loss=0.4871 val_bacc=0.7571 val_auc=0.9594 val_acc=0.7793 resmi_val_bacc=0.8176 (69.5s)
+[rakip] epoch 15/20 lr=1.00e-04 train_loss=0.4685 val_bacc=0.7131 val_auc=0.9599 val_acc=0.7819 resmi_val_bacc=0.8683 (70.9s)
+[rakip] epoch 16/20 lr=1.00e-04 train_loss=0.4411 val_bacc=0.7137 val_auc=0.9586 val_acc=0.7560 resmi_val_bacc=0.8299 (70.2s)
+[rakip] epoch 17/20 lr=1.00e-04 train_loss=0.4532 val_bacc=0.7159 val_auc=0.9593 val_acc=0.7859 resmi_val_bacc=0.8101 (69.3s)
+[rakip] epoch 18/20 lr=1.00e-04 train_loss=0.4223 val_bacc=0.6994 val_auc=0.9559 val_acc=0.7866 resmi_val_bacc=0.8613 (70.9s)
+[rakip] epoch 19/20 lr=1.00e-04 train_loss=0.4224 val_bacc=0.6811 val_auc=0.9482 val_acc=0.7726 resmi_val_bacc=0.7956 (68.6s)
+[rakip] epoch 20/20 lr=1.00e-04 train_loss=0.4169 val_bacc=0.7070 val_auc=0.9555 val_acc=0.8052 resmi_val_bacc=0.8221 (71.0s)
+[rakip] BITTI en_iyi_epoch=14 val_bacc=0.7571 val_auc_makro=0.9594 sure=1450.4s → /content/isic34/WS/runs/20261202-162933_h04-randaugment_s0/metrics.json

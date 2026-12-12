@@ -1,0 +1,13 @@
+# 2026-12-04T07:54:30 $ python scripts/k5_test_degerlendir.py degerlendir --kaynak 20261204-054724_h09-metadata-fuzyon_s2 --split test --run-dir /content/isic34/WS/runs/20261204-075428_h09-metadata-fuzyon-test_s2 --kilit-ac K5-TEST-TEK-ACILIS --cihaz cuda --veri-kok /content/isic34/data/isic2018 --workers 2
+[k5-test] TEST 20261204-054724_h09-metadata-fuzyon_s2 mod=tam bacc=0.7653 auc=0.9533
+[k5-test] TEST 20261204-054724_h09-metadata-fuzyon_s2 mod=hepsi_maskeli bacc=0.7575 auc=0.9488
+[k5-test] TEST 20261204-054724_h09-metadata-fuzyon_s2 mod=yas_maskeli bacc=0.7619 auc=0.9483
+[k5-test] TEST 20261204-054724_h09-metadata-fuzyon_s2 mod=cinsiyet_maskeli bacc=0.7641 auc=0.9535
+[k5-test] TEST 20261204-054724_h09-metadata-fuzyon_s2 mod=konum_maskeli bacc=0.7592 auc=0.9536
+/usr/local/lib/python3.13/dist-packages/sklearn/metrics/_classification.py:2524: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/usr/local/lib/python3.13/dist-packages/sklearn/metrics/_classification.py:2524: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/usr/local/lib/python3.13/dist-packages/sklearn/metrics/_classification.py:2524: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[k5-test] BITTI 20261204-054724_h09-metadata-fuzyon_s2 -> /content/isic34/WS/runs/20261204-075428_h09-metadata-fuzyon-test_s2/metrics.json test_bacc=0.7653

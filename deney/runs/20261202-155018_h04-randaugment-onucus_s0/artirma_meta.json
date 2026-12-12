@@ -1,0 +1,45 @@
+{
+  "varyant": "h04-randaugment",
+  "artirma": "randaug_m9",
+  "auto_augment": "rand-m9-mstd0.5-inc1",
+  "force_color_jitter": true,
+  "fabrika": "timm.data.transforms_factory.transforms_imagenet_train",
+  "randaugment_n_islem": 2,
+  "randaugment_islemler": [
+    "AutoContrast",
+    "Equalize",
+    "Invert",
+    "Rotate",
+    "PosterizeIncreasing",
+    "SolarizeIncreasing",
+    "SolarizeAdd",
+    "ColorIncreasing",
+    "ContrastIncreasing",
+    "BrightnessIncreasing",
+    "SharpnessIncreasing",
+    "ShearX",
+    "ShearY",
+    "TranslateXRel",
+    "TranslateYRel"
+  ],
+  "randaugment_buyukluk": [
+    9
+  ],
+  "randaugment_buyukluk_std": [
+    0.5
+  ],
+  "randaugment_p": [
+    0.5
+  ],
+  "color_jitter": "ColorJitter(brightness=(0.8, 1.2), contrast=(0.8, 1.2), saturation=(0.8, 1.2), hue=None)",
+  "egitim_hatti": "Compose(\n    RandomResizedCropAndInterpolation(size=(224, 224), scale=(0.08, 1.0), ratio=(0.75, 1.3333), interpolation=bicubic)\n    RandomHorizontalFlip(p=0.5)\n    RandomVerticalFlip(p=0.5)\n    RandAugment(n=2, ops=\n\tAugmentOp(name=AutoContrast, p=0.5, m=9, mstd=0.5)\n\tAugmentOp(name=Equalize, p=0.5, m=9, mstd=0.5)\n\tAugmentOp(name=Invert, p=0.5, m=9, mstd=0.5)\n\tAugmentOp(name=Rotate, p=0.5, m=9, mstd=0.5)\n\tAugmentOp(name=PosterizeIncreasing, p=0.5, m=9, mstd=0.5)\n\tAugmentOp(name=SolarizeIncreasing, p=0.5, m=9, mstd=0.5)\n\tAugmentOp(name=SolarizeAdd, p=0.5, m=9, mstd=0.5)\n\tAugmentOp(name=ColorIncreasing, p=0.5, m=9, mstd=0.5)\n\tAugmentOp(name=ContrastIncreasing, p=0.5, m=9, mstd=0.5)\n\tAugmentOp(name=BrightnessIncreasing, p=0.5, m=9, mstd=0.5)\n\tAugmentOp(name=SharpnessIncreasing, p=0.5, m=9, mstd=0.5)\n\tAugmentOp(name=ShearX, p=0.5, m=9, mstd=0.5)\n\tAugmentOp(name=ShearY, p=0.5, m=9, mstd=0.5)\n\tAugmentOp(name=TranslateXRel, p=0.5, m=9, mstd=0.5)\n\tAugmentOp(name=TranslateYRel, p=0.5, m=9, mstd=0.5))\n    ColorJitter(brightness=(0.8, 1.2), contrast=(0.8, 1.2), saturation=(0.8, 1.2), hue=None)\n    MaybeToTensor()\n    Normalize(mean=tensor([0.4850, 0.4560, 0.4060]), std=tensor([0.2290, 0.2240, 0.2250]))\n)",
+  "hat_sirasi": [
+    "RandomResizedCropAndInterpolation",
+    "RandomHorizontalFlip",
+    "RandomVerticalFlip",
+    "RandAugment",
+    "ColorJitter",
+    "MaybeToTensor",
+    "Normalize"
+  ]
+}

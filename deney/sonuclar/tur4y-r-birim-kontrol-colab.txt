@@ -1,0 +1,43 @@
+[GECTI] K0 kayit + import sonrasi orijinaller + kopya yok: K modulu ortak=True; H05/H01/H08 ortak; LezyonVeriOnbellek/timm.create_model/standart/degerlendirme import sonrasi orijinal=True; yasak desen: yok
+[ATLANDI] K0b degismezlik (tur3 paketi): /content/isic34/WS/colab/isic34_ws_paket_tur3.zip yok (Colab)
+[GECTI] K1a H09 18 oznitelik; sozluk + yas ort./std yalniz train.csv: ['yas_z', 'yas_eksik', 'sex_male', 'sex_female', 'loc_abdomen', 'loc_acral', 'loc_back', 'loc_chest', 'loc_ear', 'loc_face', 'loc_foot', 'loc_genital', 'loc_hand', 'loc_lower extremity', 'loc_neck', 'loc_scalp', 'loc_trunk', 'loc_upper extremity']; yas ort/std 51.957/17.034 (train n=8471 yasli, 40 eksik)
+[GECTI] K1b H09 yasakli sutunlar okunmuyor (dinamik erisim kaydi + Grep): erisilen anahtarlar=['age', 'localization', 'sex']; kaynakta yasakli sutun dizgesi: yok (yasak: ['dataset', 'dx_type', 'diagnosis_confirm_type', 'lesion_id', 'grup_id'])
+[GECTI] K1c H09 val metadata = val.csv satiri (20 ornek); train/val kesismesi yok; val yas-eksik <= %2; resmi_val tum-eksik: 20/20 esit=True; train-val image_id kesisim=0; val yas-eksik=0.0113 (17/1504; kart '9/1504' — veri 17/1504, esik %2 altinda); resmi_val 193 satir tum-eksik=True
+[GECTI] K1d H09 4-kanal: ilk 3 kanal K'nin tf_egitim/tf_deger ciktisiyla bit-bit ayni; kanal 3 yalniz [0,:18]: ilk3 esit=True; kanal3 yalniz [0,:18]=True; val kanal3 = kodlama=True; egitim modu tespiti tr=True va=False
+[GECTI] K1e H09 maske orani train ~0.1/grup (p=0.1), val 0: train oranlari={'yas': 0.1062, 'cinsiyet': 0.1076, 'konum': 0.0991}; val/tam modda maske yok=True
+[GECTI] K1f H09 ayni seed ayni maske dizisi, farkli seed farkli: ayni=True; s0!=s1=True
+[GECTI] K1g H09 param_sayisi = K - B0 basi + dal + bas (analitik): B0(7)=4016515; govde(0)=4007548; MetaFuzyon=4089987; analitik=4089987 (dal 71680 + bas 10759); fark K +73472
+[GECTI] K1h H09 resolve_data_config(MetaFuzyon) = B0; ileri gecis 4 kanal -> 7 logit; tum-maskeli cikti farkli: data_cfg esit=True (bicubic, (3, 224, 224)); cikti (4, 7); maskeli farkli=True
+[h09] model: MetaFuzyon(B0 num_classes=0 [1280] + meta_dal 2x256 BN ReLU Dropout0.4 -> Linear(1536, 7)); param_sayisi=4089987 (K 4016515; fark +73472)
+[GECTI] K1i H09 yamalar() baglami: icerde etkin, cikista geri alinir: icerde=True; cikista orijinal=True
+[GECTI] K1j H09 BN1d tek-ornekli son egitim batch'i riski yok (n % 32 != 1): tam 8511 % 32 = 31; duman 701 % 32 = 29; yerel duman 92 % 32 = 28
+[GECTI] K2a H10 tek fark rrc_olcek; tf_egitim yalniz scale alaninda farkli; tf_deger = K: arguman farki={'rrc_olcek': ('0.08,1.0', '0.255,1.0')}; egitim (scale degistirilince) = K: True; degerlendirme esit=True
+[GECTI] K2b H10 seed bagliligi + degisiklik etkin: ayni seed ayni=True; H10 != K (ayni seed)=True (val ilk 4 (onbellek_384))
+[h08] egitim hatti: ['RandomResizedCropAndInterpolation', 'RandomHorizontalFlip', 'RandomVerticalFlip', 'RandAugment', 'ColorJitter', 'MaybeToTensor', 'Normalize']
+[h08] RandAugment n=2 m=9 mstd=0.5 p=0.5 islemler=['Rotate', 'ShearX', 'ShearY', 'TranslateXRel', 'TranslateYRel'] aa_params={'translate_const': 100, 'img_mean': (124, 116, 104), 'interpolation': 'BICUBIC'}
+[h08] ColorJitter korundu: ColorJitter(brightness=(0.8, 1.2), contrast=(0.8, 1.2), saturation=(0.8, 1.2), hue=None)
+[GECTI] K3a H08b hat sirasi + ColorJitter korundu + RRC 224: ['RandomResizedCropAndInterpolation', 'RandomHorizontalFlip', 'RandomVerticalFlip', 'RandAugment', 'ColorJitter', 'MaybeToTensor', 'Normalize']; RRC=RandomResizedCropAndInterpolation(size=(224, 224), scale=(0.08, 1.0), ratio=(0.75, 1.3333), interpolation=bicubic)
+[GECTI] K3b H08b RA islemleri tam GEO, n=2 m=9 mstd=0.5 p=0.5, translate_const=100: islemler=['Rotate', 'ShearX', 'ShearY', 'TranslateXRel', 'TranslateYRel']; n=2; translate_const={100}
+[GECTI] K3c H08b RA disindaki ogeler K hattiyla ayni: 6 oge
+[GECTI] K3d H08b tf_deger = K: degerlendirme dizgesi bit-bit ayni
+[GECTI] K3e H08b seed bagliligi + degisiklik etkin: ayni=True; s0!=s1=True; H08b!=K=True
+[GECTI] K3f H08b tek fark aug: arguman farki={'aug': ('standart', 'geo_randaug_m9')}
+[GECTI] K3g H08b CPU sure orani 224^2 / 384^2 (yalniz bilgi; kart ~0.34): 300 ornek: 224 1.12s, 384 4.56s -> oran 0.25
+[GECTI] K4a tur4 planlari: tek fark kartin argumani / onbellek; ref kollari = tur3 satirlari; ebeveyn id; M5 seed kumesi: satir sayilari={'tur4a': 17, 'tur4a-v2': 5, 'tur4b': 6, 'tur4b-h09': 3, 'tur4b-h10': 3, 'tur4c': 11, 'tur4d': 11, 'tur4y': 14, 'tur4y-b': 8, 'tur4yc': 4}; tur4a asama-3 sirasi K s3,s4 -> B384 s0-2 ve tur4a-v2 = tur4a asama 3: True
+[GECTI] K4c kuyruk/tur4a.jsonl = plan (Colab yollari): 17 satir
+[GECTI] K4c kuyruk/tur4b.jsonl = plan (Colab yollari): 6 satir
+[ATLANDI] K4d ebeveyn kosumlari damgali: runs/ ebeveyn kosumlari bu makinede yok (Colab)
+[tur4-birim] not: onbellek_256 yok -> 256 korumasi alt testleri atlandi (dizin yok hatasi da reddeder)
+[GECTI] K5 plasebo/ikinci-degisken/yanlis-onbellek korumalari: h09 --img yok: reddedildi; h09 --img 320: reddedildi; h09 + cosine (K denetimi): reddedildi; h09 --loss ce (K denetimi): reddedildi; h10 --rrc-olcek yok: reddedildi; h10 --rrc-olcek 0.3,1.0: reddedildi; h10 --img 384 (K denetimi): reddedildi; h08b --aug yok: reddedildi; h08b --img yok: reddedildi; h08b --img 384: reddedildi; h08b + cosine: reddedildi; h08b + rrc 0.255: reddedildi
+[ATLANDI] K6 tur4a-v2 zaman damgasi: mtime'lar esit (zip acilimi) — kanit yerel WS'de
+[ATLANDI] K6 tur4a zaman damgasi: mtime'lar esit (zip acilimi) — kanit yerel WS'de
+[ATLANDI] K6 tur4b-h09 zaman damgasi: mtime'lar esit (zip acilimi) — kanit yerel WS'de
+[ATLANDI] K6 tur4b-h10 zaman damgasi: mtime'lar esit (zip acilimi) — kanit yerel WS'de
+[ATLANDI] K6 tur4b zaman damgasi: mtime'lar esit (zip acilimi) — kanit yerel WS'de
+[ATLANDI] K6 tur4c zaman damgasi: mtime'lar esit (zip acilimi) — kanit yerel WS'de
+[ATLANDI] K6 tur4d zaman damgasi: mtime'lar esit (zip acilimi) — kanit yerel WS'de
+[ATLANDI] K6 tur4y-b zaman damgasi: mtime'lar esit (zip acilimi) — kanit yerel WS'de
+[ATLANDI] K6 tur4y zaman damgasi: mtime'lar esit (zip acilimi) — kanit yerel WS'de
+[ATLANDI] K6 tur4yc zaman damgasi: mtime'lar esit (zip acilimi) — kanit yerel WS'de
+
+[tur4-birim] 24/36 GECTI; ATLANDI: ['K0b degismezlik (tur3 paketi)', 'K4d ebeveyn kosumlari damgali', 'K6 tur4a-v2 zaman damgasi', 'K6 tur4a zaman damgasi', 'K6 tur4b-h09 zaman damgasi', 'K6 tur4b-h10 zaman damgasi', 'K6 tur4b zaman damgasi', 'K6 tur4c zaman damgasi', 'K6 tur4d zaman damgasi', 'K6 tur4y-b zaman damgasi', 'K6 tur4y zaman damgasi', 'K6 tur4yc zaman damgasi']

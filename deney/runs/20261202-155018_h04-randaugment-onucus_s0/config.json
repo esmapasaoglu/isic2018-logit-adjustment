@@ -1,0 +1,48 @@
+{
+  "run_id": "20261202-155018_h04-randaugment-onucus_s0",
+  "varyant": "h04-randaugment-onucus",
+  "seed": "0",
+  "etiket": "H04 RandAugment rand-m9-mstd0.5-inc1 + force_color_jitter (CJ 0.2 korunur), ebeveyn H01 la_tau1",
+  "ebeveyn": "20261202-113008_h01-la-kayip-onucus_s0",
+  "hipotez": "H04",
+  "kuyruk": "tur2",
+  "asama": 2,
+  "kural": {
+    "nan_kes": true,
+    "min_adim": 2,
+    "alt_sinir": {
+      "val_bacc": 0.2
+    },
+    "sabit_sn": 600,
+    "ilerleme_zorunlu_sn": 900
+  },
+  "komut": [
+    "python",
+    "varyantlar/h04-randaugment/kos.py",
+    "--veri-kok",
+    "/content/isic34/data/isic2018",
+    "--splits",
+    "data/splits",
+    "--run-dir",
+    "/content/isic34/WS/runs/20261202-155018_h04-randaugment-onucus_s0",
+    "--seed",
+    "0",
+    "--asama",
+    "2",
+    "--epoch",
+    "3",
+    "--onbellek",
+    "/content/isic34/data/onbellek_256",
+    "--cihaz",
+    "cuda",
+    "--workers",
+    "2",
+    "--loss",
+    "la_tau1",
+    "--aug",
+    "randaug_m9"
+  ],
+  "cwd": "/content/isic34/WS",
+  "baslangic": "2026-12-02T15:50:20",
+  "makine": "2f7f46b4c297"
+}

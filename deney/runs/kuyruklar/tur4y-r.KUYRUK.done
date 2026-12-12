@@ -1,0 +1,21 @@
+{
+  "kuyruk": "tur4y-r",
+  "toplam": 1,
+  "koşulan": 1,
+  "basarili": 1,
+  "basarisiz": 0,
+  "sure_sn": 3420.2,
+  "bitis": "2026-12-03T13:32:39",
+  "kademeli": true,
+  "durduruldu_asama": null,
+  "kapi_raporlari": [],
+  "sonuclar": [
+    {
+      "sira": 0,
+      "varyant": "h09-metadata-fuzyon-384",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+bolum,varyant,hipotez,grup,metrik,ort,std,n,s0,s1,s2,s3,s4,not
+kapi,h01-la-kayip,kapi,kural,kapi_a_d_H01,0.018902,,2,,,,,,"(a) ort(H01 s3,s4) - 0.757 = +0.0189; esik > +0.010 -> TETIKLENDI -> YEDEK EBEVEYN H05; H01 s0-s2 ort (runs) 0.7570 (sabit 0.757); s3,s4 = [0.7549, 0.7969]"
+kapi,h05-cozunurluk-384,kapi,kural,bilgi_d_H05,0.024002,,2,,,,,,"bilgi (karar degil): ort(H05 s3,s4) - 0.7717 = +0.0240; ayni yonde > +0.010: kayma kaniti guclenir"
+kapi,h05-abl-a-onbellek384-img224,kapi,kural,kapi_b_K_eksi_H05_n5,-0.004850,,5,,,,,,"(b) ort_s(K - H05) = -0.0048 (s ['0', '1', '2', '3', '4']; seed farklari [0.0138, -0.0012, 0.0115, -0.0035, -0.045]; p=0.671); esik <= -0.005 -> GECTI (K kalir)"
+kapi,h05-abl-a-onbellek384-img224,kapi,kural,bilgi_K_s34_eksi_s02,-0.008283,,2,,,,,,"oturum-arasi bilgi satiri: ort(K s3,s4; tur-4 VM) - ort(K s0-s2; tur-3 VM)"
+kapi,-,kapi,kural,ebeveyn_kapisi_sonuc,,,0,,,,,,YEDEK MOD (ebeveyn H05): yalniz H09-384 (tur4y / tur4y-b); H10 ve H08b askiya
+kart,ebeveyn-h05-onucus,-,kural,onucus_oturum_bilgisi,,,0,,,,,,ort(ebeveyn-h05-onucus) 0.6813 - tur3 0.6805 = +0.0008
+kart,h09-metadata-fuzyon-384,H09,kural,onucus_epoch_sure_orani,1.093385,,1,,,,,,epoch: h09-metadata-fuzyon-384-onucus 192.0s / ebeveyn-h05-onucus 175.6s (n=2/2); toplam: 638s / 544s = 1.17 (kart OLDUR esigi > 1.5)
+kart,h09-metadata-fuzyon-384,H09,kural,onucus_kapisi,,,1,,,,,,ON-UCUS KAPISI: GECTI (epoch orani 1.093 <= 1.5)
+kart,h09-metadata-fuzyon-384,H09,varyant,val_bacc,0.827687,0.013812,3,0.843147,0.816562,0.823353,,,
+kart,h09-metadata-fuzyon-384,H09,referans,val_bacc,0.771682,0.005009,3,0.768188,0.769437,0.777421,,,h05-cozunurluk-384
+kart,h09-metadata-fuzyon-384,H09,varyant,son5,0.801823,0.017034,3,0.815656,0.807016,0.782796,,,
+kart,h09-metadata-fuzyon-384,H09,referans,son5,0.749287,0.005484,3,0.746392,0.745856,0.755612,,,h05-cozunurluk-384
+kart,h09-metadata-fuzyon-384,H09,varyant,en_iyi_eksi_son5,0.025865,0.015569,3,0.027491,0.009546,0.040557,,,
+kart,h09-metadata-fuzyon-384,H09,referans,en_iyi_eksi_son5,0.022395,0.001027,3,0.021796,0.023581,0.021809,,,h05-cozunurluk-384
+kart,h09-metadata-fuzyon-384,H09,varyant,en_iyi_epoch,14.000000,5.196152,3,17.000000,17.000000,8.000000,,,
+kart,h09-metadata-fuzyon-384,H09,referans,en_iyi_epoch,16.666667,2.081666,3,19.000000,15.000000,16.000000,,,h05-cozunurluk-384
+kart,h09-metadata-fuzyon-384,H09,varyant,geri_ayar_bacc,0.766738,0.018598,3,0.782025,0.746032,0.772157,,,
+kart,h09-metadata-fuzyon-384,H09,referans,geri_ayar_bacc,0.706954,0.023803,3,0.704149,0.684677,0.732036,,,h05-cozunurluk-384
+kart,h09-metadata-fuzyon-384,H09,varyant,auc_makro,0.973168,0.001098,3,0.973943,0.973649,0.971911,,,
+kart,h09-metadata-fuzyon-384,H09,referans,auc_makro,0.964398,0.003343,3,0.965176,0.960734,0.967283,,,h05-cozunurluk-384
+kart,h09-metadata-fuzyon-384,H09,varyant,auc_MEL,0.936345,0.001086,3,0.935101,0.936832,0.937101,,,
+kart,h09-metadata-fuzyon-384,H09,referans,auc_MEL,0.925211,0.013944,3,0.931528,0.909226,0.934878,,,h05-cozunurluk-384
+kart,h09-metadata-fuzyon-384,H09,varyant,auc_NV,0.962055,0.001696,3,0.963243,0.962809,0.960112,,,
+kart,h09-metadata-fuzyon-384,H09,referans,auc_NV,0.957171,0.001594,3,0.955729,0.956899,0.958883,,,h05-cozunurluk-384
+kart,h09-metadata-fuzyon-384,H09,varyant,auc_BCC,0.976786,0.005650,3,0.978710,0.981223,0.970426,,,
+kart,h09-metadata-fuzyon-384,H09,referans,auc_BCC,0.976496,0.009687,3,0.974224,0.987117,0.968147,,,h05-cozunurluk-384
+kart,h09-metadata-fuzyon-384,H09,varyant,auc_AKIEC,0.983912,0.009002,3,0.990757,0.973715,0.987264,,,
+kart,h09-metadata-fuzyon-384,H09,referans,auc_AKIEC,0.970659,0.007788,3,0.978582,0.963013,0.970384,,,h05-cozunurluk-384
+kart,h09-metadata-fuzyon-384,H09,varyant,auc_BKL,0.960820,0.005596,3,0.955027,0.966196,0.961237,,,
+kart,h09-metadata-fuzyon-384,H09,referans,auc_BKL,0.960460,0.007272,3,0.961964,0.952554,0.966864,,,h05-cozunurluk-384
+kart,h09-metadata-fuzyon-384,H09,varyant,auc_DF,0.994686,0.001089,3,0.995213,0.995411,0.993433,,,
+kart,h09-metadata-fuzyon-384,H09,referans,auc_DF,0.962248,0.008556,3,0.955793,0.958998,0.971953,,,h05-cozunurluk-384
+kart,h09-metadata-fuzyon-384,H09,varyant,auc_VASC,0.997570,0.003264,3,0.999550,0.999358,0.993803,,,
+kart,h09-metadata-fuzyon-384,H09,referans,auc_VASC,0.998539,0.001273,3,0.998411,0.997335,0.999872,,,h05-cozunurluk-384
+kart,h09-metadata-fuzyon-384,H09,varyant,acc,0.826463,0.010986,3,0.833777,0.831782,0.813830,,,
+kart,h09-metadata-fuzyon-384,H09,referans,acc,0.817376,0.009734,3,0.827793,0.808511,0.815824,,,h05-cozunurluk-384
+kart,h09-metadata-fuzyon-384,H09,varyant,nll,0.562913,0.008057,3,0.571193,0.555098,0.562449,,,
+kart,h09-metadata-fuzyon-384,H09,referans,nll,0.652155,0.028440,3,0.648561,0.682222,0.625683,,,h05-cozunurluk-384
+kart,h09-metadata-fuzyon-384,H09,varyant,ece,0.071307,0.017654,3,0.075282,0.086634,0.052004,,,
+kart,h09-metadata-fuzyon-384,H09,referans,ece,0.098307,0.008305,3,0.091202,0.107437,0.096282,,,h05-cozunurluk-384
+kart,h09-metadata-fuzyon-384,H09,varyant,nll_min_epoch,11.333333,1.527525,3,10.000000,11.000000,13.000000,,,
+kart,h09-metadata-fuzyon-384,H09,referans,nll_min_epoch,14.000000,2.645751,3,13.000000,12.000000,17.000000,,,h05-cozunurluk-384
+kart,h09-metadata-fuzyon-384,H09,varyant,train_loss_son,0.115707,0.002793,3,0.116810,0.112530,0.117780,,,
+kart,h09-metadata-fuzyon-384,H09,referans,train_loss_son,0.131387,0.005026,3,0.127360,0.129780,0.137020,,,h05-cozunurluk-384
+kart,h09-metadata-fuzyon-384,H09,varyant,recall_MEL,0.738095,0.029762,3,0.708333,0.738095,0.767857,,,
+kart,h09-metadata-fuzyon-384,H09,referans,recall_MEL,0.668651,0.048479,3,0.690476,0.613095,0.702381,,,h05-cozunurluk-384
+kart,h09-metadata-fuzyon-384,H09,varyant,recall_NV,0.860172,0.014922,3,0.868787,0.868787,0.842942,,,
+kart,h09-metadata-fuzyon-384,H09,referans,recall_NV,0.862823,0.016544,3,0.881710,0.850895,0.855865,,,h05-cozunurluk-384
+kart,h09-metadata-fuzyon-384,H09,varyant,recall_BCC,0.752137,0.026688,3,0.782051,0.730769,0.743590,,,
+kart,h09-metadata-fuzyon-384,H09,referans,recall_BCC,0.726496,0.051813,3,0.717949,0.782051,0.679487,,,h05-cozunurluk-384
+kart,h09-metadata-fuzyon-384,H09,varyant,recall_AKIEC,0.789116,0.100671,3,0.857143,0.673469,0.836735,,,
+kart,h09-metadata-fuzyon-384,H09,referans,recall_AKIEC,0.741497,0.051359,3,0.795918,0.693878,0.734694,,,h05-cozunurluk-384
+kart,h09-metadata-fuzyon-384,H09,varyant,recall_BKL,0.725253,0.042998,3,0.733333,0.763636,0.678788,,,
+kart,h09-metadata-fuzyon-384,H09,referans,recall_BKL,0.751515,0.043704,3,0.703030,0.787879,0.763636,,,h05-cozunurluk-384
+kart,h09-metadata-fuzyon-384,H09,varyant,recall_DF,0.960784,0.033962,3,1.000000,0.941176,0.941176,,,
+kart,h09-metadata-fuzyon-384,H09,referans,recall_DF,0.666667,0.067924,3,0.588235,0.705882,0.705882,,,h05-cozunurluk-384
+kart,h09-metadata-fuzyon-384,H09,varyant,recall_VASC,0.968254,0.027493,3,0.952381,1.000000,0.952381,,,
+kart,h09-metadata-fuzyon-384,H09,referans,recall_VASC,0.984127,0.027493,3,1.000000,0.952381,1.000000,,,h05-cozunurluk-384
+kart,h09-metadata-fuzyon-384,H09,varyant,DF_NV,0.000000,0.000000,3,0.000000,0.000000,0.000000,,,
+kart,h09-metadata-fuzyon-384,H09,referans,DF_NV,0.137255,0.033962,3,0.176471,0.117647,0.117647,,,h05-cozunurluk-384
+kart,h09-metadata-fuzyon-384,H09,varyant,MEL_NV,0.140873,0.012391,3,0.136905,0.154762,0.130952,,,
+kart,h09-metadata-fuzyon-384,H09,referans,MEL_NV,0.152778,0.020904,3,0.172619,0.130952,0.154762,,,h05-cozunurluk-384
+kart,h09-metadata-fuzyon-384,H09,varyant,BKL_MEL,0.111111,0.019482,3,0.103030,0.096970,0.133333,,,
+kart,h09-metadata-fuzyon-384,H09,referans,BKL_MEL,0.076768,0.012616,3,0.090909,0.072727,0.066667,,,h05-cozunurluk-384
+kart,h09-metadata-fuzyon-384,H09,delta,d_val_bacc,0.056005,0.016425,3,0.074959,0.047125,0.045932,,,
+kart,h09-metadata-fuzyon-384,H09,delta,d_son5,0.052536,0.022326,3,0.069264,0.061160,0.027184,,,
+kart,h09-metadata-fuzyon-384,H09,delta,d_en_iyi_eksi_son5,0.003469,0.016505,3,0.005695,-0.014035,0.018748,,,
+kart,h09-metadata-fuzyon-384,H09,delta,d_en_iyi_epoch,-2.666667,5.033223,3,-2.000000,2.000000,-8.000000,,,
+kart,h09-metadata-fuzyon-384,H09,delta,d_geri_ayar_bacc,0.059784,0.018926,3,0.077876,0.061355,0.040122,,,geri-ayar: argmax(log p + log pi)
+kart,h09-metadata-fuzyon-384,H09,delta,d_auc_makro,0.008770,0.004143,3,0.008767,0.012915,0.004628,,,
+kart,h09-metadata-fuzyon-384,H09,delta,d_auc_MEL,0.011134,0.014281,3,0.003573,0.027606,0.002223,,,
+kart,h09-metadata-fuzyon-384,H09,delta,d_auc_NV,0.004884,0.003266,3,0.007513,0.005910,0.001229,,,
+kart,h09-metadata-fuzyon-384,H09,delta,d_auc_BCC,0.000291,0.005468,3,0.004486,-0.005893,0.002279,,,
+kart,h09-metadata-fuzyon-384,H09,delta,d_auc_AKIEC,0.013252,0.003227,3,0.012175,0.010702,0.016881,,,
+kart,h09-metadata-fuzyon-384,H09,delta,d_auc_BKL,0.000360,0.011521,3,-0.006936,0.013642,-0.005626,,,
+kart,h09-metadata-fuzyon-384,H09,delta,d_auc_DF,0.032438,0.009608,3,0.039420,0.036414,0.021480,,,
+kart,h09-metadata-fuzyon-384,H09,delta,d_auc_VASC,-0.000969,0.004439,3,0.001140,0.002023,-0.006069,,,
+kart,h09-metadata-fuzyon-384,H09,delta,d_acc,0.009087,0.012916,3,0.005984,0.023271,-0.001995,,,
+kart,h09-metadata-fuzyon-384,H09,delta,d_nll,-0.089242,0.033559,3,-0.077368,-0.127123,-0.063234,,,
+kart,h09-metadata-fuzyon-384,H09,delta,d_ece,-0.027000,0.015161,3,-0.015920,-0.020803,-0.044278,,,
+kart,h09-metadata-fuzyon-384,H09,delta,d_nll_min_epoch,-2.666667,1.527525,3,-3.000000,-1.000000,-4.000000,,,
+kart,h09-metadata-fuzyon-384,H09,delta,d_train_loss_son,-0.015680,0.004553,3,-0.010550,-0.017250,-0.019240,,,
+kart,h09-metadata-fuzyon-384,H09,delta,d_recall_MEL,0.069444,0.053682,3,0.017857,0.125000,0.065476,,,
+kart,h09-metadata-fuzyon-384,H09,delta,d_recall_NV,-0.002651,0.017791,3,-0.012922,0.017893,-0.012922,,,
+kart,h09-metadata-fuzyon-384,H09,delta,d_recall_BCC,0.025641,0.066617,3,0.064103,-0.051282,0.064103,,,
+kart,h09-metadata-fuzyon-384,H09,delta,d_recall_AKIEC,0.047619,0.062348,3,0.061224,-0.020408,0.102041,,,
+kart,h09-metadata-fuzyon-384,H09,delta,d_recall_BKL,-0.026263,0.057602,3,0.030303,-0.024242,-0.084848,,,
+kart,h09-metadata-fuzyon-384,H09,delta,d_recall_DF,0.294118,0.101885,3,0.411765,0.235294,0.235294,,,
+kart,h09-metadata-fuzyon-384,H09,delta,d_recall_VASC,-0.015873,0.054986,3,-0.047619,0.047619,-0.047619,,,
+kart,h09-metadata-fuzyon-384,H09,delta,d_DF_NV,-0.137255,0.033962,3,-0.176471,-0.117647,-0.117647,,,
+kart,h09-metadata-fuzyon-384,H09,delta,d_MEL_NV,-0.011905,0.031497,3,-0.035714,0.023810,-0.023810,,,
+kart,h09-metadata-fuzyon-384,H09,delta,d_BKL_MEL,0.034343,0.028641,3,0.012121,0.024242,0.066667,,,
+kart,h09-metadata-fuzyon-384,H09,delta,d_LA_ref,0.078016,0.022097,3,0.103498,0.064145,0.066404,,,bilgi: V - (baseline256 + post-hoc LA tau=1)
+kart,h09-metadata-fuzyon-384,H09,rakip,d_vs_B384,0.116090,0.003699,3,0.112931,0.115179,0.120159,,,"BIRINCIL rakip satiri: V - baseline-onbellek384 (ayni onbellek, eslestirilmis)"
+kart,h09-metadata-fuzyon-384,H09,rakip,d_LA_ref384,0.056922,0.013472,3,0.067348,0.061708,0.041710,,,bilgi: V - (B384 + post-hoc LA tau=1)
+kart,h09-metadata-fuzyon-384,H09,rakip,d_vs_baseline256,0.131594,0.016423,3,0.150256,0.125179,0.119347,,,ikincil: V - baseline (256 onbellek; 'onbellek farki dahil')
+kart,h09-metadata-fuzyon-384,H09,kural,tam_egitim_sure_orani,1.186740,,3,,,,,,3351s / h05-cozunurluk-384 2824s (kart <= 1.5; tek tanim)
+kart,h09-metadata-fuzyon-384,H09,metadata,val_bacc_meta_maskeli,0.787589,0.023354,3,0.814299,0.777459,0.771011,,,tum-maskeli val (yalniz rapor)
+kart,h09-metadata-fuzyon-384,H09,metadata,d_meta_maskeli_vs_ref,0.015907,0.027134,3,0.046110,0.008022,-0.006410,,,tum-maskeli - h05-cozunurluk-384 (kart -4.0 ... 0.0)
+kart,h09-metadata-fuzyon-384,H09,metadata,d_yas_maskeli_vs_V,-0.013649,0.007986,3,-0.006179,-0.012701,-0.022067,,,yas-maskeli - H09 (kart -2.0 ... 0.0)
+kart,h09-metadata-fuzyon-384,H09,kural,karar_mekanik,,,3,,,,,,"INCELE; k=3/3 (esik 2); k_AUC-=0 k_AUC+=3; p(db)=0.027; tetik: ['db +0.0560 > 0.04', 'd5 +0.0525 > 0.04', 'mutlak val_bacc ort 0.8277 / max 0.8431 > 0.84']; etiket: ['temsil kazanci', 'modalite tembelligi yok', 'metadata-tek val BAcc 0.3322 (kart 0.30-0.50; > 0.60 INCELE)']; std V/R=0.0138/0.0050; en iyi epoch [17, 17, 8]; eslesmeyen seed ['3', '4']; kart-ozel UYARI: ['seed std 0.0138 > 2x ebeveyn 0.0050']"
+adalet,baseline-onbellek384,ADALET,kural,tam_sure_orani_vs_baseline,1.244104,,3,,,,,,1345s / 1081s (saglik 1.0-1.4; beklenen ~1.18; < 1.0 -> 256 sizmis olabilir)
+adalet,baseline-onbellek384,ADALET,B384,val_bacc,0.711598,0.016150,3,0.730216,0.701383,0.703194,,,
+adalet,baseline-onbellek384,ADALET,baseline256,val_bacc,0.696093,0.006894,3,0.692891,0.691383,0.704006,,,baseline
+adalet,baseline-onbellek384,ADALET,B384,son5,0.677461,0.003961,3,0.681466,0.673546,0.677372,,,
+adalet,baseline-onbellek384,ADALET,baseline256,son5,0.674948,0.004953,3,0.676904,0.669316,0.678624,,,baseline
+adalet,baseline-onbellek384,ADALET,B384,auc_makro,0.964710,0.000639,3,0.965317,0.964043,0.964770,,,
+adalet,baseline-onbellek384,ADALET,baseline256,auc_makro,0.961876,0.001601,3,0.962328,0.960098,0.963203,,,baseline
+adalet,baseline-onbellek384,ADALET,B384,auc_MEL,0.911550,0.001586,3,0.910097,0.913243,0.911311,,,
+adalet,baseline-onbellek384,ADALET,baseline256,auc_MEL,0.911441,0.007214,3,0.903552,0.913069,0.917703,,,baseline
+adalet,baseline-onbellek384,ADALET,B384,geri_ayar_bacc,0.586909,0.033298,3,0.612412,0.549239,0.599077,,,
+adalet,baseline-onbellek384,ADALET,baseline256,geri_ayar_bacc,0.576436,0.016391,3,0.595237,0.565147,0.568924,,,baseline
+adalet,baseline-onbellek384,ADALET,B384,posthoc_la_bacc,0.770765,0.014086,3,0.775799,0.754854,0.781642,,,
+adalet,baseline-onbellek384,ADALET,baseline256,posthoc_la_bacc,0.749672,0.008971,3,0.739649,0.752417,0.756949,,,baseline
+adalet,baseline-onbellek384,ADALET,B384,recall_MEL,0.591270,0.017183,3,0.601190,0.601190,0.571429,,,
+adalet,baseline-onbellek384,ADALET,baseline256,recall_MEL,0.555556,0.032783,3,0.571429,0.517857,0.577381,,,baseline
+adalet,baseline-onbellek384,ADALET,B384,MEL_NV,0.323413,0.022535,3,0.333333,0.297619,0.339286,,,
+adalet,baseline-onbellek384,ADALET,baseline256,MEL_NV,0.325397,0.022535,3,0.309524,0.351190,0.315476,,,baseline
+adalet,baseline-onbellek384,ADALET,B384,ece,0.078729,0.014370,3,0.092583,0.079711,0.063894,,,
+adalet,baseline-onbellek384,ADALET,baseline256,ece,0.088641,0.006410,3,0.095691,0.083166,0.087066,,,baseline
+adalet,baseline-onbellek384,ADALET,delta,d_o_rakip,0.015505,0.019656,3,0.037326,0.010000,-0.000812,,,B384 - baseline (yalniz onbellek 256->384)
+adalet,h05-abl-a-onbellek384-img224,ADALET,delta,d_LA_at_384,0.068156,0.017007,3,0.051811,0.066902,0.085756,,,K - B384 (LA-kayip katkisi 384 onbellekte; 256'da H01 - baseline +6.09)
+adalet,h05-abl-a-onbellek384-img224,ADALET,delta,d_LA_ref384,0.008989,0.003884,3,0.006228,0.013430,0.007307,,,K - (B384 + post-hoc LA tau=1)
+adalet,baseline-onbellek384,ADALET,kural,etiket_mekanik,0.015505,,3,,,,,,"R1 'onbellek rakibe de yariyor — protokol bulgusu (A12)'; d_o,rakip +0.0155 k=2/3 (esik 2; beklenti +0.005...+0.025); val_bacc ort 0.7116 [YESIL]; d_LA@384 +0.0682 (n=3; beklenti +0.035...+0.070) -> LA-kayip katkisi 384'te de pozitif; d_LA_ref384 +0.0090 (3/3) -> 'post-hoc esik kaymasina esdeger' (384); saglik: tamam; notlar: - (KARAR URETMEZ)"
+guc,h05-abl-a-onbellek384-img224,K,d_kaynak,d_kaynak_val_bacc,0.011899,0.025040,5,0.029668,0.026326,0.012361,0.022499,-0.031362,K - H01
+guc,h05-abl-a-onbellek384-img224,K,d_kaynak,d_kaynak_son5,-0.001012,0.021316,5,0.005772,0.028914,-0.000384,-0.010234,-0.029128,K - H01
+guc,h05-abl-a-onbellek384-img224,K,d_kaynak,d_kaynak_auc_makro,0.003125,0.006014,5,0.011508,-0.004489,-0.000127,0.005546,0.003186,K - H01
+guc,h05-abl-a-onbellek384-img224,K,d_kaynak,d_kaynak_auc_MEL,0.008950,0.015416,5,0.016284,-0.014836,0.006166,0.010252,0.026884,K - H01
+guc,h05-abl-a-onbellek384-img224,K,d_kaynak,d_kaynak_geri_ayar_bacc,0.037690,0.048246,5,0.059668,0.014351,0.082880,0.067159,-0.035607,K - H01
+guc,h05-abl-a-onbellek384-img224,K,d_coz,d_coz_val_bacc,0.004850,0.023688,5,-0.013839,0.001153,-0.011529,0.003471,0.044992,H05 - K
+guc,h05-abl-a-onbellek384-img224,K,kural,guc_etiketi_d_kaynak,0.011899,,5,,,,,,n=5'te tutarli; d_kaynak5=+0.0119 k=4/5 p=0.348; d_coz5=+0.0048 p=0.671 (duzeltmesiz; E2 etiketi DEGISMEZ — M9)
+butce,-,-,kural,C_tur4_kumulatif_saat,5.453250,,2,,,,,,"kuyruklar {'tur4y': 4.504, 'tur4y-r': 0.949} + ek 0.0 (onbellek uretimi vb.); tavan 8.0"
+butce,h08b-geometrik-ra-224,H08b,kural,kapi_H08b_tam,7.103250,,0,,,,,,C + 1.65 + 0.8*u = 7.10 (u=0: []) -> BASLAR
+butce,h08b-geometrik-ra-224,H08b,kural,kapi_H08b_UZAT,6.653250,,0,,,,,,C + 1.2 = 6.65 -> tur 4'te (baska TUT var=False)
+butce,baseline-onbellek384,ADALET,kural,kapi_B384_s34,6.163250,,0,,,,,,C + 0.71 = 6.16 -> tur 4c

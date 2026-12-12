@@ -1,0 +1,12 @@
+{
+  "varyant": "h05-abl-a-onbellek384-img224",
+  "durum": "bitti",
+  "zaman": "2026-12-02T23:12:06",
+  "cihaz": "Tesla T4",
+  "gpu_bellek_max_allocated_mb": 2154.5,
+  "gpu_bellek_max_reserved_mb": 2522.0,
+  "gpu_toplam_mb": 14912.7,
+  "oom": false,
+  "hata": null,
+  "kaydi_yazan": "h05-cozunurluk-384/kos.py:_bellek_yaz (varyant alani abl-a sarmalayicisinca duzeltildi)"
+}

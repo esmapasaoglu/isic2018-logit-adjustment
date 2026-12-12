@@ -1,0 +1,50 @@
+[GECTI] K0a rakip_kos / onbellek_olustur / H01 / H05 / K / tur4_kuyruk_olustur tur4 paketiyle bit-bit ayni: farkli: yok
+[GECTI] K0b H09 kos.py: tur4 paketine gore tek fark iki satirlik degerlendirme modu (egitim yolu ayni): diff = ['+        elif self.mod in ("cinsiyet_maskeli", "konum_maskeli"):  # K5 (yalniz degerlendirme; yas_maskeli kalibi)', '+            v = kd.maskele(v, self.mod[: -len("_maskeli")])']
+[GECTI] K0c yeni dosyalarda kopya/yeniden-tanim yok (modul olarak kullanim): yok
+[GECTI] K1a kuyruk/k5a.jsonl = plan: 16 satir
+[GECTI] K1a kuyruk/k5a-v2.jsonl = plan: 6 satir
+[GECTI] K1b H09@K + ebeveyn-k-onucus satirlari tur4a/tur4b'dekiyle BIREBIR (komut, kural, zaman, ebeveyn): 8/8 birebir
+[GECTI] K1c B384-meta = B384 satiri + kosucu + '--loss ce --img 224'; ayristirilmis argumanlar B384 ile ESIT: sorun: yok
+[GECTI] K1d ebeveyn-b384-onucus = B384 komutu (asama 2, epoch 3; baska fark yok): 2 satir
+[GECTI] K1e M5 seed kumeleri ebeveynle ayni (B384 s0-2, K s0-2); ebeveyn kosumlari damgali rc=0: B384-meta ['0', '1', '2'], H09@K ['0', '1', '2']; damgasiz/eksik ebeveyn yok (10 id)
+[GECTI] K1f zaman sirasi H09.md < k5a.beklenti < k5a.jsonl (v2 dahil): H09.md < k5a.beklenti.json < k5a-v2.beklenti.json < k5a.jsonl < k5a-v2.jsonl
+[GECTI] K2a kayip: R.KAYIPLAR['ce'] is R.kayip_ce -> nn.CrossEntropyLoss(agirlik yok, ls 0, mean) (H01 kaydi 'ce'yi degistirmez): ce=CrossEntropyLoss() weight=None ls=0.0
+[h05] onbellek denetimi GECTI: C:\Users\1esma\Downloads\yzmakaleuretimskill1\yzmakaleuretimskill\deney_workspace\3-4-isic2018-dengesizlik\data\onbellek_384 kisa_kenar=384 boyut=[512, 384] split_sha256={'train.csv': '0d5c2a689617', 'val.csv': '686b131ab85f', 'resmi_val.csv': '74b384aeef5c'}
+[GECTI] K2b kosucu: kuyruk argv'sini kabul eder; ikinci degisken / la_tau1 / 384 / 256 onbellek reddedilir: kabul=True; red={'la_tau1': True, 'img384': True, 'img_yok': True, 'loss_yok': True, 'lr': True, 'cosine': True, 'rrc': True, 'batch': True, 'onbellek256': True}
+[h09] model: MetaFuzyon(B0 num_classes=0 [1280] + meta_dal 2x256 BN ReLU Dropout0.4 -> Linear(1536, 7)); param_sayisi=4089987 (K 4016515; fark +73472)
+[GECTI] K2c model: yamalar icinde MetaFuzyon (4 089 987 = 4 016 515 + 73 472), cikista B0 (4 016 515) ve orijinal adlar: icerde 4089987, disarda 4016515
+[GECTI] K2d veri: B384-meta ornegin ilk 3 kanali B384 (R.LezyonVeriOnbellek) ciktisiyla bit-bit ayni (egitim+deger): esit=True; tf_egitim=Compose(
+    RandomResizedCropAndInterpolation(size=(224, 22...
+[h09] model: MetaFuzyon(B0 num_classes=0 [1280] + meta_dal 2x256 BN ReLU Dropout0.4 -> Linear(1536, 7)); param_sayisi=4089987 (K 4016515; fark +73472)
+[GECTI] K2e optimizer: ayni tip ve hiperparametreler (adam, lr 1e-4, wd 0); parametre farki = dal + bas: Adam; grup hp esit=True; param 4016515 -> 4089987
+[GECTI] K2f yerel CPU duman: rakip_config B384 yerel dumanindan yalniz param/yol/zaman alanlarinda farkli; loss=ce; kayip_meta.json YOK; meta_config 18 oznitelik: 20261203-173209_baseline-onbellek384-meta-yerel-duman_s0: fark yok; param 4089987; rc 0; egitim_donusumu esit=True
+[ATLANDI] K3a-eski baseline256 GPU etiketsiz (SAPMA-1 oncesi) <= 1e-6 [eski olcut, yalniz rapor]: eski olcut sonucu KALIRDI: k5-val-yeniden-uretim-gpu.csv/onbellek: fark -1.4e-04, uyum 1503/1504; k5-val-yeniden-uretim-gpu.csv/jpeg: fark -9.9e-04, uyum 1502/1504
+[ATLANDI] K3a baseline256 R1 (SAPMA-1, belirlenimci GPU): belirlenimci GPU satiri yok — kanit k5t_baslat.sh adim 8 (test acilmadan once); CPU satirlari asagida (rapor)
+[GECTI] K3a' baseline256 CPU fp32 (onbellek) val yeniden-uretim: 0.692040 vs kaynak 0.692891 (fark -8.50e-04); argmax 1503/1504; medyan|dp| 5.5e-05; cevrilen ISIC_0031890 (kaynak top1-top2 marji 0.00e+00) -> fp16/fp32 esit-sinir farki (rapor)
+[GECTI] K3a' baseline256 CPU fp32 (jpeg) val yeniden-uretim: 0.692040 vs kaynak 0.692891 (fark -8.50e-04); argmax 1503/1504; medyan|dp| 5.5e-05; cevrilen ISIC_0031890 (kaynak top1-top2 marji 0.00e+00) -> fp16/fp32 esit-sinir farki (rapor)
+[ATLANDI] K3a-eski K GPU etiketsiz (SAPMA-1 oncesi) <= 1e-6 [eski olcut, yalniz rapor]: eski olcut sonucu KALIRDI: k5-val-yeniden-uretim-gpu.csv/onbellek: fark -1.4e-04, uyum 1503/1504; k5-val-yeniden-uretim-gpu.csv/jpeg: fark -1.4e-04, uyum 1503/1504
+[ATLANDI] K3a K R1 (SAPMA-1, belirlenimci GPU): belirlenimci GPU satiri yok — kanit k5t_baslat.sh adim 8 (test acilmadan once); CPU satirlari asagida (rapor)
+[GECTI] K3a' K CPU fp32 (onbellek) val yeniden-uretim: 0.779111 vs kaynak 0.782027 (fark -2.92e-03); argmax 1503/1504; medyan|dp| 2.1e-04; cevrilen ISIC_0030953 (kaynak top1-top2 marji 7.71e-03) -> fp16/fp32 esit-sinir farki (rapor)
+[GECTI] K3a' K CPU fp32 (jpeg) val yeniden-uretim: 0.779111 vs kaynak 0.782027 (fark -2.92e-03); argmax 1503/1504; medyan|dp| 2.1e-04; cevrilen ISIC_0030953 (kaynak top1-top2 marji 7.71e-03) -> fp16/fp32 esit-sinir farki (rapor)
+[ATLANDI] K3a-eski H09-384 GPU etiketsiz (SAPMA-1 oncesi) <= 1e-6 [eski olcut, yalniz rapor]: eski olcut sonucu GECERDI: k5-val-yeniden-uretim-gpu.csv/onbellek: fark +0.0e+00, uyum 1504/1504; k5-val-yeniden-uretim-gpu.csv/jpeg: fark +0.0e+00, uyum 1504/1504
+[ATLANDI] K3a H09-384 R1 (SAPMA-1, belirlenimci GPU): belirlenimci GPU satiri yok — kanit k5t_baslat.sh adim 8 (test acilmadan once); CPU satirlari asagida (rapor)
+[GECTI] K3a' H09-384 CPU fp32 (onbellek) val yeniden-uretim: 0.840090 vs kaynak 0.843147 (fark -3.06e-03); argmax 1502/1504; medyan|dp| 1.4e-04; cevrilen ISIC_0028393;ISIC_0029153 (kaynak top1-top2 marji 1.67e-02;1.76e-03) -> fp16/fp32 esit-sinir farki (rapor)
+[GECTI] K3a' H09-384 CPU fp32 (jpeg) val yeniden-uretim: 0.840090 vs kaynak 0.843147 (fark -3.06e-03); argmax 1502/1504; medyan|dp| 1.4e-04; cevrilen ISIC_0028393;ISIC_0029153 (kaynak top1-top2 marji 1.67e-02;1.76e-03) -> fp16/fp32 esit-sinir farki (rapor)
+[GECTI] K3a-s R1 (SAPMA-1) olcut fonksiyonu: sentetik 7 durum (baseline marj/sayi siniri; K/H09 istisnasiz): beklenen [True, False, False, True, False, False, True] / bulunan [True, False, False, True, False, False, True]
+[GECTI] K3b jpeg yolu (test yolu) = onbellek yolu: ayni cihazda olasilik sha256'si ESIT: 20261201-133702_baseline_s0@cpu: a31bd179d80e0f7d == a31bd179d80e0f7d; 20261203-002821_h05-abl-a-onbe@cpu: 34f70922db96c7c7 == 34f70922db96c7c7; 20261203-091024_h09-metadata-f@cpu: 1d73a1384c7304bb == 1d73a1384c7304bb
+[GECTI] K3c onbellek_olustur._isle(JPEG, 341x256) = onbellek_256 satiri bit-bit (12 val): esit=True
+[GECTI] K3c onbellek_olustur._isle(JPEG, 512x384) = onbellek_384 satiri bit-bit (12 val): esit=True
+[GECTI] K3d baseline256 model_kur: strict ckpt, param, data_cfg, degerlendirme donusumu dizgesi kaynakla ayni: param 4016515, ckpt epoch 16, img 224, metadata False
+[GECTI] K3d K model_kur: strict ckpt, param, data_cfg, degerlendirme donusumu dizgesi kaynakla ayni: param 4016515, ckpt epoch 13, img 224, metadata False
+[GECTI] K3d H09-384 model_kur: strict ckpt, param, data_cfg, degerlendirme donusumu dizgesi kaynakla ayni: param 4089987, ckpt epoch 17, img 384, metadata True
+[GECTI] K4a --split test, --kilit-ac YOK -> red; test dosyasina open girisimi 0: rc=1; open=0; ["KILIT: --split test yalniz '--kilit-ac K5-TEST-TEK-ACILIS' ile (sef, K5 tek acilis)"]
+[GECTI] K4b ifade var ama run-dir adi -> red; open girisimi 0: rc=1; open=0; ["KILIT: run-dir adi '20261203-000000_baseline_s0' != '<id>_baseline-test_s0' (kosum.py --varyant baseline-test --seed 0)"]
+[GECTI] K4c dogrulama modlarinda (bu surec) test.csv acma -> PermissionError (audit kancasi): engellendi=True
+[k5-test] TEST 20261201-133702_baseline_s0 mod=tam bacc=0.7206 auc=0.9527
+C:\Users\1esma\.venvs\isic34-rakip\Lib\site-packages\sklearn\metrics\_classification.py:614: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+  warnings.warn(
+[k5-test] BITTI 20261201-133702_baseline_s0 -> C:\Users\1esma\AppData\Local\Temp\k5birim_ahocu526\20261203-000000_baseline-test_s0\metrics.json test_bacc=0.7206
+[GECTI] K4d PROVA (val alt kumesi 128, gecici klasor): metrics yalniz test_* + izinli, val_* yok; test_pred.csv + degerlendirme_config (kaynak id, ckpt sha256): anahtar 27; test_bacc(PROVA, val-128)=0.7206454674893212; ckpt_sha=88dd6a8c25d2; gecici dizin silindi
+[GECTI] K5 yasak sutun: k5 kodunda model girdisine kaynak/edinim sutunu yok ('dataset' yalniz test RAPOR alt_grup'u); kodlama yalniz age/sex/localization'a erisir: sorun yok; dinamik erisim ['age', 'localization', 'sex']
+[GECTI] K6 test_ anahtarlari yalniz '-test' varyantlarinda (M4 / sozlesme satir 100): test anahtarli metrics 0; ihlal yok
+[k5-birim] GECTI 35 / KALDI 0 / ATLANDI 6 (toplam 41)

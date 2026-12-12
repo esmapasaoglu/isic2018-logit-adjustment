@@ -1,0 +1,71 @@
+{
+ "_aciklama": "ON-KAYIT YEDEK (k5a ile ayni anda, k5a.jsonl'den ONCE yazildi): k5a asama-1/2 kapisinda IHLAL olur VE sef beklenti-ihlali teshisi sonrasi devam karari verirse kullanilir (tur4a-v2 emsali). Satirlar k5a asama 3 ile birebir; kurallar k5a asama 3 AYNEN (tek asamali kuyruk -> asama '3'). Teshissiz kullanilmaz.",
+ "metrik": "val_bacc",
+ "yon": "max",
+ "asama": {
+  "3": {
+   "aciklama": "TAM — B384-meta s0,s1,s2 -> H09@K s0,s1,s2 (20 ep). Son asama: kapi degil, kayit (Colab betigi beklenti_kontrol --asama 3). Kuyruk-disi referansli kurallar (H09@K tavan/sure vs K; B384-meta vs B384) k5-protokol §5 ikincil okumasinda.",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "farkli_seedler_farkli"
+    },
+    {
+     "tur": "kollar_farkli"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 6
+    },
+    {
+     "tur": "aralik",
+     "varyant": "h09-metadata-fuzyon",
+     "alt": 0.62,
+     "ust": 0.84,
+     "kaynak": "H09 karti asama 3 aynen: literatur-cipa §3.3 YESIL alt 0.62, KIRMIZI sizinti tavani 0.84 (ortalama; her-seed okumasi k5 ikincilde, tahlil-tur4 §7-2)"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "baseline-onbellek384-meta",
+     "alt": 0.62,
+     "ust": 0.84,
+     "kaynak": "GEREKCELI (B384 adalet kolu [0.62, 0.80] -> metadata'li kol): alt 0.62 = B384 saglik alt siniri (cipa YESIL alt; metadata rakibi bu bandin altina dusurmemeli). Ust: B384'un 0.80'i GORUNTU-TEK literatur bandindan (0.66-0.76 + tol 0.04; literatur-cipa §3.3) turetilmisti; metadata'li kol icin bu bant gecersiz, cunku ayni dal tur-4'te +5.60 puan olculdu (H09-384 - H05; DF payi +4.20) ve B384'un DF recall'u (0.510) H05'inkinden (0.667) dusuk -> DF payi daha da buyuk olabilir. Beklenen merkez 0.7116 + 0.056 = 0.768; seed std 0.014-0.016 ile 2 sigma ust ~0.80 -> 'beklenen bant' [0.70, 0.80] (0.80-0.84 = SARI not, k5 ikincilde DF kirilimi zorunlu). Kapi ust siniri = cipa KIRMIZI sizinti tavani 0.84 (H09 karti asama 3 ile ayni; metadata'li kollarin ortak tavani). Gevsetme degil: B384'un kendi kurali degismedi; bu yeni kolun on-kayitli ilk araligidir."
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_auc_makro",
+     "alt": 0.9,
+     "ust": 0.995,
+     "_not": "H09 karti asama 3"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "tam_protokol",
+     "alt": 1,
+     "ust": 1
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "egitim_sure_sn",
+     "alt": 60,
+     "ust": 2700,
+     "_not": "H09 karti asama 3 (K 1 345-1 397 s; B384 1 321-1 359 s)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "param_sayisi",
+     "alt": 4089987,
+     "ust": 4089987
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "onbellek_kisa_kenar",
+     "alt": 384,
+     "ust": 384
+    }
+   ]
+  }
+ }
+}

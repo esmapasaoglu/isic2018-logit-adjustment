@@ -1,0 +1,26 @@
+{
+  "_aciklama": "ON-KAYIT (deney-yurutucu, K4b tur 2, 2026-12-02; H06 karti mtime 18:06 ve SIRALAMA 18:08'den SONRA, kuyruk/tur2b.jsonl'den ONCE yazildi). Kuyruk 'tur2b' = KOSULLU kart H06'nin (h06-renk-sog) TAM asamasi (seed 0,1,2, 20 ep). H06 duman ve on-ucusu 'tur2' kuyrugunda kosar (kapilari kuyruk/tur2.beklenti.json asama 1-2). Bu kuyruk YALNIZ sef karariyla baslatilir: (i) tur2 asama-2 kapisi gecmis ve h06-renk-sog-onucus icin scripts/tur2_ikincil.py on-ucus sure orani <= 2.0 (H06 kart oldurme kurali); (ii) SIRALAMA tur 2 butce kapisi: tur-2 kumulatif harcama <= 8.5 GPU-saat (UZAT kuyrugu — H01 + varyant s3,s4 — H06'dan onceliklidir); (iii) ebeveyn hala h01-la-kayip (degistiyse H06 kosulmaz, H06b acilir). Kuyruk adi: sef talimati 'tur2b' (NOT: SIRALAMA tur 2 'yurutme sirasi' 4. madde UZAT kuyrugunu 'tur2b' diye anmisti; ad cakismasin diye UZAT kuyrugu 'tur2c' olarak adlandirilmalidir). Kurallar H06 kartinin 'Kuyruk beklenti taslagi' asama 3 bolumunden birebir; kosum sonrasi DEGISTIRILMEZ (duzeltme: tur2b-v2). TEKNIK NOT: 'tavan' ve 'sure_orani' referansi h01-la-kayip tur1 kuyrugunda -> beklenti_kontrol.py 'veri yok' UYARISI verir; scripts/tur2_ikincil.py ile eslestirilmis denetlenir. Tek asamali kuyrukta kademeli kapi kosmaz; sef `beklenti_kontrol.py --kuyruk tur2b --asama 3` ile denetler (Colab betigi colab/tur2b_baslat.sh kosar).",
+  "metrik": "val_bacc",
+  "yon": "max",
+  "asama": {
+    "3": {
+      "aciklama": "TAM — h06-renk-sog seed 0,1,2, 20 epoch, ebeveynle (h01-la-kayip) birebir ayni protokol; tek fark train+eval basinda Shades of Gray p=6.",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "farkli_seedler_farkli"},
+        {"tur": "kollar_farkli"},
+        {"tur": "min_kosum", "n": 3},
+        {"tur": "aralik", "varyant": "h06-renk-sog", "alt": 0.62, "ust": 0.84,
+         "kaynak": "H06 karti asama 3: notlar/literatur-cipa.md §3.3 YESIL alt 0.62, KIRMIZI sizinti tavani 0.84"},
+        {"tur": "tavan", "varyant": "h06-renk-sog", "referans": "h01-la-kayip", "en_cok": 0.04,
+         "kaynak": "H06 karti: literatur-cipa §5 SoG '> +4' (kutuphane-varsayilan); referans tur1 kuyrugunda -> tur2_ikincil.py"},
+        {"tur": "ikincil_aralik", "metrik": "val_auc_makro", "alt": 0.90, "ust": 0.995},
+        {"tur": "ikincil_aralik", "metrik": "tam_protokol", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 60, "ust": 3600},
+        {"tur": "ikincil_aralik", "metrik": "param_sayisi", "alt": 4016515, "ust": 4016515},
+        {"tur": "sure_orani", "referans": "h01-la-kayip", "en_cok": 1.5,
+         "kaynak": "H06 karti asama 3 (SoG ~2-4 ms/goruntu CPU); referans tur1 kuyrugunda -> 'suresi yok' UYARISI beklenir; H01 egitim_sure_sn ~1156 s"}
+      ]
+    }
+  }
+}

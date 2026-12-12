@@ -1,0 +1,44 @@
+# 2026-12-03T00:28:23 $ python varyantlar/h05-abl-a-onbellek384-img224/kos.py --veri-kok /content/isic34/data/isic2018 --splits data/splits --run-dir /content/isic34/WS/runs/20261203-002821_h05-abl-a-onbellek384-img224_s0 --seed 0 --asama 3 --epoch 20 --onbellek /content/isic34/data/onbellek_384 --cihaz cuda --workers 2 --loss la_tau1 --img 224
+[h05] onbellek denetimi GECTI: /content/isic34/data/onbellek_384 kisa_kenar=384 boyut=[512, 384] split_sha256={'train.csv': '0d5c2a689617', 'val.csv': '686b131ab85f', 'resmi_val.csv': '74b384aeef5c'}
+[abl-a] kol: H01 la_tau1 + onbellek /content/isic34/data/onbellek_384 (kisa kenar 384) + --img 224 (H05 ablasyon (a); karar uretmez)
+[rakip] 2026-12-03T00:28:29 cihaz=cuda:0 / Tesla T4 amp=True torch=2.14.1+cu130 timm=1.0.31
+[rakip] train 8511/8511  val 1504/1504  resmi_val 193  sinif(train)={'MEL': 945, 'NV': 5699, 'BCC': 436, 'AKIEC': 278, 'BKL': 934, 'DF': 98, 'VASC': 121}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[rakip] egitim donusumu: Compose(
+    RandomResizedCropAndInterpolation(size=(224, 224), scale=(0.08, 1.0), ratio=(0.75, 1.3333), interpolation=bicubic)
+    RandomHorizontalFlip(p=0.5)
+    RandomVerticalFlip(p=0.5)
+    ColorJitter(brightness=(0.8, 1.2), contrast=(0.8, 1.2), saturation=(0.8, 1.2), hue=None)
+    MaybeToTensor()
+    Normalize(mean=tensor([0.4850, 0.4560, 0.4060]), std=tensor([0.2290, 0.2240, 0.2250]))
+)
+[rakip] degerlendirme donusumu: Compose(
+    Resize(size=(224, 224), interpolation=bicubic, max_size=None, antialias=True)
+    CenterCrop(size=(224, 224))
+    MaybeToTensor()
+    Normalize(mean=tensor([0.4850, 0.4560, 0.4060]), std=tensor([0.2290, 0.2240, 0.2250]))
+)
+[rakip] onbellek: /content/isic34/data/onbellek_384 kisa_kenar=384 boyut=[512, 384]
+[h01] kayip: CE(z + 1.0*log pi, y)  pi(train)={'MEL': 0.11103, 'NV': 0.6696, 'BCC': 0.05123, 'AKIEC': 0.03266, 'BKL': 0.10974, 'DF': 0.01151, 'VASC': 0.01422}
+[rakip] epoch 1/20 lr=1.00e-04 train_loss=1.0676 val_bacc=0.5107 val_auc=0.8799 val_acc=0.6629 resmi_val_bacc=0.5296 (135.4s)
+[rakip] epoch 2/20 lr=1.00e-04 train_loss=0.6605 val_bacc=0.6229 val_auc=0.9147 val_acc=0.6862 resmi_val_bacc=0.7315 (78.5s)
+[rakip] epoch 3/20 lr=1.00e-04 train_loss=0.5692 val_bacc=0.6753 val_auc=0.9326 val_acc=0.7008 resmi_val_bacc=0.7391 (72.0s)
+[rakip] epoch 4/20 lr=1.00e-04 train_loss=0.4988 val_bacc=0.6862 val_auc=0.9451 val_acc=0.7407 resmi_val_bacc=0.7716 (66.9s)
+[rakip] epoch 5/20 lr=1.00e-04 train_loss=0.4483 val_bacc=0.7251 val_auc=0.9484 val_acc=0.7453 resmi_val_bacc=0.8020 (64.9s)
+[rakip] epoch 6/20 lr=1.00e-04 train_loss=0.4157 val_bacc=0.7338 val_auc=0.9495 val_acc=0.7527 resmi_val_bacc=0.7902 (66.1s)
+[rakip] epoch 7/20 lr=1.00e-04 train_loss=0.3947 val_bacc=0.7568 val_auc=0.9513 val_acc=0.7547 resmi_val_bacc=0.7723 (65.9s)
+[rakip] epoch 8/20 lr=1.00e-04 train_loss=0.3537 val_bacc=0.7261 val_auc=0.9535 val_acc=0.7713 resmi_val_bacc=0.7970 (64.5s)
+[rakip] epoch 9/20 lr=1.00e-04 train_loss=0.3265 val_bacc=0.7451 val_auc=0.9574 val_acc=0.7520 resmi_val_bacc=0.7122 (64.6s)
+[rakip] epoch 10/20 lr=1.00e-04 train_loss=0.3065 val_bacc=0.7744 val_auc=0.9608 val_acc=0.7726 resmi_val_bacc=0.8144 (64.7s)
+[rakip] epoch 11/20 lr=1.00e-04 train_loss=0.2892 val_bacc=0.7750 val_auc=0.9610 val_acc=0.7766 resmi_val_bacc=0.8714 (66.0s)
+[rakip] epoch 12/20 lr=1.00e-04 train_loss=0.2716 val_bacc=0.7378 val_auc=0.9613 val_acc=0.7693 resmi_val_bacc=0.8335 (65.1s)
+[rakip] epoch 13/20 lr=1.00e-04 train_loss=0.2501 val_bacc=0.7820 val_auc=0.9654 val_acc=0.8105 resmi_val_bacc=0.8666 (65.0s)
+[rakip] epoch 14/20 lr=1.00e-04 train_loss=0.2351 val_bacc=0.7336 val_auc=0.9606 val_acc=0.7985 resmi_val_bacc=0.7910 (64.4s)
+[rakip] epoch 15/20 lr=1.00e-04 train_loss=0.2173 val_bacc=0.7428 val_auc=0.9635 val_acc=0.7999 resmi_val_bacc=0.8440 (66.4s)
+[rakip] epoch 16/20 lr=1.00e-04 train_loss=0.2065 val_bacc=0.7408 val_auc=0.9614 val_acc=0.7912 resmi_val_bacc=0.8421 (65.3s)
+[rakip] epoch 17/20 lr=1.00e-04 train_loss=0.2009 val_bacc=0.7585 val_auc=0.9629 val_acc=0.7753 resmi_val_bacc=0.8047 (64.6s)
+[rakip] epoch 18/20 lr=1.00e-04 train_loss=0.1914 val_bacc=0.7181 val_auc=0.9588 val_acc=0.7992 resmi_val_bacc=0.8629 (65.3s)
+[rakip] epoch 19/20 lr=1.00e-04 train_loss=0.1869 val_bacc=0.7615 val_auc=0.9614 val_acc=0.7846 resmi_val_bacc=0.8609 (65.7s)
+[rakip] epoch 20/20 lr=1.00e-04 train_loss=0.1660 val_bacc=0.7584 val_auc=0.9623 val_acc=0.7992 resmi_val_bacc=0.8711 (65.3s)
+[rakip] BITTI en_iyi_epoch=13 val_bacc=0.7820 val_auc_makro=0.9654 sure=1397.0s → /content/isic34/WS/runs/20261203-002821_h05-abl-a-onbellek384-img224_s0/metrics.json
+[h05] bellek_meta: durum=bitti cihaz=Tesla T4 max_allocated=2154.5 MB max_reserved=2522.0 MB oom=False

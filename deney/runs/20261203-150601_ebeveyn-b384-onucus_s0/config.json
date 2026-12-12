@@ -1,0 +1,44 @@
+{
+  "run_id": "20261203-150601_ebeveyn-b384-onucus_s0",
+  "varyant": "ebeveyn-b384-onucus",
+  "seed": "0",
+  "etiket": "ebeveyn referans kolu: B384 komutu (scripts/rakip_kos.py, onbellek_384) aynen, asama 2; k5a asama-2 kapisi (B384-meta yon_vs/tavan) icin ayni oturumda olcum",
+  "ebeveyn": null,
+  "hipotez": null,
+  "kuyruk": "k5a",
+  "asama": 2,
+  "kural": {
+    "nan_kes": true,
+    "min_adim": 2,
+    "alt_sinir": {
+      "val_bacc": 0.2
+    },
+    "sabit_sn": 600,
+    "ilerleme_zorunlu_sn": 900
+  },
+  "komut": [
+    "python",
+    "scripts/rakip_kos.py",
+    "--veri-kok",
+    "/content/isic34/data/isic2018",
+    "--splits",
+    "data/splits",
+    "--run-dir",
+    "/content/isic34/WS/runs/20261203-150601_ebeveyn-b384-onucus_s0",
+    "--seed",
+    "0",
+    "--asama",
+    "2",
+    "--epoch",
+    "3",
+    "--onbellek",
+    "/content/isic34/data/onbellek_384",
+    "--cihaz",
+    "cuda",
+    "--workers",
+    "2"
+  ],
+  "cwd": "/content/isic34/WS",
+  "baslangic": "2026-12-03T15:06:03",
+  "makine": "d66acdc8724d"
+}

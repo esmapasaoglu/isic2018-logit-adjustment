@@ -1,0 +1,5 @@
+[GECTI] LOG 20261202-201330_h06-renk-sog_s0: varyant=h06-renk-sog val_bacc=0.7641936058360084 param=4016515 ob=256 egitim_sure_sn=1977.1
+[GECTI] LOG 20261202-204642_h06-renk-sog_s1: varyant=h06-renk-sog val_bacc=0.7566329263764698 param=4016515 ob=256 egitim_sure_sn=1938.3
+[GECTI] LOG 20261202-211914_h06-renk-sog_s2: varyant=h06-renk-sog val_bacc=0.7369533921695144 param=4016515 ob=256 egitim_sure_sn=1933.8
+
+[tur2-birim] 3/3 GECTI

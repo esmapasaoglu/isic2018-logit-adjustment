@@ -1,0 +1,58 @@
+{
+ "_aciklama": "KURTARMA (2026-12-04): k5a-v2 son satiri H09@K s2 (20261203-181824) Colab VM kaybiyla yarim kaldi (son Drive senkronu 18:20:46Z). Tek satirli kurtarma kuyrugu; satir k5a-v2.jsonl satir 6 BIREBIR. Kurallar k5a-v2 asama 3 AYNEN; yalniz tek-kol/tek-seed nedeniyle kollar_farkli, farkli_seedler_farkli ve B384-meta araligi cikarildi, min_kosum 1. Esik gevsetilmedi (tur4y-r emsali).",
+ "metrik": "val_bacc",
+ "yon": "max",
+ "asama": {
+  "3": {
+   "aciklama": "TAM — B384-meta s0,s1,s2 -> H09@K s0,s1,s2 (20 ep). Son asama: kapi degil, kayit (Colab betigi beklenti_kontrol --asama 3). Kuyruk-disi referansli kurallar (H09@K tavan/sure vs K; B384-meta vs B384) k5-protokol §5 ikincil okumasinda.",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 1
+    },
+    {
+     "tur": "aralik",
+     "varyant": "h09-metadata-fuzyon",
+     "alt": 0.62,
+     "ust": 0.84,
+     "kaynak": "H09 karti asama 3 aynen: literatur-cipa §3.3 YESIL alt 0.62, KIRMIZI sizinti tavani 0.84 (ortalama; her-seed okumasi k5 ikincilde, tahlil-tur4 §7-2)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_auc_makro",
+     "alt": 0.9,
+     "ust": 0.995,
+     "_not": "H09 karti asama 3"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "tam_protokol",
+     "alt": 1,
+     "ust": 1
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "egitim_sure_sn",
+     "alt": 60,
+     "ust": 2700,
+     "_not": "H09 karti asama 3 (K 1 345-1 397 s; B384 1 321-1 359 s)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "param_sayisi",
+     "alt": 4089987,
+     "ust": 4089987
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "onbellek_kisa_kenar",
+     "alt": 384,
+     "ust": 384
+    }
+   ]
+  }
+ }
+}

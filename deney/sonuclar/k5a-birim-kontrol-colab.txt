@@ -1,0 +1,35 @@
+[ATLANDI] K0a degismezlik (tur4 paketi): colab/isic34_ws_paket_tur4.zip yok (Colab)
+[GECTI] K0c yeni dosyalarda kopya/yeniden-tanim yok (modul olarak kullanim): yok
+[GECTI] K1a kuyruk/k5a.jsonl = plan: 16 satir
+[GECTI] K1a kuyruk/k5a-v2.jsonl = plan: 6 satir
+[GECTI] K1b H09@K + ebeveyn-k-onucus satirlari tur4a/tur4b'dekiyle BIREBIR (komut, kural, zaman, ebeveyn): 8/8 birebir
+[GECTI] K1c B384-meta = B384 satiri + kosucu + '--loss ce --img 224'; ayristirilmis argumanlar B384 ile ESIT: sorun: yok
+[GECTI] K1d ebeveyn-b384-onucus = B384 komutu (asama 2, epoch 3; baska fark yok): 2 satir
+[ATLANDI] K1e M5 seed kumeleri ebeveynle ayni (B384 s0-2, K s0-2); ebeveyn kosumlari damgali rc=0: B384-meta ['0', '1', '2'], H09@K ['0', '1', '2']; damgasiz/eksik ebeveyn ['20261203-063503_baseline-onbellek384-duman_s0', '20261202-223858_h05-abl-a-onbellek384-img224-duman_s0', '20261202-230237_h05-abl-a-onbellek384-img224-onucus_s0', '20261202-230733_h05-abl-a-onbellek384-img224-onucus_s1', '20261203-080234_baseline-onbellek384_s0', '20261203-082524_baseline-onbellek384_s1', '20261203-084813_baseline-onbellek384_s2', '20261203-002821_h05-abl-a-onbellek384-img224_s0', '20261203-005157_h05-abl-a-onbellek384-img224_s1', '20261203-011449_h05-abl-a-onbellek384-img224_s2'] (10 id)
+[ATLANDI] K1f zaman sirasi H09.md < k5a.beklenti < k5a.jsonl (v2 dahil): zip acilimi (mtime esit) -> yerel kayit gecerli
+[GECTI] K2a kayip: R.KAYIPLAR['ce'] is R.kayip_ce -> nn.CrossEntropyLoss(agirlik yok, ls 0, mean) (H01 kaydi 'ce'yi degistirmez): ce=CrossEntropyLoss() weight=None ls=0.0
+[h05] onbellek denetimi GECTI: /content/isic34/data/onbellek_384 kisa_kenar=384 boyut=[512, 384] split_sha256={'train.csv': '0d5c2a689617', 'val.csv': '686b131ab85f', 'resmi_val.csv': '74b384aeef5c'}
+[GECTI] K2b kosucu: kuyruk argv'sini kabul eder; ikinci degisken / la_tau1 / 384 / 256 onbellek reddedilir: kabul=True; red={'la_tau1': True, 'img384': True, 'img_yok': True, 'loss_yok': True, 'lr': True, 'cosine': True, 'rrc': True, 'batch': True}
+[h09] model: MetaFuzyon(B0 num_classes=0 [1280] + meta_dal 2x256 BN ReLU Dropout0.4 -> Linear(1536, 7)); param_sayisi=4089987 (K 4016515; fark +73472)
+[GECTI] K2c model: yamalar icinde MetaFuzyon (4 089 987 = 4 016 515 + 73 472), cikista B0 (4 016 515) ve orijinal adlar: icerde 4089987, disarda 4016515
+[GECTI] K2d veri: B384-meta ornegin ilk 3 kanali B384 (R.LezyonVeriOnbellek) ciktisiyla bit-bit ayni (egitim+deger): esit=True; tf_egitim=Compose(
+    RandomResizedCropAndInterpolation(size=(224, 22...
+[h09] model: MetaFuzyon(B0 num_classes=0 [1280] + meta_dal 2x256 BN ReLU Dropout0.4 -> Linear(1536, 7)); param_sayisi=4089987 (K 4016515; fark +73472)
+[GECTI] K2e optimizer: ayni tip ve hiperparametreler (adam, lr 1e-4, wd 0); parametre farki = dal + bas: Adam; grup hp esit=True; param 4016515 -> 4089987
+[ATLANDI] K2f yerel CPU duman rakip_config B384 yerel dumaniyla karsilastirma: yerel duman kosumu yok (Colab)
+[ATLANDI] K3a baseline256 val yeniden-uretim: 20261201-133702_baseline_s0: satir yok (yerel CPU kosusu / Colab GPU adimi)
+[ATLANDI] K3a K val yeniden-uretim: 20261203-002821_h05-abl-a-onbellek384-img224_s0: satir yok (yerel CPU kosusu / Colab GPU adimi)
+[ATLANDI] K3a H09-384 val yeniden-uretim: 20261203-091024_h09-metadata-fuzyon-384_s0: satir yok (yerel CPU kosusu / Colab GPU adimi)
+[ATLANDI] K3b jpeg yolu (test yolu) = onbellek yolu: ayni cihazda olasilik sha256'si ESIT: cift yok
+[ATLANDI] K3c _isle(JPEG) = onbellek satiri (onbellek_256): onbellek ya da JPEG yok
+[ATLANDI] K3c _isle(JPEG) = onbellek satiri (onbellek_384): onbellek ya da JPEG yok
+[ATLANDI] K3d baseline256 model_kur denetimleri: kaynak/ckpt bu makinede yok
+[ATLANDI] K3d K model_kur denetimleri: kaynak/ckpt bu makinede yok
+[ATLANDI] K3d H09-384 model_kur denetimleri: kaynak/ckpt bu makinede yok
+[GECTI] K4a --split test, --kilit-ac YOK -> red; test dosyasina open girisimi 0: rc=1; open=0; ["KILIT: --split test yalniz '--kilit-ac K5-TEST-TEK-ACILIS' ile (sef, K5 tek acilis)"]
+[GECTI] K4b ifade var ama protokol yok -> red; open girisimi 0: rc=1; open=0; ['KILIT: on-kayit /content/isic34/WS/sonuclar/k5-protokol.md yok — test protokol yazilmadan acilmaz']
+[GECTI] K4c dogrulama modlarinda (bu surec) test.csv acma -> PermissionError (audit kancasi): engellendi=True
+[ATLANDI] K4d PROVA test yazma yolu: kaynak 20261201-133702_baseline_s0 ckpt bu makinede yok (yeni VM)
+[GECTI] K5 yasak sutun: k5 kodunda model girdisine kaynak/edinim sutunu yok ('dataset' yalniz test RAPOR alt_grup'u); kodlama yalniz age/sex/localization'a erisir: sorun yok; dinamik erisim ['age', 'localization', 'sex']
+[GECTI] K6 test_ anahtarlari yalniz '-test' varyantlarinda (M4 / sozlesme satir 100): test anahtarli metrics 0; ihlal yok
+[k5-birim] GECTI 16 / KALDI 0 / ATLANDI 14 (toplam 30)

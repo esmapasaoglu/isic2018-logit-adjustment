@@ -1,0 +1,46 @@
+{
+  "run_id": "20261202-113349_h01-la-kayip-onucus_s1",
+  "varyant": "h01-la-kayip-onucus",
+  "seed": "1",
+  "etiket": "H01 LA-kayip: CE(z + log pi, y), tau=1, pi=train.csv; cikarimda ham z (Menon 2021)",
+  "ebeveyn": "20261201-133332_baseline-onucus_s1",
+  "hipotez": "H01",
+  "kuyruk": "tur1",
+  "asama": 2,
+  "kural": {
+    "nan_kes": true,
+    "min_adim": 2,
+    "alt_sinir": {
+      "val_bacc": 0.2
+    },
+    "sabit_sn": 600,
+    "ilerleme_zorunlu_sn": 900
+  },
+  "komut": [
+    "python",
+    "varyantlar/h01-la-kayip/kos.py",
+    "--veri-kok",
+    "/content/isic34/data/isic2018",
+    "--splits",
+    "data/splits",
+    "--run-dir",
+    "/content/isic34/WS/runs/20261202-113349_h01-la-kayip-onucus_s1",
+    "--seed",
+    "1",
+    "--asama",
+    "2",
+    "--epoch",
+    "3",
+    "--onbellek",
+    "/content/isic34/data/onbellek_256",
+    "--cihaz",
+    "cuda",
+    "--workers",
+    "2",
+    "--loss",
+    "la_tau1"
+  ],
+  "cwd": "/content/isic34/WS",
+  "baslangic": "2026-12-02T11:33:52",
+  "makine": "2f7f46b4c297"
+}

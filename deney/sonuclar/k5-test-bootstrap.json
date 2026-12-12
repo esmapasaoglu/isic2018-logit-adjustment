@@ -1,0 +1,36 @@
+{
+ "zaman": "2026-12-04T07:56:36",
+ "mod": "test",
+ "B": 10000,
+ "tohum": 20261203,
+ "parca": 500,
+ "tabaka": "gercek sinif (sinif sayilari sabit)",
+ "n_goruntu": 1512,
+ "kosum_sayisi": 30,
+ "numpy": "2.4.6",
+ "betik_sha256": "1f5cbc0aa2a6d8d4c9b2f68cbeab26b183cf1ed828a9bc16853bf149206517b9",
+ "bayraklar": {
+  "R1": {
+   "ok": true,
+   "rapor": [
+    "baseline256/onbellek: GECTI — farkli 2 (<= 2); kaynak marjlari [0.0, 0.0] (< 0.001); fark -9.9e-04",
+    "baseline256/jpeg: GECTI — farkli 2 (<= 2); kaynak marjlari [0.0, 0.0] (< 0.001); fark -9.9e-04",
+    "K/onbellek: GECTI — |fark| 0.0e+00 <= 1e-6",
+    "K/jpeg: GECTI — |fark| 0.0e+00 <= 1e-6",
+    "H09-384/onbellek: GECTI — |fark| 0.0e+00 <= 1e-6",
+    "H09-384/jpeg: GECTI — |fark| 0.0e+00 <= 1e-6"
+   ]
+  },
+  "R2": [],
+  "R3": [],
+  "R4": [],
+  "R6": [],
+  "hijyen": [],
+  "ikinci_acilis": []
+ },
+ "spearman_resmi_val_vs": {
+  "rho": 0.9523809523809524,
+  "p": 0.00026040002438725105,
+  "n_kol": 8
+ }
+}

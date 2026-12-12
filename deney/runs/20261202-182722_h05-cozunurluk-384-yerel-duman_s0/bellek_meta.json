@@ -1,0 +1,11 @@
+{
+  "varyant": "h05-cozunurluk-384",
+  "durum": "bitti",
+  "zaman": "2026-12-02T18:31:43",
+  "cihaz": "cpu",
+  "gpu_bellek_max_allocated_mb": 0.0,
+  "gpu_bellek_max_reserved_mb": 0.0,
+  "gpu_toplam_mb": 0.0,
+  "oom": false,
+  "hata": null
+}

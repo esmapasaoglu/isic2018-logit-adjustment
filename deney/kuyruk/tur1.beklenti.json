@@ -1,0 +1,77 @@
+{
+  "_aciklama": "ON-KAYIT (deney-yurutucu, K4b tur 1, 2026-12-01; kartlar H01/H02/H03 mtime 17:47-17:50'den SONRA, kuyruk/tur1.jsonl'den ONCE yazildi). Kurallar kartlarin 'Kuyruk beklenti taslagi' bolumlerinden birebir alinmistir; kosum sonrasi DEGISTIRILMEZ — duzeltme kaynagiyla ve yeni kuyruk adiyla (tur1-v2). Varyant adlari: asama 1 '<ad>-duman', asama 2 '<ad>-onucus', asama 3 '<ad>' (K3 duzeni; kisaltilmis kosumlar tam ortalamaya karismaz). TEKNIK NOT 1: beklenti_kontrol.py kosumlari kuyruk adina gore suzer (config.kuyruk == 'tur1'); k3-baseline kuyrugundaki 'baseline-onucus' kosumlari bu kapida GORUNMEZ ve yon_vs/tavan/sure_orani kurallari yalniz 'veri yok' UYARISI uretip kapiyi kontrolsuz gecirirdi. Bu yuzden asama 2'ye ebeveyn protokoluyle birebir ayni 'baseline-onucus' referans kolu (seed 0,1; scripts/rakip_kos.py, varyant argumani yok) eklendi; kartlarin yon_vs/tavan/sure_orani referans adi ('baseline-onucus') degismedi, yalniz ayni oturumda/ayni T4'te yeniden olculur (k3 degeri 0.5579, n=2 bilgi amacli). Ayni kol, 'kollar_farkli' kuraliyla varyant-ebeveyn bit-bit aynilik (plasebo) denetimini de mumkun kilar. TEKNIK NOT 2: asama 3'te 'tavan' ve 'sure_orani' referansi 'baseline' (k3-baseline kuyrugu) bu kuyrukta yok -> beklenti_kontrol.py bunlar icin UYARI ('veri yok') verir; asama 3 kuyrukta kapi degildir (son asama). Bu iki kural asama 3 sonrasi scripts/tur1_ikincil.py ile k3 baseline kosumlarina karsi eslestirilmis olarak degerlendirilir (INCELE: db > tavan; ayrica tam koşum egitim_sure_sn ikincil_aralik ile sinirli). Sans duzeyi: 7 sinif BAcc = 1/7 = 0.143.",
+  "metrik": "val_bacc",
+  "yon": "max",
+  "asama": {
+    "1": {
+      "aciklama": "DUMAN — uc varyantin kod yolu GPU'da calisiyor mu (her varyant 1 seed, 2 epoch, 700 train / 350 val tabakali alt kume). Sans ustu sart KOSULMAZ (K3 dumaniyla ayni gerekce: k3 baseline-duman 0.292; yerel CPU duman 205 goruntu/2 ep'te baseline 0.168, h01 0.158, h02 0.147, h03 0.155).",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "aralik", "alt": 0.0, "ust": 1.0, "kaynak": "metrik tanimi geregi balanced accuracy in [0,1] (H01/H02/H03 kart taslaklari asama 1)"},
+        {"tur": "ikincil_aralik", "metrik": "val_auc_makro", "alt": 0.0, "ust": 1.0},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 1, "ust": 900},
+        {"tur": "min_kosum", "n": 3}
+      ]
+    },
+    "2": {
+      "aciklama": "ON-UCUS — tam veri, tam kod yolu, kisaltilmis (3/20 epoch); her varyant seed 0,1 + ebeveyn referans kolu baseline-onucus seed 0,1 (TEKNIK NOT 1). P: cokme yok, sonlu, seed'ler farkli, kollar (ebeveyn dahil) farkli. E: her varyant ebeveyne gore beklenen yonde (-0.03 tolerans), 3 epoch icin genisletilmis tavanin altinda, sure orani <= 1.5.",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "farkli_seedler_farkli"},
+        {"tur": "kollar_farkli"},
+        {"tur": "min_kosum", "n": 8},
+        {"tur": "aralik", "varyant": "baseline-onucus", "alt": 0.30, "ust": 0.84,
+         "kaynak": "kuyruk/k3-baseline.beklenti.json asama 2 (ayni kural, ayni kol): Karabiyik 2026 Sensors 26:7198 Tab.4 0.658 ve Gessert 2018 arXiv:1808.01694 Tab.II 0.757 -> tam egitim YESIL [0.62,0.80], sizinti tavani 0.84 (notlar/literatur-cipa.md §3.3); 3 epoch icin alt sinir 0.30 = sans 0.143 + ~0.16; k3 olcumu 0.5579 (n=2)"},
+        {"tur": "aralik", "varyant": "h01-la-kayip-onucus", "alt": 0.30, "ust": 0.84,
+         "kaynak": "H01 kart taslagi asama 2: k3-baseline.beklenti.json asama-2 gerekcesi; ust = KIRMIZI tavan 0.84 (literatur-cipa §3.3), gevsetilmedi"},
+        {"tur": "aralik", "varyant": "h02-tersfrekans-ce-onucus", "alt": 0.30, "ust": 0.84,
+         "kaynak": "H02 kart taslagi asama 2: k3-baseline asama-2 gerekcesi; ust gevsetilmedi (literatur-cipa §3.3)"},
+        {"tur": "aralik", "varyant": "h03-dengeli-ornekleme-onucus", "alt": 0.30, "ust": 0.84,
+         "kaynak": "H03 kart taslagi asama 2: k3-baseline asama-2 gerekcesi; ust gevsetilmedi (literatur-cipa §3.3)"},
+        {"tur": "yon_vs", "varyant": "h01-la-kayip-onucus", "referans": "baseline-onucus", "beklenen": "+", "en_az": -0.03,
+         "kaynak": "H01 karti: A5 yonu (notlar/literatur-cipa.md §5); -3 puan tolerans = epoch-arasi |dBAcc| 2.0 +- 0.3 puan (sonuclar/hata-analizi.md §6), n=2"},
+        {"tur": "yon_vs", "varyant": "h02-tersfrekans-ce-onucus", "referans": "baseline-onucus", "beklenen": "+", "en_az": -0.03,
+         "kaynak": "H02 karti: A5 yonu (literatur-cipa §5); tolerans = epoch-arasi gurultu 2.0 +- 0.3 puan (hata-analizi §6)"},
+        {"tur": "yon_vs", "varyant": "h03-dengeli-ornekleme-onucus", "referans": "baseline-onucus", "beklenen": "+", "en_az": -0.03,
+         "kaynak": "H03 karti: A5/A10 yonu (literatur-cipa §5); tolerans = epoch-arasi gurultu 2.0 +- 0.3 puan (hata-analizi §6)"},
+        {"tur": "tavan", "varyant": "h01-la-kayip-onucus", "referans": "baseline-onucus", "en_cok": 0.15,
+         "kaynak": "H01 karti: tam-egitim esigi 0.06 (literatur-cipa §5 LA '> +6'; ECL arXiv:2307.04136 Tab.1 +2.0) x ~2.5; 3 epoch'ta onsel duzeltmesinin etkisi daha buyuk olabilir — yalniz kisaltilmis asama icin; asama 3'te gevsetilmez"},
+        {"tur": "tavan", "varyant": "h02-tersfrekans-ce-onucus", "referans": "baseline-onucus", "en_cok": 0.15,
+         "kaynak": "H02 karti: tam-egitim esigi 0.08 (literatur-cipa §5 ters-frekans '> +8'; Gessert 2018 Tab.II +3.8) x ~2; yalniz kisaltilmis asama"},
+        {"tur": "tavan", "varyant": "h03-dengeli-ornekleme-onucus", "referans": "baseline-onucus", "en_cok": 0.15,
+         "kaynak": "H03 karti: tam-egitim esigi 0.07 (literatur-cipa §5 batch balancing '> +7'; Gessert 2018 Tab.II +3.2) x ~2; yalniz kisaltilmis asama"},
+        {"tur": "sure_orani", "referans": "baseline-onucus", "en_cok": 1.5,
+         "kaynak": "H01/H02/H03 kartlari asama 2: ayni iterasyon sayisi, ayni model; kayip/ornekleyici ek maliyeti ihmal edilebilir"},
+        {"tur": "ikincil_aralik", "metrik": "val_auc_makro", "alt": 0.70, "ust": 0.995},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 1, "ust": 1500}
+      ],
+      "_auc_kaynak": "k3-baseline.beklenti.json: makro AUC literaturu 0.95-0.98 (Gessert 2018 Tab.II 0.976); 3 epoch icin alt 0.70; 0.995 ustu sizinti supheli. k3 baseline-onucus 0.931/0.939."
+    },
+    "3": {
+      "aciklama": "TAM — her varyant seed 0,1,2, 20 epoch, ebeveynle (k3 baseline) birebir ayni protokol (Karabiyik 2026 Tab.4 + RRC/AMP/val-BAcc secimi), tek fark kartin degisikligi. Kuyruk son asamadan sonra kapi kosmaz; bu kurallar sef tarafindan `beklenti_kontrol.py --kuyruk tur1 --asama 3` ile, 'tavan'/'sure_orani' (referans baseline baska kuyrukta) ayrica scripts/tur1_ikincil.py ile denetlenir. yon_vs bu asamada KAPI DEGIL (hipotez sonucu; kart kurali ile karar).",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "farkli_seedler_farkli"},
+        {"tur": "kollar_farkli"},
+        {"tur": "min_kosum", "n": 9},
+        {"tur": "aralik", "varyant": "h01-la-kayip", "alt": 0.62, "ust": 0.84,
+         "kaynak": "H01 karti asama 3 (mekanik): notlar/literatur-cipa.md §3.3 YESIL alt 0.62, KIRMIZI sizinti tavani 0.84"},
+        {"tur": "aralik", "varyant": "h02-tersfrekans-ce", "alt": 0.62, "ust": 0.84,
+         "kaynak": "H02 karti asama 3: literatur-cipa §3.3"},
+        {"tur": "aralik", "varyant": "h03-dengeli-ornekleme", "alt": 0.62, "ust": 0.84,
+         "kaynak": "H03 karti asama 3: literatur-cipa §3.3"},
+        {"tur": "tavan", "varyant": "h01-la-kayip", "referans": "baseline", "en_cok": 0.06,
+         "kaynak": "H01 karti: literatur-cipa §5 LA '> +6'; ECL (Zhang 2023, arXiv:2307.04136) Tab.1 CE->LA +2.0 (TEKNIK NOT 2: referans k3-baseline kuyrugunda; tur1_ikincil.py ile)"},
+        {"tur": "tavan", "varyant": "h02-tersfrekans-ce", "referans": "baseline", "en_cok": 0.08,
+         "kaynak": "H02 karti: literatur-cipa §5 ters-frekans '> +8'; Gessert 2018 arXiv:1808.01694 Tab.II +3.8 (TEKNIK NOT 2)"},
+        {"tur": "tavan", "varyant": "h03-dengeli-ornekleme", "referans": "baseline", "en_cok": 0.07,
+         "kaynak": "H03 karti: literatur-cipa §5 batch balancing '> +7'; Gessert 2018 Tab.II +3.2 (TEKNIK NOT 2)"},
+        {"tur": "ikincil_aralik", "metrik": "val_auc_makro", "alt": 0.90, "ust": 0.995},
+        {"tur": "ikincil_aralik", "metrik": "tam_protokol", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 60, "ust": 3600},
+        {"tur": "sure_orani", "referans": "baseline", "en_cok": 1.5,
+         "kaynak": "H01/H02/H03 kartlari asama 3 (TEKNIK NOT 2: referans baska kuyrukta; k3 baseline egitim_sure_sn ~1080 s -> tam varyant <= ~1620 s; tur1_ikincil.py on-ucus orani ile de)"}
+      ]
+    }
+  }
+}

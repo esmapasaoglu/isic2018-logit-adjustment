@@ -1,0 +1,7 @@
+# 2026-12-04T07:32:14 $ python scripts/k5_test_degerlendir.py degerlendir --kaynak 20261202-191806_h05-cozunurluk-384_s2 --split test --run-dir /content/isic34/WS/runs/20261204-073212_h05-cozunurluk-384-test_s2 --kilit-ac K5-TEST-TEK-ACILIS --cihaz cuda --veri-kok /content/isic34/data/isic2018 --workers 2
+[k5-test] TEST 20261202-191806_h05-cozunurluk-384_s2 mod=tam bacc=0.7253 auc=0.9594
+/usr/local/lib/python3.13/dist-packages/sklearn/metrics/_classification.py:407: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/metrics/_classification.py:2524: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[k5-test] BITTI 20261202-191806_h05-cozunurluk-384_s2 -> /content/isic34/WS/runs/20261204-073212_h05-cozunurluk-384-test_s2/metrics.json test_bacc=0.7253

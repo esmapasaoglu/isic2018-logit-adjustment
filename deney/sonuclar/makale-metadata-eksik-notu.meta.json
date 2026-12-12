@@ -1,0 +1,76 @@
+{
+ "zaman": "2026-12-04T11:20:53",
+ "etiket": "KESIF — sonradan, on-kayitsiz, karar uretmez",
+ "betik": "scripts/makale_metadata_eksik.py",
+ "betik_sha256": "363bcb88f14069faa216e647b3b68315559259e80e3c4586ef1ac403e48a3e03",
+ "makale_ortak_sha256": "076b39d6a3554ee782595c36eb133a0ebeb7cf333ca42a12ddab28908a4aae13",
+ "k5_test_analiz_sha256": "1f5cbc0aa2a6d8d4c9b2f68cbeab26b183cf1ed828a9bc16853bf149206517b9",
+ "numpy": "2.5.4",
+ "python": "3.12.10",
+ "ciktilar": [
+  "sonuclar/makale-metadata-eksik-notu.md"
+ ],
+ "girdiler": [
+  "data/splits/train.csv",
+  "data/splits/val.csv",
+  "varyantlar/h09-metadata-fuzyon/kos.py",
+  "runs/20261203-173108_h09-metadata-fuzyon_s0/meta_config.json",
+  "runs/20261203-161722_baseline-onbellek384-meta_s0/meta_config.json",
+  "runs/20261203-091024_h09-metadata-fuzyon-384_s0/meta_config.json"
+ ],
+ "split_sha_ok": true,
+ "sayim": {
+  "train": {
+   "n": 8511,
+   "age_bos_hucre": 40,
+   "kodlayici_eksik": 40,
+   "age_0": 39,
+   "age_0_label": {
+    "VASC": 4,
+    "NV": 30,
+    "BKL": 5
+   },
+   "age_0_dataset": {
+    "vidir_modern": 39
+   },
+   "age_0_lezyon": 21
+  },
+  "val": {
+   "n": 1504,
+   "age_bos_hucre": 17,
+   "kodlayici_eksik": 17,
+   "age_0": 0,
+   "age_0_label": {},
+   "age_0_dataset": {},
+   "age_0_lezyon": 0
+  }
+ },
+ "kodlayici": {
+  "n_train_yas_eksik": 40,
+  "yas_ort": 51.95726596623775,
+  "yas_std": 17.03426771956455,
+  "z_age0": -3.0501614053278447
+ },
+ "meta_config": {
+  "20261203-173108_h09-metadata-fuzyon_s0": {
+   "n_train_yas_eksik": 40,
+   "val_yas_eksik_orani": 0.011303191489361703,
+   "yas_ort_train": 51.95726596623775,
+   "yas_std_train": 17.03426771956455
+  },
+  "20261203-161722_baseline-onbellek384-meta_s0": {
+   "n_train_yas_eksik": 40,
+   "val_yas_eksik_orani": 0.011303191489361703,
+   "yas_ort_train": 51.95726596623775,
+   "yas_std_train": 17.03426771956455
+  },
+  "20261203-091024_h09-metadata-fuzyon-384_s0": {
+   "n_train_yas_eksik": 40,
+   "val_yas_eksik_orani": 0.011303191489361703,
+   "yas_ort_train": 51.95726596623775,
+   "yas_std_train": 17.03426771956455
+  }
+ },
+ "meta_config_ok": true,
+ "data_manifest_satir": 126
+}

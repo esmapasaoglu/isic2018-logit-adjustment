@@ -1,0 +1,29 @@
+[GECTI] K0 kayit+argparse+kopya yok: la_tau1 nesnesi = h01 kos.py fonksiyonu (/h01-la-kayip/kos.py); ARTIRMALAR=['randaug_m9', 'standart', 'standart_sog']; deg. donusumu import sonrasi orijinal=True; KayipLA kopyasi olan dosya: yok
+[h04] egitim hatti: ['RandomResizedCropAndInterpolation', 'RandomHorizontalFlip', 'RandomVerticalFlip', 'RandAugment', 'ColorJitter', 'MaybeToTensor', 'Normalize']
+[h04] RandAugment n=2 m=[9] mstd=[0.5] p=[0.5] islemler=['AutoContrast', 'Equalize', 'Invert', 'Rotate', 'PosterizeIncreasing', 'SolarizeIncreasing', 'SolarizeAdd', 'ColorIncreasing', 'ContrastIncreasing', 'BrightnessIncreasing', 'SharpnessIncreasing', 'ShearX', 'ShearY', 'TranslateXRel', 'TranslateYRel']
+[h04] ColorJitter korundu (force_color_jitter=True): ColorJitter(brightness=(0.8, 1.2), contrast=(0.8, 1.2), saturation=(0.8, 1.2), hue=None)
+[GECTI] K1a H04 hat sirasi + ColorJitter korundu: ['RandomResizedCropAndInterpolation', 'RandomHorizontalFlip', 'RandomVerticalFlip', 'RandAugment', 'ColorJitter', 'MaybeToTensor', 'Normalize']; CJ=ColorJitter(brightness=(0.8, 1.2), contrast=(0.8, 1.2), saturation=(0.8, 1.2), hue=None)
+[GECTI] K1b H04 fabrika esdegerligi (AA=None) = artirma_standart: dizge esit=True; ayni tohumla 4 goruntu (val ilk 4 (onbellek_256)) tensor bit-bit esit=True (timm create_transform force_color_jitter kabul etmiyor -> transforms_imagenet_train dogrudan)
+[GECTI] K1c H04 RandAugment disindaki ogeler ebeveynle ayni: 6 oge karsilastirildi
+[GECTI] K1d H04 RandAugment parametreleri: n=2 m=9 mstd=0.5 p=0.5 agirlik=None islemler(15)=['AutoContrast', 'Equalize', 'Invert', 'Rotate', 'PosterizeIncreasing', 'SolarizeIncreasing', 'SolarizeAdd', 'ColorIncreasing', 'ContrastIncreasing', 'BrightnessIncreasing', 'SharpnessIncreasing', 'ShearX', 'ShearY', 'TranslateXRel', 'TranslateYRel']
+[GECTI] K1e H04 seed bagliligi + degisiklik etkin (R5): ayni seed ayni=True, s0!=s1=True, H04!=ebeveyn (ayni seed)=True
+[GECTI] K2a H05 tek fark boyut (egitim + degerlendirme): 384 dizgeleri '(384, 384)'->'(224, 224)' degisimiyle ebeveyn dizgeleriyle ayni
+[GECTI] K2b H05 param sayisi ayni: 4016515 (cozunurluk parametre sayisini degistirmez; metrics.json duman denetimi)
+[h05] onbellek denetimi GECTI: /content/isic34/data/onbellek_384 kisa_kenar=384 boyut=[512, 384] split_sha256={'train.csv': '0d5c2a689617', 'val.csv': '686b131ab85f', 'resmi_val.csv': '74b384aeef5c'}
+[GECTI] K2c H05 kosucu onbellek korumasi: 256 reddedildi=True; 384 kabul=True
+[GECTI] K2d H05 onbellek_384 meta = onbellek_256 (split, indeks, interpolasyon): 384: kisa=384 boyut=[512, 384] n=10208 tamam=True interp=PIL.BICUBIC (antialias); split_sha256 esit=True; indeks esit=True; bolumler=['train', 'val', 'resmi_val']
+[GECTI] K2e H05 ayni satir = ayni goruntu: satirlar [0, 1, 5104, 10207]: ort |384->341x256 - 256| = [0.31, 0.33, 0.3, 0.3] gri duzey
+[GECTI] K3a H06 SoG = bagimsiz referans: max |fark| = 0.500 gri duzey (5 goruntu; val ilk 4 (onbellek_256) + sentetik)
+[GECTI] K3b H06 tum-gri goruntu kimlik: R=G=B -> g=(1,1,1)
+[GECTI] K3c H06 renk dokumu azalir: kanal ort once=[252.9, 111.4, 90.9] sonra=[170.5, 162.3, 160.7]
+[GECTI] K3d H06 egitim hatti = [SoG, ebeveyn hatti]: ShadesOfGray(p=6) + ebeveyn standart dizgesi
+[GECTI] K3e H06 degerlendirme yamasi = [SoG, ebeveyn deg.] (yalniz yamala() sonrasi): yamadan once orijinal=True; yama sonrasi ilk oge=ShadesOfGray(p=6)
+[GECTI] K3f H06 SoG tek fark (tensor): ayni tohumla H06(x) == ebeveyn_hatti(SoG(x)) bit-bit
+[h01] kayip: CE(z + 1.0*log pi, y)  pi(train)={'MEL': 0.11103, 'NV': 0.6696, 'BCC': 0.05123, 'AKIEC': 0.03266, 'BKL': 0.10974, 'DF': 0.01151, 'VASC': 0.01422}
+[GECTI] K4 la_tau1 log pi = H01 s0 kayip_meta: max |fark| = 1.54e-07; n_train 8511 vs 8511; sayimlar={'MEL': 945, 'NV': 5699, 'BCC': 436, 'AKIEC': 278, 'BKL': 934, 'DF': 98, 'VASC': 121}
+[GECTI] K5 komutlar: tek fark kartin argumani; ref kolu = tur1 H01: 20 satir (tur2 17 + tur2b 3); kollar={'h04-randaugment-duman': 1, 'h05-cozunurluk-384-duman': 1, 'h06-renk-sog-duman': 1, 'ebeveyn-h01-onucus': 2, 'h04-randaugment-onucus': 2, 'h05-cozunurluk-384-onucus': 2, 'h06-renk-sog-onucus': 2, 'h04-randaugment': 3, 'h05-cozunurluk-384': 3, 'h06-renk-sog': 3}
+[GECTI] K5b kuyruk/tur2.jsonl = plan (Colab yollari): 17 satir
+[GECTI] K5b kuyruk/tur2b.jsonl = plan (Colab yollari): 3 satir
+[GECTI] K6 plasebo/yanlis-onbellek korumalari: h04 --aug yok: reddedildi; h04 --loss yok: reddedildi; h05 --img yok: reddedildi; h05 onbellek_256: reddedildi; h06 --aug yok: reddedildi
+
+[tur2-birim] 22/22 GECTI

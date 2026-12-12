@@ -1,0 +1,108 @@
+{
+  "veri_kok": "data/isic2018",
+  "splits": "data/splits",
+  "onbellek": "data/onbellek_384",
+  "run_dir": "C:\\Users\\1esma\\Downloads\\yzmakaleuretimskill1\\yzmakaleuretimskill\\deney_workspace\\3-4-isic2018-dengesizlik\\runs\\20261203-173209_baseline-onbellek384-meta-yerel-duman_s0",
+  "out": null,
+  "seed": 0,
+  "asama": 1,
+  "epoch": 2,
+  "max_ornek": 80,
+  "max_val": 70,
+  "model": "efficientnet_b0.ra_in1k",
+  "img": 224,
+  "batch": 32,
+  "eval_batch": 128,
+  "optim": "adam",
+  "lr": 0.0001,
+  "wd": 0.0,
+  "zamanlayici": "sabit",
+  "isinma_epoch": 0,
+  "rrc_olcek": "0.08,1.0",
+  "hflip": 0.5,
+  "vflip": 0.5,
+  "renk_titresim": 0.2,
+  "drop_rate": 0.0,
+  "drop_path_rate": 0.0,
+  "loss": "ce",
+  "sampler": "yok",
+  "aug": "standart",
+  "metadata": "yok",
+  "cihaz": "cpu / AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD (8 cekirdek)",
+  "amp": true,
+  "workers": 2,
+  "ckpt": true,
+  "hash_dogrula": true,
+  "timm_surum_kontrol": true,
+  "progress_her": 50,
+  "baslangic": "2026-12-03T17:32:17",
+  "amp_etkin": false,
+  "torch": "2.15.0+cpu",
+  "timm": "1.0.31",
+  "timm_commit_beklenen": "43b549bfe9d680bc94284cfd0b611152d18e97d7",
+  "numpy": "2.5.4",
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cuda": null,
+  "cudnn": null,
+  "data_cfg": {
+    "input_size": [
+      3,
+      224,
+      224
+    ],
+    "interpolation": "bicubic",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "crop_pct": 0.875,
+    "crop_mode": "center"
+  },
+  "n_train": 92,
+  "n_val": 83,
+  "n_resmi_val": 193,
+  "tam_protokol": 0,
+  "split_hash": {
+    "train.csv": "0d5c2a689617e8c3fef88dd22a543d8d0339e0d285bc19cc6c6eeb0535a76e79",
+    "val.csv": "686b131ab85f0b3d77a7435db9d7125efc0931a804fa3e956286d826c9738901",
+    "resmi_val.csv": "74b384aeef5c2c5e844020aee39e889779de94bdfbcb720ee0fae77371155562"
+  },
+  "param_sayisi": 4089987,
+  "egitim_donusumu": "Compose(\n    RandomResizedCropAndInterpolation(size=(224, 224), scale=(0.08, 1.0), ratio=(0.75, 1.3333), interpolation=bicubic)\n    RandomHorizontalFlip(p=0.5)\n    RandomVerticalFlip(p=0.5)\n    ColorJitter(brightness=(0.8, 1.2), contrast=(0.8, 1.2), saturation=(0.8, 1.2), hue=None)\n    MaybeToTensor()\n    Normalize(mean=tensor([0.4850, 0.4560, 0.4060]), std=tensor([0.2290, 0.2240, 0.2250]))\n)",
+  "onbellek_meta": {
+    "surum": 1,
+    "kisa_kenar": 384,
+    "boyut_wh": [
+      512,
+      384
+    ],
+    "kaynak_boyut_wh": [
+      600,
+      450
+    ],
+    "interpolasyon": "PIL.BICUBIC (antialias)",
+    "n": 10208,
+    "bolumler": [
+      "train",
+      "val",
+      "resmi_val"
+    ],
+    "split_sha256": {
+      "train.csv": "0d5c2a689617e8c3fef88dd22a543d8d0339e0d285bc19cc6c6eeb0535a76e79",
+      "val.csv": "686b131ab85f0b3d77a7435db9d7125efc0931a804fa3e956286d826c9738901",
+      "resmi_val.csv": "74b384aeef5c2c5e844020aee39e889779de94bdfbcb720ee0fae77371155562"
+    },
+    "tamam": true,
+    "olusturma": "2026-12-02T18:19:04",
+    "sure_sn": 48.8,
+    "boyut_bayt": 6020923520
+  },
+  "degerlendirme_donusumu": "Compose(\n    Resize(size=(224, 224), interpolation=bicubic, max_size=None, antialias=True)\n    CenterCrop(size=(224, 224))\n    MaybeToTensor()\n    Normalize(mean=tensor([0.4850, 0.4560, 0.4060]), std=tensor([0.2290, 0.2240, 0.2250]))\n)"
+}

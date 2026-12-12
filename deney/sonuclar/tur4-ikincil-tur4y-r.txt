@@ -1,0 +1,11 @@
+[tur4-ikincil] referans h05-cozunurluk-384: {}; K seed [] H05 [] H01 [] B384 [] baseline []; NOT: ["h05-abl-a-onbellek384-img224: sabit seed'ler eksik ['0', '1', '2'] (bu makinede runs/ yok olabilir)", "h05-cozunurluk-384: sabit seed'ler eksik ['0', '1', '2'] (bu makinede runs/ yok olabilir)", "h01-la-kayip: sabit seed'ler eksik ['0', '1', '2'] (bu makinede runs/ yok olabilir)", "baseline: sabit seed'ler eksik ['0', '1', '2'] (bu makinede runs/ yok olabilir)"]
+
+| bolum | varyant | kart | karar/etiket (mekanik) | olcum | ayrinti |
+|---|---|---|---|---|---|
+| kapi | ebeveyn | - | BEKLENIYOR | (a) d_H01=+nan [BEKLENIYOR (H01 s3,s4 tur3b; mevcut 0/2)]; (b) n=5 K-H05=+nan [BEKLENIYOR (K s3,s4 tur4a ve H05 s3,s4 tur3b; eslesen seed [])] | bilgi d_H05=+nan |
+| kart | h09-metadata-fuzyon-384 | H09 | REFERANS YOK |  | eslesen seed yok (ref []; V ['2']) |
+| adalet | baseline-onbellek384 | ADALET | VERI YOK |  | notlar=- |
+| guc | K vs H01 | K | EKSIK (n=0<5; K s3,s4 tur4a / H01 s3,s4 tur3b bekleniyor) | d_kaynak0=+nan k=0/0 p=nan; d_coz0=+nan | seeds=[] |
+| butce | tur4 | - | C=0.95 GPU-saat | H08b tam 2.60 | H08b UZAT 2.15 | B384 s3,s4 1.66 | u=0; kararlar={} |
+
+[tur4-ikincil] yazildi: /content/isic34/WS/sonuclar/tur4-ikincil-tur4y-r.csv (19 satir)

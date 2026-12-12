@@ -1,0 +1,7 @@
+[R1] baseline256/onbellek: GECTI — farkli 2 (<= 2); kaynak marjlari [0.0, 0.0] (< 0.001); fark -9.9e-04
+[R1] baseline256/jpeg: GECTI — farkli 2 (<= 2); kaynak marjlari [0.0, 0.0] (< 0.001); fark -9.9e-04
+[R1] K/onbellek: GECTI — |fark| 0.0e+00 <= 1e-6
+[R1] K/jpeg: GECTI — |fark| 0.0e+00 <= 1e-6
+[R1] H09-384/onbellek: GECTI — |fark| 0.0e+00 <= 1e-6
+[R1] H09-384/jpeg: GECTI — |fark| 0.0e+00 <= 1e-6
+[R1] SONUC: GECTI — test acilabilir (k5-protokol §3 R1 / SAPMA-1)

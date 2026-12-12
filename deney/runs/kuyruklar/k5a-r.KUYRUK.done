@@ -1,0 +1,21 @@
+{
+  "kuyruk": "k5a-r",
+  "toplam": 1,
+  "koşulan": 1,
+  "basarili": 1,
+  "basarisiz": 0,
+  "sure_sn": 1473.4,
+  "bitis": "2026-12-04T06:11:57",
+  "kademeli": true,
+  "durduruldu_asama": null,
+  "kapi_raporlari": [],
+  "sonuclar": [
+    {
+      "sira": 0,
+      "varyant": "h09-metadata-fuzyon",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "varyant": "h09-metadata-fuzyon",
+  "ckpt_epoch": 17,
+  "n_val": 1504,
+  "kaynak": "val.csv (en iyi ckpt)",
+  "not": "yalniz rapor; metrics.json'a girmez; maskeler: hepsi = yas/cinsiyet/konum eksik, yas = yalniz yas eksik",
+  "val_bacc_yeniden": 0.8117613878917008,
+  "val_auc_makro_yeniden": 0.9693519067931663,
+  "val_recall_MEL_yeniden": 0.6369047619047619,
+  "val_bacc_meta_maskeli": 0.783063860277171,
+  "val_auc_makro_meta_maskeli": 0.9645516193465608,
+  "val_recall_MEL_meta_maskeli": 0.6190476190476191,
+  "val_bacc_yas_maskeli": 0.798114124846289,
+  "val_auc_makro_yas_maskeli": 0.9660369644198116,
+  "val_recall_MEL_yas_maskeli": 0.6547619047619048,
+  "val_bacc_metrics": 0.8117613878917008,
+  "yeniden_fark": 0.0
+}

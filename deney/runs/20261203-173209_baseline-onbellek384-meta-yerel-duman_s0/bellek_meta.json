@@ -1,0 +1,12 @@
+{
+  "varyant": "baseline-onbellek384-meta",
+  "durum": "bitti",
+  "zaman": "2026-12-03T17:33:44",
+  "cihaz": "cpu",
+  "gpu_bellek_max_allocated_mb": 0.0,
+  "gpu_bellek_max_reserved_mb": 0.0,
+  "gpu_toplam_mb": 0.0,
+  "oom": false,
+  "hata": null,
+  "kaydi_yazan": "ebeveyn sarmalayicisinin _bellek_yaz'i (varyant alani h09 sarmalayicisinca duzeltildi)"
+}

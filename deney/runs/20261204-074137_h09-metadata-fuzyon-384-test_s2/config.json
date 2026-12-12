@@ -1,0 +1,33 @@
+{
+  "run_id": "20261204-074137_h09-metadata-fuzyon-384-test_s2",
+  "varyant": "h09-metadata-fuzyon-384-test",
+  "seed": "2",
+  "etiket": "K5 test (H09-384, birincil); dondurulmus val-secimli ckpt",
+  "ebeveyn": "20261203-123538_h09-metadata-fuzyon-384_s2",
+  "hipotez": null,
+  "kuyruk": "k5t",
+  "asama": 3,
+  "kural": null,
+  "komut": [
+    "python",
+    "scripts/k5_test_degerlendir.py",
+    "degerlendir",
+    "--kaynak",
+    "20261203-123538_h09-metadata-fuzyon-384_s2",
+    "--split",
+    "test",
+    "--run-dir",
+    "/content/isic34/WS/runs/20261204-074137_h09-metadata-fuzyon-384-test_s2",
+    "--kilit-ac",
+    "K5-TEST-TEK-ACILIS",
+    "--cihaz",
+    "cuda",
+    "--veri-kok",
+    "/content/isic34/data/isic2018",
+    "--workers",
+    "2"
+  ],
+  "cwd": "/content/isic34/WS",
+  "baslangic": "2026-12-04T07:41:39",
+  "makine": "763384c7c431"
+}

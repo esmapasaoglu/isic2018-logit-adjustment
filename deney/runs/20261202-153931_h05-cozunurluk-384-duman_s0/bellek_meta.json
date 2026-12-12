@@ -1,0 +1,11 @@
+{
+  "varyant": "h05-cozunurluk-384",
+  "durum": "bitti",
+  "zaman": "2026-12-02T15:41:25",
+  "cihaz": "Tesla T4",
+  "gpu_bellek_max_allocated_mb": 6175.9,
+  "gpu_bellek_max_reserved_mb": 7056.0,
+  "gpu_toplam_mb": 14912.7,
+  "oom": false,
+  "hata": null
+}

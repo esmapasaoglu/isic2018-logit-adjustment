@@ -1,0 +1,27 @@
+# 2026-12-01T18:04:48+03:00 python scripts/tur1_birim_kontrol.py --h01-run runs/20261201-175724_h01-la-kayip-yerel-duman_s0
+[GECTI] K0 kayit+argparse: KAYIPLAR=['ce', 'ce_tersfrekans', 'la_tau1'] ORNEKLEYICILER=['sinif_dengeli', 'yok']
+[h01] kayip: CE(z + 1.0*log pi, y)  pi(train)={'MEL': 0.1, 'NV': 0.6, 'BCC': 0.08, 'AKIEC': 0.05, 'BKL': 0.12, 'DF': 0.02, 'VASC': 0.03}
+[GECTI] K1 H01 LA-kayip elle: modul=3.196407 elle=3.196407 |fark|=2.94e-07; duz CE=3.321923; buffer=['log_pi']
+[h02] kayip: CE(weight=w)  w={'MEL': 1.4286, 'NV': 0.2381, 'BCC': 1.7857, 'AKIEC': 2.8571, 'BKL': 1.1905, 'DF': 7.1429, 'VASC': 4.7619}
+[GECTI] K2a H02 agirlikli CE elle: modul=4.363404 elle=4.363404 |fark|=6.33e-07; duz CE=3.321923
+[GECTI] K3 sinif sayimlari train.csv: {'MEL': 945, 'NV': 5699, 'BCC': 436, 'AKIEC': 278, 'BKL': 934, 'DF': 98, 'VASC': 121} (N=8511); pi={'MEL': 0.11103, 'NV': 0.6696, 'BCC': 0.05123, 'AKIEC': 0.03266, 'BKL': 0.10974, 'DF': 0.01151, 'VASC': 0.01422}
+[GECTI] K2b H02 tam veri agirliklari = kart: w={'MEL': 1.2866, 'NV': 0.2133, 'BCC': 2.7887, 'AKIEC': 4.3736, 'BKL': 1.3018, 'DF': 12.4067, 'VASC': 10.0484} max goreli sapma 0.0016
+       -> varyantlar/h02-tersfrekans-ce/agirliklar.json yazildi
+       H01 tam veri log pi = {'MEL': -2.19793, 'NV': -0.40107, 'BCC': -2.97147, 'AKIEC': -3.42149, 'BKL': -2.20964, 'DF': -4.46415, 'VASC': -4.25332}
+[h03] WeightedRandomSampler: n_c={'MEL': 945, 'NV': 5699, 'BCC': 436, 'AKIEC': 278, 'BKL': 934, 'DF': 98, 'VASC': 121} num_samples=8511 replacement=True (seed'li generator)
+[h03] epoch 1 ornekleyici sinif histogrami: {'MEL': 1229, 'NV': 1225, 'BCC': 1243, 'AKIEC': 1239, 'BKL': 1167, 'DF': 1214, 'VASC': 1194} (toplam 8511, ilk 5 indeks [8226, 6070, 4004, 7862, 5583])
+[h03] epoch 2 ornekleyici sinif histogrami: {'MEL': 1208, 'NV': 1213, 'BCC': 1215, 'AKIEC': 1133, 'BKL': 1252, 'DF': 1206, 'VASC': 1284} (toplam 8511, ilk 5 indeks [1828, 4785, 8416, 504, 4293])
+[h03] WeightedRandomSampler: n_c={'MEL': 945, 'NV': 5699, 'BCC': 436, 'AKIEC': 278, 'BKL': 934, 'DF': 98, 'VASC': 121} num_samples=8511 replacement=True (seed'li generator)
+[h03] epoch 1 ornekleyici sinif histogrami: {'MEL': 1229, 'NV': 1225, 'BCC': 1243, 'AKIEC': 1239, 'BKL': 1167, 'DF': 1214, 'VASC': 1194} (toplam 8511, ilk 5 indeks [8226, 6070, 4004, 7862, 5583])
+[h03] epoch 2 ornekleyici sinif histogrami: {'MEL': 1208, 'NV': 1213, 'BCC': 1215, 'AKIEC': 1133, 'BKL': 1252, 'DF': 1206, 'VASC': 1284} (toplam 8511, ilk 5 indeks [1828, 4785, 8416, 504, 4293])
+[h03] WeightedRandomSampler: n_c={'MEL': 945, 'NV': 5699, 'BCC': 436, 'AKIEC': 278, 'BKL': 934, 'DF': 98, 'VASC': 121} num_samples=8511 replacement=True (seed'li generator)
+[h03] epoch 1 ornekleyici sinif histogrami: {'MEL': 1261, 'NV': 1202, 'BCC': 1233, 'AKIEC': 1217, 'BKL': 1207, 'DF': 1199, 'VASC': 1192} (toplam 8511, ilk 5 indeks [509, 1861, 1955, 1503, 4783])
+[h03] epoch 2 ornekleyici sinif histogrami: {'MEL': 1268, 'NV': 1195, 'BCC': 1320, 'AKIEC': 1224, 'BKL': 1152, 'DF': 1185, 'VASC': 1167} (toplam 8511, ilk 5 indeks [1498, 8286, 2844, 7491, 289])
+[GECTI] K4a H03 epoch sinif sayilari ~dengeli: beklenen 1216 +- 32.3 (6 sigma=194); s0 ep1=[1229, 1225, 1243, 1239, 1167, 1214, 1194] s0 ep2=[1208, 1213, 1215, 1133, 1252, 1206, 1284] s1 ep1=[1261, 1202, 1233, 1217, 1207, 1199, 1192]
+[GECTI] K4b H03 seed bagliligi: ayni seed ayni=True, s0!=s1=True, ep1!=ep2=True
+[GECTI] K4c H03 agirlik 1/n_c train.csv: n_c=[945, 5699, 436, 278, 934, 98, 121]
+[GECTI] K5 degerlendirme yolu ham z: rakip_kos.tahmin_et: p = softmax(model(x)); kayip fonksiyonu degerlendirme yolunda yok
+[GECTI] K6 H01 cikarim = softmax(ham z): 156 val goruntusu: max|softmax(z) - val_pred|=4.99e-07; max|softmax(z+log pi) - val_pred|=0.642; argmax=tahmin_idx True (egitim pi kaynagi: kayip_meta.json n_train=205)
+
+[tur1-birim] 10/10 GECTI
+rc=0

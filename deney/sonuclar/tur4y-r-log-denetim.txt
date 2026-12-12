@@ -1,0 +1,3 @@
+[GECTI] LOG 20261203-123538_h09-metadata-fuzyon-384_s2: varyant=h09-metadata-fuzyon-384 val_bacc=0.823352746857994 param=4089987 ob=384 img=384 egitim_sure_sn=3363.7 epoch_sure_ort_sn=168.18
+
+[tur4-birim] 1/1 GECTI

@@ -1,0 +1,134 @@
+{
+  "zaman": "2026-12-04T07:52:23",
+  "kaynak_run_id": "20261203-173108_h09-metadata-fuzyon_s0",
+  "kaynak_varyant": "h09-metadata-fuzyon",
+  "kaynak_seed": "0",
+  "kaynak_kuyruk": "k5a-v2",
+  "kaynak_asama": 3,
+  "kaynak_tam_protokol": 1,
+  "kaynak_val_bacc": 0.8117613878917008,
+  "kaynak_en_iyi_epoch": 17,
+  "img": 224,
+  "model": "efficientnet_b0.ra_in1k",
+  "loss": "la_tau1",
+  "onbellek_kisa_kenar": 384,
+  "onbellek_boyut_wh": [
+    512,
+    384
+  ],
+  "metadata": true,
+  "ckpt": "runs/20261203-173108_h09-metadata-fuzyon_s0/ckpt/best.pt",
+  "ckpt_sha256": "55ada6b7e94632224d49d862e2863a27ad97d304fdb4e8fc8543e227b252e15b",
+  "ckpt_epoch": 17,
+  "test_csv_sha256": "296ef2363bbbf398d130494c49637bb2c3ef10aef62097323105657e9072e855",
+  "goruntu": "jpeg -> onbellek_olustur._isle (boyut_wh kaynaktan, BICUBIC) -> degerlendirme_donusumu",
+  "degerlendirme_donusumu": "Compose(\n    Resize(size=(224, 224), interpolation=bicubic, max_size=None, antialias=True)\n    CenterCrop(size=(224, 224))\n    MaybeToTensor()\n    Normalize(mean=tensor([0.4850, 0.4560, 0.4060]), std=tensor([0.2290, 0.2240, 0.2250]))\n)",
+  "amp": true,
+  "maske_modlari": [
+    "tam",
+    "hepsi_maskeli",
+    "yas_maskeli",
+    "cinsiyet_maskeli",
+    "konum_maskeli"
+  ],
+  "metadata_kodlama": {
+    "oznitelikler": [
+      "yas_z",
+      "yas_eksik",
+      "sex_male",
+      "sex_female",
+      "loc_abdomen",
+      "loc_acral",
+      "loc_back",
+      "loc_chest",
+      "loc_ear",
+      "loc_face",
+      "loc_foot",
+      "loc_genital",
+      "loc_hand",
+      "loc_lower extremity",
+      "loc_neck",
+      "loc_scalp",
+      "loc_trunk",
+      "loc_upper extremity"
+    ],
+    "boyut": 18,
+    "yas_ort_train": 51.95726596623775,
+    "yas_std_train": 17.03426771956455,
+    "konum_sozlugu_train": [
+      "abdomen",
+      "acral",
+      "back",
+      "chest",
+      "ear",
+      "face",
+      "foot",
+      "genital",
+      "hand",
+      "lower extremity",
+      "neck",
+      "scalp",
+      "trunk",
+      "upper extremity"
+    ],
+    "cinsiyet": [
+      "male",
+      "female"
+    ],
+    "eksik_kodlama": {
+      "yas": "yas_z=0, yas_eksik=1",
+      "cinsiyet": "[0,0]",
+      "konum": "tum sifir",
+      "eksik_sayilan_degerler": [
+        "",
+        "unknown",
+        "nan",
+        "none"
+      ]
+    },
+    "gruplar": {
+      "yas": [
+        0,
+        1
+      ],
+      "cinsiyet": [
+        2,
+        3
+      ],
+      "konum": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "kaynak_sozluk": "data/splits/train.csv",
+    "okunan_sutunlar": [
+      "age",
+      "sex",
+      "localization"
+    ],
+    "n_train": 8511,
+    "n_train_yas_eksik": 40
+  },
+  "test_metadata_eksiklik": {
+    "n": 1512,
+    "yas_eksik": 282,
+    "yas_sifir": 6,
+    "cinsiyet_eksik": 295,
+    "konum_eksik_veya_train_disi": 335
+  },
+  "onceki_test_kosumlari": [],
+  "ikinci_acilis_beyan": null,
+  "betik_sha256": "43b45a645c0a234a59bb179cbf651189689b06952aabc462f732ec6f3c11e95e"
+}

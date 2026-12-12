@@ -1,0 +1,35 @@
+# 2026-12-03T07:59:47 $ C:/Users/1esma/.venvs/isic34-rakip/Scripts/python.exe varyantlar/h08b-geometrik-ra-224/kos.py --veri-kok data/isic2018 --onbellek data/onbellek_384 --splits data/splits --run-dir 'C:\Users\1esma\Downloads\yzmakaleuretimskill1\yzmakaleuretimskill\deney_workspace\3-4-isic2018-dengesizlik\runs\20261203-075947_h08b-geometrik-ra-224-yerel-duman_s0' --seed 0 --asama 1 --epoch 2 --max-ornek 80 --max-val 70 --cihaz cpu --workers 2 --loss la_tau1 --img 224 --aug geo_randaug_m9
+[h05] onbellek denetimi GECTI: data/onbellek_384 kisa_kenar=384 boyut=[512, 384] split_sha256={'train.csv': '0d5c2a689617', 'val.csv': '686b131ab85f', 'resmi_val.csv': '74b384aeef5c'}
+[h08b] kol: K komutu + --aug geo_randaug_m9 (yalniz-geometrik RA m9, 224 px; translate_const=100)
+[rakip] 2026-12-03T07:59:54 cihaz=cpu / AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD (8 cekirdek) amp=False torch=2.15.0+cpu timm=1.0.31
+[rakip] train 92/8511  val 83/1504  resmi_val 193  sinif(train)={'MEL': 9, 'NV': 54, 'BCC': 5, 'AKIEC': 5, 'BKL': 9, 'DF': 5, 'VASC': 5}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[h08] egitim hatti: ['RandomResizedCropAndInterpolation', 'RandomHorizontalFlip', 'RandomVerticalFlip', 'RandAugment', 'ColorJitter', 'MaybeToTensor', 'Normalize']
+[h08] RandAugment n=2 m=9 mstd=0.5 p=0.5 islemler=['Rotate', 'ShearX', 'ShearY', 'TranslateXRel', 'TranslateYRel'] aa_params={'translate_const': 100, 'img_mean': (124, 116, 104), 'interpolation': 'BICUBIC'}
+[h08] ColorJitter korundu: ColorJitter(brightness=(0.8, 1.2), contrast=(0.8, 1.2), saturation=(0.8, 1.2), hue=None)
+[rakip] egitim donusumu: Compose(
+    RandomResizedCropAndInterpolation(size=(224, 224), scale=(0.08, 1.0), ratio=(0.75, 1.3333), interpolation=bicubic)
+    RandomHorizontalFlip(p=0.5)
+    RandomVerticalFlip(p=0.5)
+    RandAugment(n=2, ops=
+	AugmentOp(name=Rotate, p=0.5, m=9, mstd=0.5)
+	AugmentOp(name=ShearX, p=0.5, m=9, mstd=0.5)
+	AugmentOp(name=ShearY, p=0.5, m=9, mstd=0.5)
+	AugmentOp(name=TranslateXRel, p=0.5, m=9, mstd=0.5)
+	AugmentOp(name=TranslateYRel, p=0.5, m=9, mstd=0.5))
+    ColorJitter(brightness=(0.8, 1.2), contrast=(0.8, 1.2), saturation=(0.8, 1.2), hue=None)
+    MaybeToTensor()
+    Normalize(mean=tensor([0.4850, 0.4560, 0.4060]), std=tensor([0.2290, 0.2240, 0.2250]))
+)
+[rakip] degerlendirme donusumu: Compose(
+    Resize(size=(224, 224), interpolation=bicubic, max_size=None, antialias=True)
+    CenterCrop(size=(224, 224))
+    MaybeToTensor()
+    Normalize(mean=tensor([0.4850, 0.4560, 0.4060]), std=tensor([0.2290, 0.2240, 0.2250]))
+)
+[rakip] onbellek: data/onbellek_384 kisa_kenar=384 boyut=[512, 384]
+[h01] kayip: CE(z + 1.0*log pi, y)  pi(train)={'MEL': 0.09783, 'NV': 0.58696, 'BCC': 0.05435, 'AKIEC': 0.05435, 'BKL': 0.09783, 'DF': 0.05435, 'VASC': 0.05435}
+[rakip] epoch 1/2 lr=1.00e-04 train_loss=3.3193 val_bacc=0.0316 val_auc=0.4959 val_acc=0.0241 resmi_val_bacc=0.0748 (54.6s)
+[rakip] epoch 2/2 lr=1.00e-04 train_loss=2.5319 val_bacc=0.0529 val_auc=0.4729 val_acc=0.1084 resmi_val_bacc=0.0506 (27.9s)
+[rakip] BITTI en_iyi_epoch=2 val_bacc=0.0529 val_auc_makro=0.4729 sure=82.6s → C:\Users\1esma\Downloads\yzmakaleuretimskill1\yzmakaleuretimskill\deney_workspace\3-4-isic2018-dengesizlik\runs\20261203-075947_h08b-geometrik-ra-224-yerel-duman_s0\metrics.json
+[h05] bellek_meta: durum=bitti cihaz=cpu max_allocated=0.0 MB max_reserved=0.0 MB oom=False

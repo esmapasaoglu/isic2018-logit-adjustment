@@ -1,0 +1,2 @@
+test.csv KILITLI -- K5'e (kilitli test degerlendirmesi) kadar hicbir kosum okumaz.
+Model secimi, HP aramasi, erken durdurma: yalniz val.csv. Ikincil rapor: resmi_val.csv.

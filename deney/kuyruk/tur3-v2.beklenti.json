@@ -1,0 +1,82 @@
+{
+ "_aciklama": "ON-KAYIT (sef, K4b tur 3 devami, 2026-12-03): tur3 kuyrugu asama-2 kapisinda DURDU (h08-geometrik-ra-onucus sure orani 1.50 > 1.5). Kart H08 on-kayitli OLDUR kurali (epoch_sure_ort_sn > 1.5x ebeveyn-h05-onucus) yerelde dogrulandi: 267.3/176.3 = 1.516 -> H08 OLDUR (butce). Diger kollar (A(a), H07) asama-1/2 kurallarinin TAMAMINI gecti. Bu kuyruk tur3'un asama-3 satirlarini H08 HARIC aynen tasir (komutlar degismedi); asama-3 kurallari tur3.beklenti.json'dan H08'e ait olanlar cikarilarak AYNEN alindi, min_kosum 9->6. Esik gevsetilmedi. Kuyruktan ONCE yazildi.",
+ "metrik": "val_bacc",
+ "yon": "max",
+ "asama": {
+  "3": {
+   "aciklama": "TAM - tur3 asama-3, H08 haric: A(a) s0-2, H07 s0-2.",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "farkli_seedler_farkli"
+    },
+    {
+     "tur": "kollar_farkli"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 6
+    },
+    {
+     "tur": "aralik",
+     "varyant": "h05-abl-a-onbellek384-img224",
+     "alt": 0.62,
+     "ust": 0.84,
+     "kaynak": "SIRALAMA Tur 3 A(a) tam aralik [0.62, 0.84]: notlar/literatur-cipa.md §3.3 YESIL alt 0.62, KIRMIZI sizinti tavani 0.84"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "h07-cosine-lr",
+     "alt": 0.62,
+     "ust": 0.84,
+     "kaynak": "H07 karti asama 3: literatur-cipa §3.3"
+    },
+    {
+     "tur": "tavan",
+     "varyant": "h07-cosine-lr",
+     "referans": "h05-cozunurluk-384",
+     "en_cok": 0.02,
+     "kaynak": "H07 karti: kutuphane A11 ust 1.0 x 2; Bag of Tricks (He 2019) Tab.6 +0.75'in 2.7x'i (TEKNIK NOT 3: referans tur2 kuyrugunda; tur3_ikincil.py ile)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_auc_makro",
+     "alt": 0.9,
+     "ust": 0.995
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "tam_protokol",
+     "alt": 1,
+     "ust": 1
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "egitim_sure_sn",
+     "alt": 60,
+     "ust": 5400
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "param_sayisi",
+     "alt": 4016515,
+     "ust": 4016515
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "onbellek_kisa_kenar",
+     "alt": 384,
+     "ust": 384
+    },
+    {
+     "tur": "sure_orani",
+     "referans": "h05-cozunurluk-384",
+     "en_cok": 1.5,
+     "kaynak": "H07/H08 kartlari asama 3 sure_orani vs H05 1.5 (TEKNIK NOT 3: referans tur2 kuyrugunda -> 'suresi yok' UYARISI beklenir; H05 egitim_sure_sn ~2824 s; A(a) vs H05 < 0.8 ve vs H01 0.9-1.6 -> tur3_ikincil.py --ablasyon)"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,113 @@
+{
+  "oznitelikler": [
+    "yas_z",
+    "yas_eksik",
+    "sex_male",
+    "sex_female",
+    "loc_abdomen",
+    "loc_acral",
+    "loc_back",
+    "loc_chest",
+    "loc_ear",
+    "loc_face",
+    "loc_foot",
+    "loc_genital",
+    "loc_hand",
+    "loc_lower extremity",
+    "loc_neck",
+    "loc_scalp",
+    "loc_trunk",
+    "loc_upper extremity"
+  ],
+  "boyut": 18,
+  "yas_ort_train": 51.95726596623775,
+  "yas_std_train": 17.03426771956455,
+  "konum_sozlugu_train": [
+    "abdomen",
+    "acral",
+    "back",
+    "chest",
+    "ear",
+    "face",
+    "foot",
+    "genital",
+    "hand",
+    "lower extremity",
+    "neck",
+    "scalp",
+    "trunk",
+    "upper extremity"
+  ],
+  "cinsiyet": [
+    "male",
+    "female"
+  ],
+  "eksik_kodlama": {
+    "yas": "yas_z=0, yas_eksik=1",
+    "cinsiyet": "[0,0]",
+    "konum": "tum sifir",
+    "eksik_sayilan_degerler": [
+      "",
+      "unknown",
+      "nan",
+      "none"
+    ]
+  },
+  "gruplar": {
+    "yas": [
+      0,
+      1
+    ],
+    "cinsiyet": [
+      2,
+      3
+    ],
+    "konum": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ]
+  },
+  "kaynak_sozluk": "data/splits/train.csv",
+  "okunan_sutunlar": [
+    "age",
+    "sex",
+    "localization"
+  ],
+  "n_train": 8511,
+  "n_train_yas_eksik": 40,
+  "varyant": "baseline-onbellek384-meta",
+  "p_eksik_egitim": 0.1,
+  "maske_birimi": "oznitelik grubu (yas, cinsiyet, konum)",
+  "maske_val_resmi_val": "yok",
+  "val_kaynagi": "data/splits/val.csv (image_id ile ayni satir)",
+  "n_val": 1504,
+  "n_val_kullanilan": 1504,
+  "val_yas_eksik_orani": 0.011303191489361703,
+  "val_yas_eksik_kullanilan": 0.011303191489361703,
+  "resmi_val_tum_eksik_orani": 1.0,
+  "meta_dal": "2 x [Linear 256 -> BatchNorm1d -> ReLU -> Dropout 0.4]",
+  "bas": "Linear(1280 + 256, 7)",
+  "tasima": "4. kanal [3, 0, :18]",
+  "zaman": "2026-12-03T15:24:34",
+  "ebeveyn": "baseline-onbellek384 (scripts/rakip_kos.py, duz CE)",
+  "kayip": "rakip_kos.KAYIPLAR['ce'] = nn.CrossEntropyLoss()",
+  "ilk_egitim_batch": {
+    "batch": 32,
+    "metadata_sifirdan_farkli_satir_orani": 1.0,
+    "yas_eksik_orani": 0.15625
+  },
+  "model_param_sayisi": 4089987,
+  "kosum_hatasi": null
+}

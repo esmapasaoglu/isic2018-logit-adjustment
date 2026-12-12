@@ -1,0 +1,8 @@
+[GECTI] LOG 20261203-002821_h05-abl-a-onbellek384-img224_s0: varyant=h05-abl-a-onbellek384-img224 val_bacc=0.7820269207338747 param=4016515 ob=384 img=224 lr=['1.000e-04', '1.000e-04', '1.000e-04']..['1.000e-04'] egitim_sure_sn=1397.0
+[GECTI] LOG 20261203-005157_h05-abl-a-onbellek384-img224_s1: varyant=h05-abl-a-onbellek384-img224 val_bacc=0.7682845022387002 param=4016515 ob=384 img=224 lr=['1.000e-04', '1.000e-04', '1.000e-04']..['1.000e-04'] egitim_sure_sn=1352.7
+[GECTI] LOG 20261203-011449_h05-abl-a-onbellek384-img224_s2: varyant=h05-abl-a-onbellek384-img224 val_bacc=0.7889497341290782 param=4016515 ob=384 img=224 lr=['1.000e-04', '1.000e-04', '1.000e-04']..['1.000e-04'] egitim_sure_sn=1345.0
+[GECTI] LOG 20261203-013729_h07-cosine-lr_s0: varyant=h07-cosine-lr val_bacc=0.7668565121792338 param=4016515 ob=384 img=384 lr=['1.000e-04', '9.939e-05', '9.758e-05']..['1.609e-06'] egitim_sure_sn=2896.9
+[GECTI] LOG 20261203-022606_h07-cosine-lr_s1: varyant=h07-cosine-lr val_bacc=0.7573214472371751 param=4016515 ob=384 img=384 lr=['1.000e-04', '9.939e-05', '9.758e-05']..['1.609e-06'] egitim_sure_sn=2823.6
+[GECTI] LOG 20261203-031340_h07-cosine-lr_s2: varyant=h07-cosine-lr val_bacc=0.7695718033947959 param=4016515 ob=384 img=384 lr=['1.000e-04', '9.939e-05', '9.758e-05']..['1.609e-06'] egitim_sure_sn=2805.3
+
+[tur3-birim] 6/6 GECTI

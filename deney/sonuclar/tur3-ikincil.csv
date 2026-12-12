@@ -1,0 +1,143 @@
+bolum,varyant,hipotez,grup,metrik,ort,std,n,s0,s1,s2,not
+kart,h07-cosine-lr,H07,varyant,val_bacc,0.764583,0.006434,3,0.766857,0.757321,0.769572,
+kart,h07-cosine-lr,H07,referans,val_bacc,0.771682,0.005009,3,0.768188,0.769437,0.777421,h05-cozunurluk-384
+kart,h07-cosine-lr,H07,varyant,son5,0.738962,0.008643,3,0.729052,0.744938,0.742896,
+kart,h07-cosine-lr,H07,referans,son5,0.749287,0.005484,3,0.746392,0.745856,0.755612,h05-cozunurluk-384
+kart,h07-cosine-lr,H07,varyant,en_iyi_eksi_son5,0.025621,0.012743,3,0.037805,0.012383,0.026676,
+kart,h07-cosine-lr,H07,referans,en_iyi_eksi_son5,0.022395,0.001027,3,0.021796,0.023581,0.021809,h05-cozunurluk-384
+kart,h07-cosine-lr,H07,varyant,en_iyi_epoch,13.333333,4.509250,3,9.000000,18.000000,13.000000,
+kart,h07-cosine-lr,H07,referans,en_iyi_epoch,16.666667,2.081666,3,19.000000,15.000000,16.000000,h05-cozunurluk-384
+kart,h07-cosine-lr,H07,varyant,geri_ayar_bacc,0.702751,0.009180,3,0.712967,0.695194,0.700093,
+kart,h07-cosine-lr,H07,referans,geri_ayar_bacc,0.706954,0.023803,3,0.704149,0.684677,0.732036,h05-cozunurluk-384
+kart,h07-cosine-lr,H07,varyant,auc_makro,0.961783,0.001480,3,0.961280,0.963450,0.960620,
+kart,h07-cosine-lr,H07,referans,auc_makro,0.964398,0.003343,3,0.965176,0.960734,0.967283,h05-cozunurluk-384
+kart,h07-cosine-lr,H07,varyant,auc_MEL,0.911141,0.007529,3,0.902463,0.915932,0.915029,
+kart,h07-cosine-lr,H07,referans,auc_MEL,0.925211,0.013944,3,0.931528,0.909226,0.934878,h05-cozunurluk-384
+kart,h07-cosine-lr,H07,varyant,auc_NV,0.955544,0.003297,3,0.952544,0.959074,0.955015,
+kart,h07-cosine-lr,H07,referans,auc_NV,0.957171,0.001594,3,0.955729,0.956899,0.958883,h05-cozunurluk-384
+kart,h07-cosine-lr,H07,varyant,auc_BCC,0.980069,0.003077,3,0.980733,0.982761,0.976714,
+kart,h07-cosine-lr,H07,referans,auc_BCC,0.976496,0.009687,3,0.974224,0.987117,0.968147,h05-cozunurluk-384
+kart,h07-cosine-lr,H07,varyant,auc_AKIEC,0.973785,0.005357,3,0.976885,0.976871,0.967599,
+kart,h07-cosine-lr,H07,referans,auc_AKIEC,0.970659,0.007788,3,0.978582,0.963013,0.970384,h05-cozunurluk-384
+kart,h07-cosine-lr,H07,varyant,auc_BKL,0.959736,0.004579,3,0.955009,0.964152,0.960047,
+kart,h07-cosine-lr,H07,referans,auc_BKL,0.960460,0.007272,3,0.961964,0.952554,0.966864,h05-cozunurluk-384
+kart,h07-cosine-lr,H07,varyant,auc_DF,0.953031,0.008143,3,0.961905,0.945904,0.951284,
+kart,h07-cosine-lr,H07,referans,auc_DF,0.962248,0.008556,3,0.955793,0.958998,0.971953,h05-cozunurluk-384
+kart,h07-cosine-lr,H07,varyant,auc_VASC,0.999176,0.000454,3,0.999422,0.999454,0.998651,
+kart,h07-cosine-lr,H07,referans,auc_VASC,0.998539,0.001273,3,0.998411,0.997335,0.999872,h05-cozunurluk-384
+kart,h07-cosine-lr,H07,varyant,acc,0.792996,0.020839,3,0.769947,0.810505,0.798537,
+kart,h07-cosine-lr,H07,referans,acc,0.817376,0.009734,3,0.827793,0.808511,0.815824,h05-cozunurluk-384
+kart,h07-cosine-lr,H07,varyant,nll,0.635375,0.036047,3,0.670701,0.598647,0.636777,
+kart,h07-cosine-lr,H07,referans,nll,0.652155,0.028440,3,0.648561,0.682222,0.625683,h05-cozunurluk-384
+kart,h07-cosine-lr,H07,varyant,ece,0.092499,0.003762,3,0.095670,0.088342,0.093486,
+kart,h07-cosine-lr,H07,referans,ece,0.098307,0.008305,3,0.091202,0.107437,0.096282,h05-cozunurluk-384
+kart,h07-cosine-lr,H07,varyant,nll_min_epoch,14.333333,2.516611,3,14.000000,12.000000,17.000000,
+kart,h07-cosine-lr,H07,referans,nll_min_epoch,14.000000,2.645751,3,13.000000,12.000000,17.000000,h05-cozunurluk-384
+kart,h07-cosine-lr,H07,varyant,train_loss_son,0.134217,0.001124,3,0.133360,0.133800,0.135490,
+kart,h07-cosine-lr,H07,referans,train_loss_son,0.131387,0.005026,3,0.127360,0.129780,0.137020,h05-cozunurluk-384
+kart,h07-cosine-lr,H07,varyant,recall_MEL,0.621032,0.024056,3,0.625000,0.595238,0.642857,
+kart,h07-cosine-lr,H07,referans,recall_MEL,0.668651,0.048479,3,0.690476,0.613095,0.702381,h05-cozunurluk-384
+kart,h07-cosine-lr,H07,varyant,recall_NV,0.839960,0.034305,3,0.805169,0.873757,0.840954,
+kart,h07-cosine-lr,H07,referans,recall_NV,0.862823,0.016544,3,0.881710,0.850895,0.855865,h05-cozunurluk-384
+kart,h07-cosine-lr,H07,varyant,recall_BCC,0.700855,0.026688,3,0.730769,0.692308,0.679487,
+kart,h07-cosine-lr,H07,referans,recall_BCC,0.726496,0.051813,3,0.717949,0.782051,0.679487,h05-cozunurluk-384
+kart,h07-cosine-lr,H07,varyant,recall_AKIEC,0.789116,0.031174,3,0.816327,0.795918,0.755102,
+kart,h07-cosine-lr,H07,referans,recall_AKIEC,0.741497,0.051359,3,0.795918,0.693878,0.734694,h05-cozunurluk-384
+kart,h07-cosine-lr,H07,varyant,recall_BKL,0.711111,0.035512,3,0.684848,0.696970,0.751515,
+kart,h07-cosine-lr,H07,referans,recall_BKL,0.751515,0.043704,3,0.703030,0.787879,0.763636,h05-cozunurluk-384
+kart,h07-cosine-lr,H07,varyant,recall_DF,0.705882,0.058824,3,0.705882,0.647059,0.764706,
+kart,h07-cosine-lr,H07,referans,recall_DF,0.666667,0.067924,3,0.588235,0.705882,0.705882,h05-cozunurluk-384
+kart,h07-cosine-lr,H07,varyant,recall_VASC,0.984127,0.027493,3,1.000000,1.000000,0.952381,
+kart,h07-cosine-lr,H07,referans,recall_VASC,0.984127,0.027493,3,1.000000,0.952381,1.000000,h05-cozunurluk-384
+kart,h07-cosine-lr,H07,varyant,DF_NV,0.117647,0.000000,3,0.117647,0.117647,0.117647,
+kart,h07-cosine-lr,H07,referans,DF_NV,0.137255,0.033962,3,0.176471,0.117647,0.117647,h05-cozunurluk-384
+kart,h07-cosine-lr,H07,varyant,MEL_NV,0.178571,0.025946,3,0.148810,0.196429,0.190476,
+kart,h07-cosine-lr,H07,referans,MEL_NV,0.152778,0.020904,3,0.172619,0.130952,0.154762,h05-cozunurluk-384
+kart,h07-cosine-lr,H07,varyant,BKL_MEL,0.096970,0.012121,3,0.109091,0.096970,0.084848,
+kart,h07-cosine-lr,H07,referans,BKL_MEL,0.076768,0.012616,3,0.090909,0.072727,0.066667,h05-cozunurluk-384
+kart,h07-cosine-lr,H07,delta,d_val_bacc,-0.007099,0.005431,3,-0.001332,-0.012116,-0.007849,
+kart,h07-cosine-lr,H07,delta,d_son5,-0.010325,0.008468,3,-0.017340,-0.000918,-0.012716,
+kart,h07-cosine-lr,H07,delta,d_en_iyi_eksi_son5,0.003226,0.013677,3,0.016008,-0.011198,0.004867,
+kart,h07-cosine-lr,H07,delta,d_en_iyi_epoch,-3.333333,6.506407,3,-10.000000,3.000000,-3.000000,
+kart,h07-cosine-lr,H07,delta,d_geri_ayar_bacc,-0.004203,0.024039,3,0.008818,0.010516,-0.031943,geri-ayar: argmax(log p + log pi); varyant - H05
+kart,h07-cosine-lr,H07,delta,d_auc_makro,-0.002614,0.004818,3,-0.003896,0.002715,-0.006663,
+kart,h07-cosine-lr,H07,delta,d_auc_MEL,-0.014069,0.018572,3,-0.029065,0.006705,-0.019849,
+kart,h07-cosine-lr,H07,delta,d_auc_NV,-0.001626,0.003310,3,-0.003186,0.002175,-0.003868,
+kart,h07-cosine-lr,H07,delta,d_auc_BCC,0.003574,0.006944,3,0.006509,-0.004356,0.008568,
+kart,h07-cosine-lr,H07,delta,d_auc_AKIEC,0.003126,0.009310,3,-0.001697,0.013858,-0.002784,
+kart,h07-cosine-lr,H07,delta,d_auc_BKL,-0.000724,0.010672,3,-0.006955,0.011598,-0.006816,
+kart,h07-cosine-lr,H07,delta,d_auc_DF,-0.009217,0.013805,3,0.006112,-0.013094,-0.020669,
+kart,h07-cosine-lr,H07,delta,d_auc_VASC,0.000637,0.001701,3,0.001011,0.002119,-0.001220,
+kart,h07-cosine-lr,H07,delta,d_acc,-0.024379,0.030544,3,-0.057846,0.001995,-0.017287,
+kart,h07-cosine-lr,H07,delta,d_nll,-0.016780,0.058108,3,0.022140,-0.083574,0.011094,
+kart,h07-cosine-lr,H07,delta,d_ece,-0.005808,0.012067,3,0.004467,-0.019095,-0.002796,
+kart,h07-cosine-lr,H07,delta,d_nll_min_epoch,0.333333,0.577350,3,1.000000,0.000000,0.000000,
+kart,h07-cosine-lr,H07,delta,d_train_loss_son,0.002830,0.003903,3,0.006000,0.004020,-0.001530,
+kart,h07-cosine-lr,H07,delta,d_recall_MEL,-0.047619,0.025946,3,-0.065476,-0.017857,-0.059524,
+kart,h07-cosine-lr,H07,delta,d_recall_NV,-0.022863,0.050177,3,-0.076541,0.022863,-0.014911,
+kart,h07-cosine-lr,H07,delta,d_recall_BCC,-0.025641,0.055883,3,0.012821,-0.089744,0.000000,
+kart,h07-cosine-lr,H07,delta,d_recall_AKIEC,0.047619,0.047131,3,0.020408,0.102041,0.020408,
+kart,h07-cosine-lr,H07,delta,d_recall_BKL,-0.040404,0.043844,3,-0.018182,-0.090909,-0.012121,
+kart,h07-cosine-lr,H07,delta,d_recall_DF,0.039216,0.089854,3,0.117647,-0.058824,0.058824,
+kart,h07-cosine-lr,H07,delta,d_recall_VASC,0.000000,0.047619,3,0.000000,0.047619,-0.047619,
+kart,h07-cosine-lr,H07,delta,d_DF_NV,-0.019608,0.033962,3,-0.058824,0.000000,0.000000,
+kart,h07-cosine-lr,H07,delta,d_MEL_NV,0.025794,0.045462,3,-0.023810,0.065476,0.035714,
+kart,h07-cosine-lr,H07,delta,d_BKL_MEL,0.020202,0.003499,3,0.018182,0.024242,0.018182,
+kart,h07-cosine-lr,H07,delta,d5b,-0.032720,0.007484,3,-0.039136,-0.024499,-0.034525,son5_V - val_bacc_H05 (secimsiz kazanc; H07 TUT ayagi)
+kart,h07-cosine-lr,H07,delta,d_LA_ref,0.014912,0.011326,3,0.027208,0.004904,0.012623,bilgi: V - (baseline + post-hoc LA tau=1)
+kart,h07-cosine-lr,H07,kural,onucus_epoch_sure_orani,0.996407,,1,,,,epoch: h07-cosine-lr-onucus 175.6s / ebeveyn-h05-onucus 176.3s (n=2/2); toplam: 545s / 546s = 1.00
+kart,h07-cosine-lr,H07,kural,tam_egitim_sure_orani,1.006517,,3,,,,2842s / H05 2824s (kart <= 1.5; tek tanim)
+kart,h07-cosine-lr,H07,kural,gpu_bellek_max_allocated_mb,6179.400000,,3,,,,bellek_meta.json (H05 ebeveyn ~ ayni olmali)
+kart,h07-cosine-lr,H07,kural,karar_mekanik,,,3,,,,"OLDUR; k=0/3 (esik 2); k_AUC-=2 k_AUC+=1; p(db)=0.152; tetik: ['db -0.0071 <= +0.005', 'd5 -0.0103 <= 0']; etiket: ['karar-siniri/secim kazanci', 'kararlilik bulgusu YOK (d(en_iyi-son5) +0.0032; son5 std V/R 0.0086/0.0055)', 'secilen epoch >=16: 1/3 (beklenen >= 2/3)']; std V/R=0.0064/0.0050; en iyi epoch [9, 18, 13]"
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),kural,onucus_toplam_sure_orani_vs_H05,0.514427,,1,,,,epoch: h05-abl-a-onbellek384-img224-onucus 88.1s / ebeveyn-h05-onucus 176.3s (n=2/2); toplam: 281s / 546s = 0.51 (plasebo kapisi <= 0.8)
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),kural,tam_egitim_sure_orani_vs_H01,1.180437,,3,,,,1365s / 1156s (saglik 0.9-1.6)
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),kural,tam_egitim_sure_orani_vs_H05,0.483401,,3,,,,1365s / 2824s (saglik < 0.8)
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),K,val_bacc,0.779754,0.010518,3,0.782027,0.768285,0.788950,
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),H01,val_bacc,0.756968,0.017769,3,0.752359,0.741958,0.776588,h01-la-kayip
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),H05,val_bacc,0.771682,0.005009,3,0.768188,0.769437,0.777421,h05-cozunurluk-384
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),K,son5,0.748426,0.004211,3,0.747478,0.753030,0.744770,
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),H01,son5,0.736992,0.011283,3,0.741706,0.724116,0.745154,h01-la-kayip
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),H05,son5,0.749287,0.005484,3,0.746392,0.745856,0.755612,h05-cozunurluk-384
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),K,en_iyi_epoch,12.666667,3.511885,3,13.000000,16.000000,9.000000,
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),H01,en_iyi_epoch,14.333333,6.027714,3,8.000000,20.000000,15.000000,h01-la-kayip
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),H05,en_iyi_epoch,16.666667,2.081666,3,19.000000,15.000000,16.000000,h05-cozunurluk-384
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),K,auc_makro,0.963198,0.001842,3,0.965310,0.961927,0.962355,
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),H01,auc_makro,0.960900,0.006454,3,0.953802,0.966417,0.962482,h01-la-kayip
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),H05,auc_makro,0.964398,0.003343,3,0.965176,0.960734,0.967283,h05-cozunurluk-384
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),K,auc_MEL,0.907910,0.005177,3,0.912387,0.902240,0.909101,
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),H01,auc_MEL,0.905372,0.010697,3,0.896103,0.917077,0.902935,h01-la-kayip
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),H05,auc_MEL,0.925211,0.013944,3,0.931528,0.909226,0.934878,h05-cozunurluk-384
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),K,auc_BKL,0.939355,0.006105,3,0.945235,0.933048,0.939781,
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),H01,auc_BKL,0.941828,0.005597,3,0.935540,0.943676,0.946267,h01-la-kayip
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),H05,auc_BKL,0.960460,0.007272,3,0.961964,0.952554,0.966864,h05-cozunurluk-384
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),K,geri_ayar_bacc,0.706546,0.015118,3,0.704295,0.692679,0.722664,
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),H01,geri_ayar_bacc,0.654247,0.020996,3,0.644628,0.678329,0.639784,h01-la-kayip
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),H05,geri_ayar_bacc,0.706954,0.023803,3,0.704149,0.684677,0.732036,h05-cozunurluk-384
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),K,ece,0.081018,0.009770,3,0.081148,0.090722,0.071183,
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),H01,ece,0.084633,0.015474,3,0.067052,0.096186,0.090661,h01-la-kayip
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),H05,ece,0.098307,0.008305,3,0.091202,0.107437,0.096282,h05-cozunurluk-384
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),K,recall_DF,0.745098,0.033962,3,0.764706,0.705882,0.764706,
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),H01,recall_DF,0.764706,0.203771,3,0.647059,0.647059,1.000000,h01-la-kayip
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),H05,recall_DF,0.666667,0.067924,3,0.588235,0.705882,0.705882,h05-cozunurluk-384
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),K,DF_NV,0.039216,0.033962,3,0.000000,0.058824,0.058824,
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),H01,DF_NV,0.058824,0.058824,3,0.058824,0.117647,0.000000,h01-la-kayip
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),H05,DF_NV,0.137255,0.033962,3,0.176471,0.117647,0.117647,h05-cozunurluk-384
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),d_kaynak,d_kaynak_val_bacc,0.022785,0.009181,3,0.029668,0.026326,0.012361,"K - H01 (onbellek 256->384, 224 px)"
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),d_coz,d_coz_val_bacc,-0.008072,0.008072,3,-0.013839,0.001153,-0.011529,"H05 - K (--img 224->384, onbellek 384)"
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),d_kaynak,d_kaynak_son5,0.011434,0.015448,3,0.005772,0.028914,-0.000384,"K - H01 (onbellek 256->384, 224 px)"
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),d_coz,d_coz_son5,0.000861,0.009164,3,-0.001086,-0.007174,0.010842,"H05 - K (--img 224->384, onbellek 384)"
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),d_kaynak,d_kaynak_auc_makro,0.002297,0.008270,3,0.011508,-0.004489,-0.000127,"K - H01 (onbellek 256->384, 224 px)"
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),d_coz,d_coz_auc_makro,0.001200,0.003271,3,-0.000134,-0.001193,0.004928,"H05 - K (--img 224->384, onbellek 384)"
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),d_kaynak,d_kaynak_auc_MEL,0.002538,0.015874,3,0.016284,-0.014836,0.006166,"K - H01 (onbellek 256->384, 224 px)"
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),d_coz,d_coz_auc_MEL,0.017301,0.009529,3,0.019140,0.006986,0.025777,"H05 - K (--img 224->384, onbellek 384)"
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),d_kaynak,d_kaynak_auc_BKL,-0.002473,0.010739,3,0.009695,-0.010628,-0.006486,"K - H01 (onbellek 256->384, 224 px)"
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),d_coz,d_coz_auc_BKL,0.021106,0.005359,3,0.016729,0.019506,0.027083,"H05 - K (--img 224->384, onbellek 384)"
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),d_kaynak,d_kaynak_geri_ayar_bacc,0.052300,0.034854,3,0.059668,0.014351,0.082880,"K - H01 (onbellek 256->384, 224 px)"
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),d_coz,d_coz_geri_ayar_bacc,0.000408,0.008700,3,-0.000147,-0.008002,0.009372,"H05 - K (--img 224->384, onbellek 384)"
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),d_kaynak,d_kaynak_recall_DF,-0.019608,0.189091,3,0.117647,0.058824,-0.235294,"K - H01 (onbellek 256->384, 224 px)"
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),d_coz,d_coz_recall_DF,-0.078431,0.089854,3,-0.176471,0.000000,-0.058824,"H05 - K (--img 224->384, onbellek 384)"
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),d_kaynak,d_kaynak_DF_NV,-0.019608,0.067924,3,-0.058824,-0.058824,0.058824,"K - H01 (onbellek 256->384, 224 px)"
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),d_coz,d_coz_DF_NV,0.098039,0.067924,3,0.176471,0.058824,0.058824,"H05 - K (--img 224->384, onbellek 384)"
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),d_kaynak,d_kaynak_ece,-0.003615,0.016863,3,0.014096,-0.005464,-0.019477,"K - H01 (onbellek 256->384, 224 px)"
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),d_coz,d_coz_ece,0.017289,0.007539,3,0.010054,0.016715,0.025098,"H05 - K (--img 224->384, onbellek 384)"
+ablasyon,h05-abl-a-onbellek384-img224,H05-abl(a),kural,etiket_mekanik,,,3,,,,E2 kaynak-ayrintisi etkisi (tur-4 notu: K ucuz ebeveyn adayi; karar tahlilci/sef); NOT K > H05: 384 girdi bu onbellekte katkisiz/zararsiz; d_kaynak +0.0228 + d_coz -0.0081 = H05-H01 +0.0147; k_coz 1/3 (esik 2); saglik: tamam; notlar: - (KARAR URETMEZ)

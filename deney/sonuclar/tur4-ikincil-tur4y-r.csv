@@ -1,0 +1,20 @@
+bolum,varyant,hipotez,grup,metrik,ort,std,n,not
+kapi,h01-la-kayip,kapi,kural,kapi_a_d_H01,,,0,"(a) ort(H01 s3,s4) - 0.757 = +nan; esik > +0.010 -> BEKLENIYOR (H01 s3,s4 tur3b; mevcut 0/2); H01 s0-s2 ort (runs) nan (sabit 0.757); s3,s4 = []"
+kapi,h05-cozunurluk-384,kapi,kural,bilgi_d_H05,,,0,"bilgi (karar degil): ort(H05 s3,s4) - 0.7717 = +nan; -"
+kapi,h05-abl-a-onbellek384-img224,kapi,kural,kapi_b_K_eksi_H05_n5,,,0,"(b) ort_s(K - H05) = +nan (s []; seed farklari []; p=nan); esik <= -0.005 -> BEKLENIYOR (K s3,s4 tur4a ve H05 s3,s4 tur3b; eslesen seed [])"
+kapi,h05-abl-a-onbellek384-img224,kapi,kural,bilgi_K_s34_eksi_s02,,,0,"oturum-arasi bilgi satiri: ort(K s3,s4; tur-4 VM) - ort(K s0-s2; tur-3 VM)"
+kapi,-,kapi,kural,ebeveyn_kapisi_sonuc,,,0,BEKLENIYOR
+kart,ebeveyn-h05-onucus,-,kural,onucus_oturum_bilgisi,,,0,on-ucus referansi yok
+kart,h09-metadata-fuzyon-384,H09,kural,onucus_epoch_sure_orani,,,1,on-ucus kosumu yok (kart OLDUR esigi > 1.5)
+kart,h09-metadata-fuzyon-384,H09,kural,onucus_kapisi,,,1,ON-UCUS YOK
+guc,h05-abl-a-onbellek384-img224,K,d_kaynak,d_kaynak_val_bacc,,,0,K - H01
+guc,h05-abl-a-onbellek384-img224,K,d_kaynak,d_kaynak_son5,,,0,K - H01
+guc,h05-abl-a-onbellek384-img224,K,d_kaynak,d_kaynak_auc_makro,,,0,K - H01
+guc,h05-abl-a-onbellek384-img224,K,d_kaynak,d_kaynak_auc_MEL,,,0,K - H01
+guc,h05-abl-a-onbellek384-img224,K,d_kaynak,d_kaynak_geri_ayar_bacc,,,0,K - H01
+guc,h05-abl-a-onbellek384-img224,K,d_coz,d_coz_val_bacc,,,0,H05 - K
+guc,h05-abl-a-onbellek384-img224,K,kural,guc_etiketi_d_kaynak,,,0,"EKSIK (n=0<5; K s3,s4 tur4a / H01 s3,s4 tur3b bekleniyor); d_kaynak0=+nan k=0/0 p=nan; d_coz0=+nan p=nan (duzeltmesiz; E2 etiketi DEGISMEZ — M9)"
+butce,-,-,kural,C_tur4_kumulatif_saat,0.949222,,1,kuyruklar {'tur4y-r': 0.949} + ek 0.0 (onbellek uretimi vb.); tavan 8.0
+butce,h08b-geometrik-ra-224,H08b,kural,kapi_H08b_tam,2.599222,,0,C + 1.65 + 0.8*u = 2.60 (u=0: []) -> BASLAR
+butce,h08b-geometrik-ra-224,H08b,kural,kapi_H08b_UZAT,2.149222,,0,C + 1.2 = 2.15 -> tur 4'te (baska TUT var=False)
+butce,baseline-onbellek384,ADALET,kural,kapi_B384_s34,1.659222,,0,C + 0.71 = 1.66 -> tur 4c

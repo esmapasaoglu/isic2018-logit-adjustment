@@ -1,0 +1,35 @@
+{
+  "kuyruk": "tur2b",
+  "toplam": 3,
+  "koşulan": 3,
+  "basarili": 3,
+  "basarisiz": 0,
+  "sure_sn": 5887.9,
+  "bitis": "2026-12-02T21:51:38",
+  "kademeli": true,
+  "durduruldu_asama": null,
+  "kapi_raporlari": [],
+  "sonuclar": [
+    {
+      "sira": 0,
+      "varyant": "h06-renk-sog",
+      "seed": "0",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 1,
+      "varyant": "h06-renk-sog",
+      "seed": "1",
+      "asama": 3,
+      "rc": 0
+    },
+    {
+      "sira": 2,
+      "varyant": "h06-renk-sog",
+      "seed": "2",
+      "asama": 3,
+      "rc": 0
+    }
+  ]
+}

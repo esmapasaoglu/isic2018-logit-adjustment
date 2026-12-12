@@ -1,0 +1,14 @@
+{
+  "olculen": [
+    0.0001,
+    5.05e-05
+  ],
+  "beklenen": [
+    0.0001,
+    5.05e-05
+  ],
+  "max_goreli_sapma": 0.0,
+  "tolerans": 0.005,
+  "varyant": "h07-cosine-lr",
+  "durum": "uyumlu"
+}

@@ -1,0 +1,11 @@
+# 2026-12-04T07:36:46 $ python scripts/k5_test_degerlendir.py degerlendir --kaynak 20261203-091024_h09-metadata-fuzyon-384_s0 --split test --run-dir /content/isic34/WS/runs/20261204-073644_h09-metadata-fuzyon-384-test_s0 --kilit-ac K5-TEST-TEK-ACILIS --cihaz cuda --veri-kok /content/isic34/data/isic2018 --workers 2
+[k5-test] TEST 20261203-091024_h09-metadata-fuzyon-384_s0 mod=tam bacc=0.7930 auc=0.9658
+[k5-test] TEST 20261203-091024_h09-metadata-fuzyon-384_s0 mod=hepsi_maskeli bacc=0.7888 auc=0.9615
+[k5-test] TEST 20261203-091024_h09-metadata-fuzyon-384_s0 mod=yas_maskeli bacc=0.7873 auc=0.9619
+[k5-test] TEST 20261203-091024_h09-metadata-fuzyon-384_s0 mod=cinsiyet_maskeli bacc=0.7957 auc=0.9658
+[k5-test] TEST 20261203-091024_h09-metadata-fuzyon-384_s0 mod=konum_maskeli bacc=0.7935 auc=0.9653
+/usr/local/lib/python3.13/dist-packages/sklearn/metrics/_classification.py:2524: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/usr/local/lib/python3.13/dist-packages/sklearn/metrics/_classification.py:2524: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[k5-test] BITTI 20261203-091024_h09-metadata-fuzyon-384_s0 -> /content/isic34/WS/runs/20261204-073644_h09-metadata-fuzyon-384-test_s0/metrics.json test_bacc=0.7930

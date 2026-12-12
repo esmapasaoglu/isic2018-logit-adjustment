@@ -1,0 +1,102 @@
+{
+  "kuyruk": "tur3",
+  "toplam": 20,
+  "koşulan": 11,
+  "basarili": 11,
+  "basarisiz": 0,
+  "sure_sn": 4755.0,
+  "bitis": "2026-12-02T23:58:13",
+  "kademeli": true,
+  "durduruldu_asama": 2,
+  "kapi_raporlari": [
+    {
+      "asama": 1,
+      "rc": 0,
+      "rapor": "/content/isic34/WS/sonuclar/beklenti-tur3-asama1.md"
+    },
+    {
+      "asama": 2,
+      "rc": 2,
+      "rapor": "/content/isic34/WS/sonuclar/beklenti-tur3-asama2.md"
+    }
+  ],
+  "sonuclar": [
+    {
+      "sira": 0,
+      "varyant": "h05-abl-a-onbellek384-img224-duman",
+      "seed": "0",
+      "asama": 1,
+      "rc": 0
+    },
+    {
+      "sira": 1,
+      "varyant": "h07-cosine-lr-duman",
+      "seed": "0",
+      "asama": 1,
+      "rc": 0
+    },
+    {
+      "sira": 2,
+      "varyant": "h08-geometrik-ra-duman",
+      "seed": "0",
+      "asama": 1,
+      "rc": 0
+    },
+    {
+      "sira": 3,
+      "varyant": "ebeveyn-h05-onucus",
+      "seed": "0",
+      "asama": 2,
+      "rc": 0
+    },
+    {
+      "sira": 4,
+      "varyant": "ebeveyn-h05-onucus",
+      "seed": "1",
+      "asama": 2,
+      "rc": 0
+    },
+    {
+      "sira": 5,
+      "varyant": "h05-abl-a-onbellek384-img224-onucus",
+      "seed": "0",
+      "asama": 2,
+      "rc": 0
+    },
+    {
+      "sira": 6,
+      "varyant": "h05-abl-a-onbellek384-img224-onucus",
+      "seed": "1",
+      "asama": 2,
+      "rc": 0
+    },
+    {
+      "sira": 7,
+      "varyant": "h07-cosine-lr-onucus",
+      "seed": "0",
+      "asama": 2,
+      "rc": 0
+    },
+    {
+      "sira": 8,
+      "varyant": "h07-cosine-lr-onucus",
+      "seed": "1",
+      "asama": 2,
+      "rc": 0
+    },
+    {
+      "sira": 9,
+      "varyant": "h08-geometrik-ra-onucus",
+      "seed": "0",
+      "asama": 2,
+      "rc": 0
+    },
+    {
+      "sira": 10,
+      "varyant": "h08-geometrik-ra-onucus",
+      "seed": "1",
+      "asama": 2,
+      "rc": 0
+    }
+  ]
+}

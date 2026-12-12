@@ -1,0 +1,39 @@
+# 2026-12-02T18:24:35 $ C:/Users/1esma/.venvs/isic34-rakip/Scripts/python.exe varyantlar/h06-renk-sog/kos.py --veri-kok data/isic2018 --onbellek data/onbellek_256 --splits data/splits --run-dir 'C:\Users\1esma\Downloads\yzmakaleuretimskill1\yzmakaleuretimskill\deney_workspace\3-4-isic2018-dengesizlik\runs\20261202-182434_h06-renk-sog-yerel-duman_s0' --seed 0 --asama 1 --epoch 2 --max-ornek 200 --max-val 150 --cihaz cpu --workers 2 --loss la_tau1 --aug standart_sog
+[h06] Shades of Gray p=6: egitim + degerlendirme hattinin ilk ogesi; degerlendirme yamasi etkin (rakip_kos.degerlendirme_donusumu -> degerlendirme_sog)
+[h06] SoG saglik ISIC_0024307: kanal ort once=[np.float64(216.4), np.float64(124.3), np.float64(130.6)] sonra=[np.float64(165.9), np.float64(159.1), np.float64(157.5)]
+[h06] SoG saglik ISIC_0024311: kanal ort once=[np.float64(228.6), np.float64(137.8), np.float64(143.1)] sonra=[np.float64(181.2), np.float64(169.2), np.float64(165.6)]
+[h06] SoG saglik ISIC_0024324: kanal ort once=[np.float64(166.6), np.float64(142.8), np.float64(162.7)] sonra=[np.float64(159.7), np.float64(157.9), np.float64(155.8)]
+[h06] SoG saglik ISIC_0024338: kanal ort once=[np.float64(183.9), np.float64(146.2), np.float64(147.3)] sonra=[np.float64(161.1), np.float64(159.8), np.float64(158.9)]
+[h06] SoG saglik ISIC_0024348: kanal ort once=[np.float64(200.9), np.float64(113.1), np.float64(103.0)] sonra=[np.float64(148.2), np.float64(143.4), np.float64(140.1)]
+[h06] SoG saglik ISIC_0024353: kanal ort once=[np.float64(226.6), np.float64(138.8), np.float64(139.8)] sonra=[np.float64(177.3), np.float64(169.5), np.float64(167.6)]
+[h06] SoG saglik ISIC_0024354: kanal ort once=[np.float64(238.4), np.float64(156.5), np.float64(165.7)] sonra=[np.float64(192.1), np.float64(189.0), np.float64(188.2)]
+[h06] SoG saglik ISIC_0024360: kanal ort once=[np.float64(180.4), np.float64(146.8), np.float64(156.8)] sonra=[np.float64(163.7), np.float64(162.0), np.float64(159.7)]
+[h06] SoG saglik ozet: kanal-arasi (max-min) ort once=68.2 sonra=7.0 (gri-dunya yonu: sonra < once beklenir)
+[rakip] 2026-12-02T18:24:42 cihaz=cpu / AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD (8 cekirdek) amp=False torch=2.15.0+cpu timm=1.0.31
+[rakip] train 205/8511  val 156/1504  resmi_val 193  sinif(train)={'MEL': 22, 'NV': 134, 'BCC': 10, 'AKIEC': 7, 'BKL': 22, 'DF': 5, 'VASC': 5}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[rakip] egitim donusumu: Compose(
+    ShadesOfGray(p=6)
+    Compose(
+    RandomResizedCropAndInterpolation(size=(224, 224), scale=(0.08, 1.0), ratio=(0.75, 1.3333), interpolation=bicubic)
+    RandomHorizontalFlip(p=0.5)
+    RandomVerticalFlip(p=0.5)
+    ColorJitter(brightness=(0.8, 1.2), contrast=(0.8, 1.2), saturation=(0.8, 1.2), hue=None)
+    MaybeToTensor()
+    Normalize(mean=tensor([0.4850, 0.4560, 0.4060]), std=tensor([0.2290, 0.2240, 0.2250]))
+)
+)
+[rakip] degerlendirme donusumu: Compose(
+    ShadesOfGray(p=6)
+    Compose(
+    Resize(size=(224, 224), interpolation=bicubic, max_size=None, antialias=True)
+    CenterCrop(size=(224, 224))
+    MaybeToTensor()
+    Normalize(mean=tensor([0.4850, 0.4560, 0.4060]), std=tensor([0.2290, 0.2240, 0.2250]))
+)
+)
+[rakip] onbellek: data/onbellek_256 kisa_kenar=256 boyut=[341, 256]
+[h01] kayip: CE(z + 1.0*log pi, y)  pi(train)={'MEL': 0.10732, 'NV': 0.65366, 'BCC': 0.04878, 'AKIEC': 0.03415, 'BKL': 0.10732, 'DF': 0.02439, 'VASC': 0.02439}
+[rakip] epoch 1/2 lr=1.00e-04 train_loss=2.7139 val_bacc=0.1429 val_auc=0.5378 val_acc=0.2564 resmi_val_bacc=0.0695 (84.4s)
+[rakip] epoch 2/2 lr=1.00e-04 train_loss=1.8286 val_bacc=0.1896 val_auc=0.5797 val_acc=0.3846 resmi_val_bacc=0.1605 (59.4s)
+[rakip] BITTI en_iyi_epoch=2 val_bacc=0.1896 val_auc_makro=0.5797 sure=143.8s → C:\Users\1esma\Downloads\yzmakaleuretimskill1\yzmakaleuretimskill\deney_workspace\3-4-isic2018-dengesizlik\runs\20261202-182434_h06-renk-sog-yerel-duman_s0\metrics.json

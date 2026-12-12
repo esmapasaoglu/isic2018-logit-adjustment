@@ -1,0 +1,281 @@
+{
+ "zaman": "2026-12-04T11:23:29",
+ "etiket": "KESIF — sonradan, on-kayitsiz, karar uretmez",
+ "betik": "scripts/makale_posthoc_la.py",
+ "betik_sha256": "bc212f7aa6efcff343abad1fb8e388bf9681a9540a27fa9cd657793750a5ceed",
+ "makale_ortak_sha256": "076b39d6a3554ee782595c36eb133a0ebeb7cf333ca42a12ddab28908a4aae13",
+ "k5_test_analiz_sha256": "1f5cbc0aa2a6d8d4c9b2f68cbeab26b183cf1ed828a9bc16853bf149206517b9",
+ "numpy": "2.5.4",
+ "python": "3.12.10",
+ "ciktilar": [
+  "sonuclar/makale-posthoc-la.csv",
+  "sonuclar/makale-posthoc-la-kosum.csv",
+  "sonuclar/makale-posthoc-la.md"
+ ],
+ "girdiler": {
+  "test": [
+   "runs/20261204-072530_baseline-test_s0/test_pred.csv",
+   "runs/20261204-072559_baseline-test_s1/test_pred.csv",
+   "runs/20261204-072628_baseline-test_s2/test_pred.csv",
+   "runs/20261204-072657_baseline-onbellek384-test_s0/test_pred.csv",
+   "runs/20261204-072730_baseline-onbellek384-test_s1/test_pred.csv",
+   "runs/20261204-072803_baseline-onbellek384-test_s2/test_pred.csv",
+   "runs/20261204-072835_h01-la-kayip-test_s0/test_pred.csv",
+   "runs/20261204-072904_h01-la-kayip-test_s1/test_pred.csv",
+   "runs/20261204-072932_h01-la-kayip-test_s2/test_pred.csv",
+   "runs/20261204-073100_h05-cozunurluk-384-test_s0/test_pred.csv",
+   "runs/20261204-073136_h05-cozunurluk-384-test_s1/test_pred.csv",
+   "runs/20261204-073212_h05-cozunurluk-384-test_s2/test_pred.csv",
+   "runs/20261204-073400_h05-abl-a-onbellek384-img224-test_s0/test_pred.csv",
+   "runs/20261204-073432_h05-abl-a-onbellek384-img224-test_s1/test_pred.csv",
+   "runs/20261204-073504_h05-abl-a-onbellek384-img224-test_s2/test_pred.csv",
+   "runs/20261204-073644_h09-metadata-fuzyon-384-test_s0/test_pred.csv",
+   "runs/20261204-073910_h09-metadata-fuzyon-384-test_s1/test_pred.csv",
+   "runs/20261204-074137_h09-metadata-fuzyon-384-test_s2/test_pred.csv",
+   "runs/20261204-074405_baseline-onbellek384-meta-test_s0/test_pred.csv",
+   "runs/20261204-074609_baseline-onbellek384-meta-test_s1/test_pred.csv",
+   "runs/20261204-074816_baseline-onbellek384-meta-test_s2/test_pred.csv",
+   "runs/20261204-075021_h09-metadata-fuzyon-test_s0/test_pred.csv",
+   "runs/20261204-075225_h09-metadata-fuzyon-test_s1/test_pred.csv",
+   "runs/20261204-075428_h09-metadata-fuzyon-test_s2/test_pred.csv"
+  ],
+  "val": [
+   "runs/20261201-133702_baseline_s0/val_pred.csv",
+   "runs/20261201-135513_baseline_s1/val_pred.csv",
+   "runs/20261201-141326_baseline_s2/val_pred.csv",
+   "runs/20261203-080234_baseline-onbellek384_s0/val_pred.csv",
+   "runs/20261203-082524_baseline-onbellek384_s1/val_pred.csv",
+   "runs/20261203-084813_baseline-onbellek384_s2/val_pred.csv",
+   "runs/20261202-115232_h01-la-kayip_s0/val_pred.csv",
+   "runs/20261202-121201_h01-la-kayip_s1/val_pred.csv",
+   "runs/20261202-123126_h01-la-kayip_s2/val_pred.csv",
+   "runs/20261202-174254_h05-cozunurluk-384_s0/val_pred.csv",
+   "runs/20261202-183059_h05-cozunurluk-384_s1/val_pred.csv",
+   "runs/20261202-191806_h05-cozunurluk-384_s2/val_pred.csv",
+   "runs/20261203-002821_h05-abl-a-onbellek384-img224_s0/val_pred.csv",
+   "runs/20261203-005157_h05-abl-a-onbellek384-img224_s1/val_pred.csv",
+   "runs/20261203-011449_h05-abl-a-onbellek384-img224_s2/val_pred.csv",
+   "runs/20261203-091024_h09-metadata-fuzyon-384_s0/val_pred.csv",
+   "runs/20261203-100713_h09-metadata-fuzyon-384_s1/val_pred.csv",
+   "runs/20261203-123538_h09-metadata-fuzyon-384_s2/val_pred.csv",
+   "runs/20261203-161722_baseline-onbellek384-meta_s0/val_pred.csv",
+   "runs/20261203-164301_baseline-onbellek384-meta_s1/val_pred.csv",
+   "runs/20261203-170707_baseline-onbellek384-meta_s2/val_pred.csv",
+   "runs/20261203-173108_h09-metadata-fuzyon_s0/val_pred.csv",
+   "runs/20261203-175457_h09-metadata-fuzyon_s1/val_pred.csv",
+   "runs/20261204-054724_h09-metadata-fuzyon_s2/val_pred.csv"
+  ]
+ },
+ "tau": 1.0,
+ "taban": 5e-07,
+ "taban_denetim": 1e-09,
+ "sinif_sayilari_train": {
+  "MEL": 945,
+  "NV": 5699,
+  "BCC": 436,
+  "AKIEC": 278,
+  "BKL": 934,
+  "DF": 98,
+  "VASC": 121
+ },
+ "log_pi": {
+  "MEL": -2.1979297959832182,
+  "NV": -0.40106872364196144,
+  "BCC": -2.9714724801279266,
+  "AKIEC": -3.421493609786324,
+  "BKL": -2.2096382852481184,
+  "DF": -4.464147244806389,
+  "VASC": -4.25332417788022
+ },
+ "denetim": {
+  "test": {
+   "max_abs_satir_toplami_eksi_1": 2.9999999999752447e-06,
+   "argmax_p_ne_tahmin": 0,
+   "taban_1e-9_farkli_karar": 0,
+   "kararsiz_ornek": 0,
+   "metadata_modu": {
+    "B384-meta/s0": {
+     "pred": "runs/20261204-074405_baseline-onbellek384-meta-test_s0/test_pred.csv",
+     "bacc_pred": 0.7034135427050915,
+     "maske_modlari": [
+      "tam",
+      "hepsi_maskeli",
+      "yas_maskeli",
+      "cinsiyet_maskeli",
+      "konum_maskeli"
+     ],
+     "metadata": true,
+     "bacc_metrics_tam": 0.7034135427050915,
+     "bacc_metrics_meta_maskeli": 0.7087835288758836,
+     "tam_mod_ok": true
+    },
+    "B384-meta/s1": {
+     "pred": "runs/20261204-074609_baseline-onbellek384-meta-test_s1/test_pred.csv",
+     "bacc_pred": 0.6783179131032602,
+     "maske_modlari": [
+      "tam",
+      "hepsi_maskeli",
+      "yas_maskeli",
+      "cinsiyet_maskeli",
+      "konum_maskeli"
+     ],
+     "metadata": true,
+     "bacc_metrics_tam": 0.6783179131032602,
+     "bacc_metrics_meta_maskeli": 0.6690217223165803,
+     "tam_mod_ok": true
+    },
+    "B384-meta/s2": {
+     "pred": "runs/20261204-074816_baseline-onbellek384-meta-test_s2/test_pred.csv",
+     "bacc_pred": 0.7102551995562144,
+     "maske_modlari": [
+      "tam",
+      "hepsi_maskeli",
+      "yas_maskeli",
+      "cinsiyet_maskeli",
+      "konum_maskeli"
+     ],
+     "metadata": true,
+     "bacc_metrics_tam": 0.7102551995562144,
+     "bacc_metrics_meta_maskeli": 0.6891877225857254,
+     "tam_mod_ok": true
+    },
+    "H09@K/s0": {
+     "pred": "runs/20261204-075021_h09-metadata-fuzyon-test_s0/test_pred.csv",
+     "bacc_pred": 0.7493739004108715,
+     "maske_modlari": [
+      "tam",
+      "hepsi_maskeli",
+      "yas_maskeli",
+      "cinsiyet_maskeli",
+      "konum_maskeli"
+     ],
+     "metadata": true,
+     "bacc_metrics_tam": 0.7493739004108715,
+     "bacc_metrics_meta_maskeli": 0.7428725696900907,
+     "tam_mod_ok": true
+    },
+    "H09@K/s1": {
+     "pred": "runs/20261204-075225_h09-metadata-fuzyon-test_s1/test_pred.csv",
+     "bacc_pred": 0.7667489556349213,
+     "maske_modlari": [
+      "tam",
+      "hepsi_maskeli",
+      "yas_maskeli",
+      "cinsiyet_maskeli",
+      "konum_maskeli"
+     ],
+     "metadata": true,
+     "bacc_metrics_tam": 0.7667489556349213,
+     "bacc_metrics_meta_maskeli": 0.7508363664049694,
+     "tam_mod_ok": true
+    },
+    "H09@K/s2": {
+     "pred": "runs/20261204-075428_h09-metadata-fuzyon-test_s2/test_pred.csv",
+     "bacc_pred": 0.7653123720596565,
+     "maske_modlari": [
+      "tam",
+      "hepsi_maskeli",
+      "yas_maskeli",
+      "cinsiyet_maskeli",
+      "konum_maskeli"
+     ],
+     "metadata": true,
+     "bacc_metrics_tam": 0.7653123720596565,
+     "bacc_metrics_meta_maskeli": 0.7575203156979965,
+     "tam_mod_ok": true
+    }
+   }
+  },
+  "val": {
+   "max_abs_satir_toplami_eksi_1": 2.9999999999752447e-06,
+   "argmax_p_ne_tahmin": 0,
+   "taban_1e-9_farkli_karar": 0,
+   "kararsiz_ornek": 0,
+   "metadata_modu": {
+    "B384-meta/s0": {
+     "pred": "runs/20261203-161722_baseline-onbellek384-meta_s0/val_pred.csv",
+     "bacc_pred": 0.7857304753310472,
+     "bacc_metrics": 0.7857304753310472,
+     "tam_mod_ok": true
+    },
+    "B384-meta/s1": {
+     "pred": "runs/20261203-164301_baseline-onbellek384-meta_s1/val_pred.csv",
+     "bacc_pred": 0.7581067000973732,
+     "bacc_metrics": 0.7581067000973732,
+     "tam_mod_ok": true
+    },
+    "B384-meta/s2": {
+     "pred": "runs/20261203-170707_baseline-onbellek384-meta_s2/val_pred.csv",
+     "bacc_pred": 0.7713286273987493,
+     "bacc_metrics": 0.7713286273987493,
+     "tam_mod_ok": true
+    },
+    "H09@K/s0": {
+     "pred": "runs/20261203-173108_h09-metadata-fuzyon_s0/val_pred.csv",
+     "bacc_pred": 0.8117613878917008,
+     "bacc_metrics": 0.8117613878917008,
+     "tam_mod_ok": true
+    },
+    "H09@K/s1": {
+     "pred": "runs/20261203-175457_h09-metadata-fuzyon_s1/val_pred.csv",
+     "bacc_pred": 0.7925102850875347,
+     "bacc_metrics": 0.7925102850875347,
+     "tam_mod_ok": true
+    },
+    "H09@K/s2": {
+     "pred": "runs/20261204-054724_h09-metadata-fuzyon_s2/val_pred.csv",
+     "bacc_pred": 0.8042054567182909,
+     "bacc_metrics": 0.8042054567182909,
+     "tam_mod_ok": true
+    }
+   }
+  }
+ },
+ "dogrulama_k5": {
+  "P1": {
+   "delta": {
+    "bu": 0.075343,
+    "k5": 0.07534284125130734,
+    "fark": 1.587486926496462e-07
+   },
+   "ga95_alt": {
+    "bu": 0.052683,
+    "k5": 0.052683282643556595,
+    "fark": 2.826435565941865e-07
+   },
+   "ga95_ust": {
+    "bu": 0.098932,
+    "k5": 0.09893237799406052,
+    "fark": 3.779940605103116e-07
+   },
+   "p_boot": {
+    "bu": 0.0002,
+    "k5": 0.00019998000199980003,
+    "fark": 1.9998000199978726e-08
+   }
+  },
+  "I-LA": {
+   "delta": {
+    "bu": 0.049434,
+    "k5": 0.04943406395989632,
+    "fark": 6.395989632368426e-08
+   },
+   "ga95_alt": {
+    "bu": 0.023987,
+    "k5": 0.023986713960766792,
+    "fark": 2.8603923320907887e-07
+   },
+   "ga95_ust": {
+    "bu": 0.075613,
+    "k5": 0.0756128579378128,
+    "fark": 1.420621871944805e-07
+   },
+   "p_boot": {
+    "bu": 0.0002,
+    "k5": 0.00019998000199980003,
+    "fark": 1.9998000199978726e-08
+   }
+  }
+ },
+ "dogrulama_ok": true
+}

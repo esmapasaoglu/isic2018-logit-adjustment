@@ -1,0 +1,41 @@
+{
+  "zaman": "2026-12-01T14:42:56",
+  "makine": "DESKTOP-ILGNVTT",
+  "os": "Windows 11 (AMD64)",
+  "python": "3.12.10",
+  "python_yolu": "C:\\Users\\1esma\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\python.exe",
+  "gpu": {
+    "nvidia_smi": false,
+    "gpular": [],
+    "surucu": null,
+    "cuda_surucu": null
+  },
+  "torch": {
+    "kurulu": false,
+    "hata": "No module named 'torch'"
+  },
+  "kaynak": {
+    "ram_gb": 13.9,
+    "ram_bos_gb": 5.2,
+    "disk_bos_gb": 309.9
+  },
+  "paketler": {
+    "sklearn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1"
+  },
+  "araclar": {
+    "git": true,
+    "uv": false,
+    "conda": false,
+    "pip": true,
+    "ssh": true,
+    "nvcc": false,
+    "docker": false
+  },
+  "karar": {
+    "cikis_kodu": 20,
+    "ozet": "torch KURULU DEĞİL — ortam kurulmadan koşum başlatılamaz"
+  }
+}

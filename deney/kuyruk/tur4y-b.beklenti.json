@@ -1,0 +1,205 @@
+{
+ "_aciklama": "ON-KAYIT (deney-yurutucu, K4b tur 4, 2026-12-03; kosumdan ONCE yazildi). YEDEK MOD (ebeveyn H05 h05-cozunurluk-384; SIRALAMA Tur 4 'Yedek mod'): yalniz H09 kosulur (h09-metadata-fuzyon-384, --img 384, ayri havuz); H10 ve H08b ASKIYA alinir. Kuyruk tur4y-b = kapi (b) (n=5 ort(K - H05) <= -0.5) tur4a'dan SONRA tetiklenirse: H09 icin yeni duman/on-ucus (-384) gerekir (SIRALAMA: +0.4) -> H09-384 duman -> ebeveyn-h05-onucus + H09-384 on-ucus -> H09-384 s0-s2. TEKNIK NOT 1 (referans kolu): beklenti_kontrol.py kosumlari kuyruk adina gore suzer -> on-ucus referansi 'ebeveyn-k-onucus' (K komutu aynen, asama 2, s0,s1; tur3 K on-ucus satiriyla birebir — tur4_birim_kontrol K4) kuyruk ICINDE kosar (H09 karti: tur-4 kuyrugunda ZORUNLU, H09/H10/H08b paylasir). TEKNIK NOT 2 (paylasilan kurallar): 'sure_orani' ve 'ikincil_aralik' varyanta gore SUZULEMEZ -> kartlardaki EN GENIS deger yazildi ve hangi kartin daha dar degeri oldugu her kuralda acikca belirtildi; dar degerler scripts/tur4_ikincil.py ile kart tanimiyla (on-ucus `epoch_sure_ort_sn` orani) mekanik uygulanir. Bu bir gevsetme degil, arac kisiti (tur2/tur3 TEKNIK NOT 2 ile ayni cozum); kurallar kosumdan ONCE yazildi. TEKNIK NOT 3 (kuyruk-disi referans): asama-3 'tavan'/'sure_orani' referansi K (h05-abl-a-onbellek384-img224, tur3-v2 kuyrugu) ya da H05 (tur2) -> beklenti_kontrol.py 'veri yok' UYARISI verir (son asama, kapi degil); tur4_ikincil.py K s0-s2 (20261203-002821/-005157/-011449) + s3,s4 ile eslestirilmis olarak denetler. TEKNIK NOT 4 (kademeli kuyruk riski — tur3 dersi): bir kolun asama-1/2 IHLALI butun kuyrugu durdurur (sonraki asama baslamaz). Bu nedenle kart-disi isler (K s3,s4, B384) icin hazir yedek: kuyruk/tur4a-v2 (yalniz asama 3: K s3,s4 + B384 s0-s2; beklentisi simdiden yazili); karta ozgu dusus icin tur4b-h09 / tur4b-h10. Sans duzeyi 7 sinif BAcc = 0.143. On-ucus yalniz SAGLIK kapisidir; kart siralamasi/budamasi icin kullanilmaz (SIRALAMA Tur 4).",
+ "metrik": "val_bacc",
+ "yon": "max",
+ "asama": {
+  "1": {
+   "aciklama": "DUMAN — H09-384; 1 seed, 2 epoch, 700/350.",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "aralik",
+     "alt": 0.0,
+     "ust": 1.0,
+     "kaynak": "metrik tanimi geregi BAcc in [0,1] (H09/H10/H08b kart taslaklari asama 1; SIRALAMA adalet kolu duman = saglik)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_auc_makro",
+     "alt": 0.0,
+     "ust": 1.0
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "egitim_sure_sn",
+     "alt": 1,
+     "ust": 1800
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "param_sayisi",
+     "alt": 4016515,
+     "ust": 4200000,
+     "_not": "PAYLASILAN (TEKNIK NOT 2): H09 karti param_sayisi [4 016 516, 4 200 000] (beklenen 4 089 987); K/H10/H08b/B384 = 4 016 515 -> kol-bazli tam deger tur4_birim_kontrol.py --kuyruk-log ve H09 kosucusunun kendi korumasi (param <= 4 016 515 -> SystemExit)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "onbellek_kisa_kenar",
+     "alt": 384,
+     "ust": 384,
+     "_not": "tur4'un butun kollari onbellek_384 (kartlar: log 'onbellek kisa_kenar=384'; B384 tanimi geregi)"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 1
+    }
+   ],
+   "_kollar": [
+    "h09-metadata-fuzyon-384-duman"
+   ]
+  },
+  "2": {
+   "aciklama": "ON-UCUS — ebeveyn-h05-onucus s0,s1 (once) + H09-384 s0,s1.",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "farkli_seedler_farkli"
+    },
+    {
+     "tur": "kollar_farkli"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 4
+    },
+    {
+     "tur": "aralik",
+     "varyant": "ebeveyn-h05-onucus",
+     "alt": 0.3,
+     "ust": 0.84,
+     "kaynak": "ayni komut tur3 ebeveyn-h05-onucus / tur2 h05-cozunurluk-384-onucus 0.6976 / 0.6769; k3 asama-2 gerekcesi: 3 epoch alt sinir 0.30 = sans 0.143 + ~0.16; ust = KIRMIZI tavan 0.84 (literatur-cipa §3.3)"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "h09-metadata-fuzyon-384-onucus",
+     "alt": 0.3,
+     "ust": 0.84,
+     "kaynak": "H09 (yedek mod) karti asama 2: k3 asama-2 gerekcesi: 3 epoch alt sinir 0.30 = sans 0.143 + ~0.16; ust = KIRMIZI tavan 0.84 (literatur-cipa §3.3)"
+    },
+    {
+     "tur": "yon_vs",
+     "varyant": "h09-metadata-fuzyon-384-onucus",
+     "referans": "ebeveyn-h05-onucus",
+     "beklenen": "+",
+     "en_az": -0.04,
+     "kaynak": "H09 (yedek mod) karti asama 2: yeni baslatilan dal ilk epoch'larda gurultu ekleyebilir; yalniz saglik kapisi, karar degil"
+    },
+    {
+     "tur": "tavan",
+     "varyant": "h09-metadata-fuzyon-384-onucus",
+     "referans": "ebeveyn-h05-onucus",
+     "en_cok": 0.08,
+     "kaynak": "H09 (yedek mod) karti asama 2: tam-egitim esigi 0.04 (literatur-cipa §5 '> +4') x 2; yalniz kisaltilmis asama"
+    },
+    {
+     "tur": "sure_orani",
+     "referans": "ebeveyn-h05-onucus",
+     "en_cok": 1.5,
+     "kaynak": "H09 karti yedek mod: on-ucus referansi ebeveyn-h05-onucus, sure_orani en_cok 1.5 (bu kuyrukta tek kart kolu -> paylasim yok, kart degeri aynen)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_auc_makro",
+     "alt": 0.7,
+     "ust": 0.995,
+     "_not": "kart taslaklari: makro AUC literaturu 0.95-0.98; 3 epoch icin alt 0.70; 0.995 ustu sizinti supheli"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "egitim_sure_sn",
+     "alt": 1,
+     "ust": 3000,
+     "_not": "H09 karti yedek mod asama 2 ust 3000"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "param_sayisi",
+     "alt": 4016515,
+     "ust": 4200000,
+     "_not": "PAYLASILAN (TEKNIK NOT 2): H09 karti param_sayisi [4 016 516, 4 200 000] (beklenen 4 089 987); K/H10/H08b/B384 = 4 016 515 -> kol-bazli tam deger tur4_birim_kontrol.py --kuyruk-log ve H09 kosucusunun kendi korumasi (param <= 4 016 515 -> SystemExit)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "onbellek_kisa_kenar",
+     "alt": 384,
+     "ust": 384
+    }
+   ]
+  },
+  "3": {
+   "aciklama": "TAM — H09-384 s0-s2 (ebeveyn H05 ile ayni seed kumesi).",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "farkli_seedler_farkli"
+    },
+    {
+     "tur": "kollar_farkli"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 3
+    },
+    {
+     "tur": "aralik",
+     "varyant": "h09-metadata-fuzyon-384",
+     "alt": 0.62,
+     "ust": 0.84,
+     "kaynak": "H09 karti yedek mod asama 3: notlar/literatur-cipa.md §3.3 YESIL alt 0.62, KIRMIZI sizinti tavani 0.84"
+    },
+    {
+     "tur": "tavan",
+     "varyant": "h09-metadata-fuzyon-384",
+     "referans": "h05-cozunurluk-384",
+     "en_cok": 0.04,
+     "kaynak": "H09 (yedek) karti: literatur-cipa §5 '> +4' (TEKNIK NOT 3: referans kuyruk-disi -> tur4_ikincil.py ile)"
+    },
+    {
+     "tur": "sure_orani",
+     "referans": "h05-cozunurluk-384",
+     "en_cok": 1.5,
+     "kaynak": "H09 karti yedek mod asama 3 sure_orani (TEKNIK NOT 3: referans kuyruk-disi -> 'suresi yok' UYARISI beklenir; tur4_ikincil.py egitim_sure_sn orani ile)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_auc_makro",
+     "alt": 0.9,
+     "ust": 0.995,
+     "_not": "kart taslaklari asama 3 (baseline 256 olcum 0.960-0.964, K 0.962-0.965)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "tam_protokol",
+     "alt": 1,
+     "ust": 1
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "egitim_sure_sn",
+     "alt": 60,
+     "ust": 5400,
+     "_not": "H09 karti yedek mod asama 3 ust 5400"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "param_sayisi",
+     "alt": 4016515,
+     "ust": 4200000,
+     "_not": "PAYLASILAN (TEKNIK NOT 2): H09 karti param_sayisi [4 016 516, 4 200 000] (beklenen 4 089 987); K/H10/H08b/B384 = 4 016 515 -> kol-bazli tam deger tur4_birim_kontrol.py --kuyruk-log ve H09 kosucusunun kendi korumasi (param <= 4 016 515 -> SystemExit)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "onbellek_kisa_kenar",
+     "alt": 384,
+     "ust": 384
+    }
+   ]
+  }
+ }
+}

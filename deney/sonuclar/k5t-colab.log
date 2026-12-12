@@ -1,0 +1,629 @@
++ AD=k5t
++ LOG=/content/k5t.log
++ DRV=/content/drive/MyDrive
++ KAY=/content/drive/MyDrive/isic34_k5_test
++ SYNC=/content/drive/MyDrive/isic34_sync_k5t
++ VERI=/content/isic34/data/isic2018
++ OB384=/content/isic34/data/onbellek_384
++ OB256=/content/isic34/data/onbellek_256
++ OUT=/content/isic34/paket_out_k5t
++ WSD=/content/isic34/WS
++ TEST_SHA=296ef2363bbbf398d130494c49637bb2c3ef10aef62097323105657e9072e855
++ PROTOKOL_SHA=6ede2857a2b568181f7d25e60ba236a5c7fb9f7a76c8e239aec27c18a7481a3a
++ R1CSV=sonuclar/k5-val-yeniden-uretim-k5t-gpu.csv
++ SENKRON_PID=30362
++ true
++ senkron
++ export PYTHONIOENCODING=utf-8 HF_HOME=/content/isic34/hf_cache
++ PYTHONIOENCODING=utf-8
++ HF_HOME=/content/isic34/hf_cache
++ '[' -d /content/drive/MyDrive ']'
++ mkdir -p /content/isic34/data /content/isic34/hf_cache
++ mkdir -p /content/drive/MyDrive/isic34_sync_k5t
++ cd /content
+++ date -u +%FT%TZ
++ echo 'K5T_BASLADI 2026-12-04T07:21:11Z'
+K5T_BASLADI 2026-12-04T07:21:11Z
++ nvidia-smi --query-gpu=name,memory.total --format=csv
++ cd /content/isic34/WS
++ cp -ru runs sonuclar kuyruk env /content/drive/MyDrive/isic34_sync_k5t/
+name, memory.total [MiB]
+Tesla T4, 15360 MiB
++ '[' -d /content/drive/MyDrive/isic34_k5_test/runs ']'
++ '[' -d /content/isic34/WS/runs/kuyruklar ']'
+++ python -
++ CANLI=
++ '[' -n '' ']'
++ pgrep -f 'kuyruk.py --kok . kos'
+++ python -
++ VERI_HAZIR=1
++ '[' 1 = 1 ']'
++ echo 'VERI hazir — atlandi'
+VERI hazir — atlandi
+++ ls /content/isic34/data/isic2018/ISIC2018_Task3_Test_Input
+++ grep -ci '\.jpg$'
++ echo TEST_JPEG_SAYISI=1512
+TEST_JPEG_SAYISI=1512
++ '[' -f isic34_ws_paket_k5t.zip ']'
++ unzip -q -o isic34_ws_paket_k5t.zip -d /content
++ '[' -f /content/isic34/WS/data/splits/test.csv ']'
++ python -c 'import timm; assert timm.__version__ == '\''1.0.31'\'''
++ cp -u /content/k5t.log /content/drive/MyDrive/isic34_sync_k5t/
++ date -u +%FT%TZ
++ sleep 180
++ python -c 'import sklearn, scipy'
++ cd /content/isic34/WS
++ pip freeze
++ python scripts/onbellek_olustur.py --veri-kok /content/isic34/data/isic2018 --splits data/splits --cikti /content/isic34/data/onbellek_384 --kisa-kenar 384 --isci 2
+[onbellek] mevcut ve tamam, atlandi: /content/isic34/data/onbellek_384 (10208 goruntu, 512x384)
++ python scripts/onbellek_olustur.py --veri-kok /content/isic34/data/isic2018 --splits data/splits --cikti /content/isic34/data/onbellek_256 --kisa-kenar 256 --isci 2
+[onbellek] mevcut ve tamam, atlandi: /content/isic34/data/onbellek_256 (10208 goruntu, 341x256)
+++ sha256sum /content/drive/MyDrive/isic34_k5_test/k5-protokol.md
+++ cut '-d ' -f1
++ P_SHA=6ede2857a2b568181f7d25e60ba236a5c7fb9f7a76c8e239aec27c18a7481a3a
++ '[' 6ede2857a2b568181f7d25e60ba236a5c7fb9f7a76c8e239aec27c18a7481a3a = 6ede2857a2b568181f7d25e60ba236a5c7fb9f7a76c8e239aec27c18a7481a3a ']'
++ cp /content/drive/MyDrive/isic34_k5_test/k5-protokol.md sonuclar/k5-protokol.md
++ cp /content/drive/MyDrive/isic34_k5_test/k5-test-ckpt-listesi.csv sonuclar/k5-test-ckpt-listesi.csv
++ mkdir -p runs
++ cp -rn /content/drive/MyDrive/isic34_k5_test/runs/20261201-133702_baseline_s0 /content/drive/MyDrive/isic34_k5_test/runs/20261201-135513_baseline_s1 /content/drive/MyDrive/isic34_k5_test/runs/20261201-141326_baseline_s2 /content/drive/MyDrive/isic34_k5_test/runs/20261202-115232_h01-la-kayip_s0 /content/drive/MyDrive/isic34_k5_test/runs/20261202-121201_h01-la-kayip_s1 /content/drive/MyDrive/isic34_k5_test/runs/20261202-123126_h01-la-kayip_s2 /content/drive/MyDrive/isic34_k5_test/runs/20261202-174254_h05-cozunurluk-384_s0 /content/drive/MyDrive/isic34_k5_test/runs/20261202-183059_h05-cozunurluk-384_s1 /content/drive/MyDrive/isic34_k5_test/runs/20261202-191806_h05-cozunurluk-384_s2 /content/drive/MyDrive/isic34_k5_test/runs/20261203-002821_h05-abl-a-onbellek384-img224_s0 /content/drive/MyDrive/isic34_k5_test/runs/20261203-005157_h05-abl-a-onbellek384-img224_s1 /content/drive/MyDrive/isic34_k5_test/runs/20261203-011449_h05-abl-a-onbellek384-img224_s2 /content/drive/MyDrive/isic34_k5_test/runs/20261203-040604_h05-cozunurluk-384_s3 /content/drive/MyDrive/isic34_k5_test/runs/20261203-045435_h05-cozunurluk-384_s4 /content/drive/MyDrive/isic34_k5_test/runs/20261203-054234_h01-la-kayip_s3 /content/drive/MyDrive/isic34_k5_test/runs/20261203-060321_h01-la-kayip_s4 /content/drive/MyDrive/isic34_k5_test/runs/20261203-071607_h05-abl-a-onbellek384-img224_s3 /content/drive/MyDrive/isic34_k5_test/runs/20261203-073933_h05-abl-a-onbellek384-img224_s4 /content/drive/MyDrive/isic34_k5_test/runs/20261203-080234_baseline-onbellek384_s0 /content/drive/MyDrive/isic34_k5_test/runs/20261203-082524_baseline-onbellek384_s1 /content/drive/MyDrive/isic34_k5_test/runs/20261203-084813_baseline-onbellek384_s2 /content/drive/MyDrive/isic34_k5_test/runs/20261203-091024_h09-metadata-fuzyon-384_s0 /content/drive/MyDrive/isic34_k5_test/runs/20261203-100713_h09-metadata-fuzyon-384_s1 /content/drive/MyDrive/isic34_k5_test/runs/20261203-123538_h09-metadata-fuzyon-384_s2 /content/drive/MyDrive/isic34_k5_test/runs/20261203-161722_baseline-onbellek384-meta_s0 /content/drive/MyDrive/isic34_k5_test/runs/20261203-164301_baseline-onbellek384-meta_s1 /content/drive/MyDrive/isic34_k5_test/runs/20261203-170707_baseline-onbellek384-meta_s2 /content/drive/MyDrive/isic34_k5_test/runs/20261203-173108_h09-metadata-fuzyon_s0 /content/drive/MyDrive/isic34_k5_test/runs/20261203-175457_h09-metadata-fuzyon_s1 /content/drive/MyDrive/isic34_k5_test/runs/20261204-054724_h09-metadata-fuzyon_s2 runs/
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
++ ls -d '/content/drive/MyDrive/isic34_sync_k5t/runs/*-test_s*'
++ python -
+R2_ON_DENETIM dosya=286 uyusmaz=0
++ python -
+K5AR_ADAY ['20261204-054724_h09-metadata-fuzyon_s2']
+H09K_S2 20261204-054724_h09-metadata-fuzyon_s2 e4cbbd6d5b50df823a7108f200773535e30b096469e0b926504ef8a90ff9fdd2
++ python scripts/k5_birim_kontrol.py --onbellek-384 /content/isic34/data/onbellek_384 --onbellek-256 /content/isic34/data/onbellek_256
++ BR=0
++ grep -E '^\[(KALDI|ATLANDI)\]|k5-birim\]' sonuclar/k5t-birim-kontrol-colab.txt
+[ATLANDI] K0a degismezlik (tur4 paketi): colab/isic34_ws_paket_tur4.zip yok (Colab)
+[ATLANDI] K1f zaman sirasi H09.md < k5a.beklenti < k5a.jsonl (v2 dahil): zip acilimi (mtime esit) -> yerel kayit gecerli
+[ATLANDI] K2f yerel CPU duman rakip_config B384 yerel dumaniyla karsilastirma: yerel duman kosumu yok (Colab)
+[ATLANDI] K3a-eski baseline256 GPU etiketsiz (SAPMA-1 oncesi) <= 1e-6 [eski olcut, yalniz rapor]: eski olcut sonucu KALIRDI: k5-val-yeniden-uretim-gpu.csv/onbellek: fark -9.9e-04, uyum 1502/1504; k5-val-yeniden-uretim-gpu.csv/jpeg: fark -9.9e-04, uyum 1502/1504
+[ATLANDI] K3a baseline256 R1 (SAPMA-1, belirlenimci GPU): belirlenimci GPU satiri yok — kanit k5t_baslat.sh adim 8 (test acilmadan once); CPU satirlari asagida (rapor)
+[ATLANDI] K3a-eski K GPU etiketsiz (SAPMA-1 oncesi) <= 1e-6 [eski olcut, yalniz rapor]: eski olcut sonucu GECERDI: k5-val-yeniden-uretim-gpu.csv/onbellek: fark +0.0e+00, uyum 1504/1504; k5-val-yeniden-uretim-gpu.csv/jpeg: fark +0.0e+00, uyum 1504/1504
+[ATLANDI] K3a K R1 (SAPMA-1, belirlenimci GPU): belirlenimci GPU satiri yok — kanit k5t_baslat.sh adim 8 (test acilmadan once); CPU satirlari asagida (rapor)
+[ATLANDI] K3a-eski H09-384 GPU etiketsiz (SAPMA-1 oncesi) <= 1e-6 [eski olcut, yalniz rapor]: eski olcut sonucu GECERDI: k5-val-yeniden-uretim-gpu.csv/onbellek: fark +0.0e+00, uyum 1504/1504; k5-val-yeniden-uretim-gpu.csv/jpeg: fark +0.0e+00, uyum 1504/1504
+[ATLANDI] K3a H09-384 R1 (SAPMA-1, belirlenimci GPU): belirlenimci GPU satiri yok — kanit k5t_baslat.sh adim 8 (test acilmadan once); CPU satirlari asagida (rapor)
+[ATLANDI] K3b jpeg yolu (test yolu) = onbellek yolu: ayni cihazda olasilik sha256'si ESIT: cift yok
+[ATLANDI] K3c _isle(JPEG) = onbellek satiri (onbellek_256): onbellek ya da JPEG yok
+[ATLANDI] K3c _isle(JPEG) = onbellek satiri (onbellek_384): onbellek ya da JPEG yok
+[ATLANDI] K4d PROVA test yazma yolu: ckpt ya da val JPEG yok
+[k5-birim] GECTI 21 / KALDI 0 / ATLANDI 13 (toplam 34)
++ '[' 0 -eq 0 ']'
++ rm -f sonuclar/k5-val-yeniden-uretim-k5t-gpu.csv
++ for G in onbellek jpeg
++ python scripts/k5_test_degerlendir.py degerlendir --cihaz cuda --goruntu onbellek --split val --workers 2 --kaynak 20261201-133702_baseline_s0 20261203-002821_h05-abl-a-onbellek384-img224_s0 20261203-091024_h09-metadata-fuzyon-384_s0 --onbellek-256 /content/isic34/data/onbellek_256 --onbellek-384 /content/isic34/data/onbellek_384 --veri-kok /content/isic34/data/isic2018 --cikti sonuclar/k5-val-yeniden-uretim-k5t-gpu.csv
+[k5-test] DOGRULA 20261201-133702_baseline_s0 split=val goruntu=onbellek cihaz=cuda:0 n=1504 bacc=0.691898 kaynak=0.6928905928999008 fark=-9.92e-04 argmax_uyum=1502/1504 p_max_abs_fark=6.09e-03 sure=14.3s -> FARKLI
+[k5-test] DOGRULA 20261203-002821_h05-abl-a-onbellek384-img224_s0 split=val goruntu=onbellek cihaz=cuda:0 n=1504 bacc=0.782027 kaynak=0.7820269207338747 fark=+0.00e+00 argmax_uyum=1504/1504 p_max_abs_fark=5.13e-03 sure=6.6s -> ESIT
+[k5-test] DOGRULA 20261203-091024_h09-metadata-fuzyon-384_s0 split=val goruntu=onbellek cihaz=cuda:0 n=1504 bacc=0.843147 kaynak=0.8431470049405296 fark=+0.00e+00 argmax_uyum=1504/1504 p_max_abs_fark=4.87e-03 sure=13.7s -> ESIT
++ echo R1_onbellek_DEGERLENDIR_RC=1
+R1_onbellek_DEGERLENDIR_RC=1
++ for G in onbellek jpeg
++ python scripts/k5_test_degerlendir.py degerlendir --cihaz cuda --goruntu jpeg --split val --workers 2 --kaynak 20261201-133702_baseline_s0 20261203-002821_h05-abl-a-onbellek384-img224_s0 20261203-091024_h09-metadata-fuzyon-384_s0 --onbellek-256 /content/isic34/data/onbellek_256 --onbellek-384 /content/isic34/data/onbellek_384 --veri-kok /content/isic34/data/isic2018 --cikti sonuclar/k5-val-yeniden-uretim-k5t-gpu.csv
++ true
++ senkron
++ '[' -d /content/drive/MyDrive ']'
++ mkdir -p /content/drive/MyDrive/isic34_sync_k5t
++ cd /content/isic34/WS
++ cp -ru runs sonuclar kuyruk env /content/drive/MyDrive/isic34_sync_k5t/
++ cp -u /content/k5t.log /content/drive/MyDrive/isic34_sync_k5t/
++ date -u +%FT%TZ
++ sleep 180
+[k5-test] DOGRULA 20261201-133702_baseline_s0 split=val goruntu=jpeg cihaz=cuda:0 n=1504 bacc=0.691898 kaynak=0.6928905928999008 fark=-9.92e-04 argmax_uyum=1502/1504 p_max_abs_fark=6.09e-03 sure=29.0s -> FARKLI
+[k5-test] DOGRULA 20261203-002821_h05-abl-a-onbellek384-img224_s0 split=val goruntu=jpeg cihaz=cuda:0 n=1504 bacc=0.782027 kaynak=0.7820269207338747 fark=+0.00e+00 argmax_uyum=1504/1504 p_max_abs_fark=5.13e-03 sure=26.5s -> ESIT
+[k5-test] DOGRULA 20261203-091024_h09-metadata-fuzyon-384_s0 split=val goruntu=jpeg cihaz=cuda:0 n=1504 bacc=0.843147 kaynak=0.8431470049405296 fark=+0.00e+00 argmax_uyum=1504/1504 p_max_abs_fark=4.87e-03 sure=29.4s -> ESIT
++ echo R1_jpeg_DEGERLENDIR_RC=1
+R1_jpeg_DEGERLENDIR_RC=1
++ python scripts/k5_test_degerlendir.py r1 --csv sonuclar/k5-val-yeniden-uretim-k5t-gpu.csv
++ tee sonuclar/k5t-R1.txt
+[R1] baseline256/onbellek: GECTI — farkli 2 (<= 2); kaynak marjlari [0.0, 0.0] (< 0.001); fark -9.9e-04
+[R1] baseline256/jpeg: GECTI — farkli 2 (<= 2); kaynak marjlari [0.0, 0.0] (< 0.001); fark -9.9e-04
+[R1] K/onbellek: GECTI — |fark| 0.0e+00 <= 1e-6
+[R1] K/jpeg: GECTI — |fark| 0.0e+00 <= 1e-6
+[R1] H09-384/onbellek: GECTI — |fark| 0.0e+00 <= 1e-6
+[R1] H09-384/jpeg: GECTI — |fark| 0.0e+00 <= 1e-6
+[R1] SONUC: GECTI — test acilabilir (k5-protokol §3 R1 / SAPMA-1)
++ '[' 0 -eq 0 ']'
++ python scripts/k5_test_degerlendir.py plan --cihaz cuda --veri-kok /content/isic34/data/isic2018 --workers 2 --kuyruk k5t --liste-csv sonuclar/k5t-plan.csv --yaz-sh sonuclar/k5t-komutlar.sh
++ grep -E '^\[plan\]'
+[plan] baseline256 baseline                         s0 birincil 20261201-133702_baseline_s0                             HAZIR 88dd6a8c25d2
+[plan] baseline256 baseline                         s1 birincil 20261201-135513_baseline_s1                             HAZIR e1d37c1ab731
+[plan] baseline256 baseline                         s2 birincil 20261201-141326_baseline_s2                             HAZIR 34f02d065cf0
+[plan] B384       baseline-onbellek384             s0 birincil 20261203-080234_baseline-onbellek384_s0                 HAZIR f0db0f9a4b35
+[plan] B384       baseline-onbellek384             s1 birincil 20261203-082524_baseline-onbellek384_s1                 HAZIR f5365ed91089
+[plan] B384       baseline-onbellek384             s2 birincil 20261203-084813_baseline-onbellek384_s2                 HAZIR e656b693bca2
+[plan] H01        h01-la-kayip                     s0 birincil 20261202-115232_h01-la-kayip_s0                         HAZIR 71bdb81fe4c0
+[plan] H01        h01-la-kayip                     s1 birincil 20261202-121201_h01-la-kayip_s1                         HAZIR 8090e05de378
+[plan] H01        h01-la-kayip                     s2 birincil 20261202-123126_h01-la-kayip_s2                         HAZIR 70e59e91e1fb
+[plan] H01        h01-la-kayip                     s3 ikincil  20261203-054234_h01-la-kayip_s3                         HAZIR 9720838c04a6
+[plan] H01        h01-la-kayip                     s4 ikincil  20261203-060321_h01-la-kayip_s4                         HAZIR b12c134a0b09
+[plan] H05        h05-cozunurluk-384               s0 birincil 20261202-174254_h05-cozunurluk-384_s0                   HAZIR 5eee311da19d
+[plan] H05        h05-cozunurluk-384               s1 birincil 20261202-183059_h05-cozunurluk-384_s1                   HAZIR 75b714096364
+[plan] H05        h05-cozunurluk-384               s2 birincil 20261202-191806_h05-cozunurluk-384_s2                   HAZIR de5f642158c7
+[plan] H05        h05-cozunurluk-384               s3 ikincil  20261203-040604_h05-cozunurluk-384_s3                   HAZIR 0fe498bdf492
+[plan] H05        h05-cozunurluk-384               s4 ikincil  20261203-045435_h05-cozunurluk-384_s4                   HAZIR 8c2d5ada4126
+[plan] K          h05-abl-a-onbellek384-img224     s0 birincil 20261203-002821_h05-abl-a-onbellek384-img224_s0         HAZIR 89cd24046e8e
+[plan] K          h05-abl-a-onbellek384-img224     s1 birincil 20261203-005157_h05-abl-a-onbellek384-img224_s1         HAZIR e2404eda8ba0
+[plan] K          h05-abl-a-onbellek384-img224     s2 birincil 20261203-011449_h05-abl-a-onbellek384-img224_s2         HAZIR 5c8c57e15d5f
+[plan] K          h05-abl-a-onbellek384-img224     s3 ikincil  20261203-071607_h05-abl-a-onbellek384-img224_s3         HAZIR 5f8dc50af0a2
+[plan] K          h05-abl-a-onbellek384-img224     s4 ikincil  20261203-073933_h05-abl-a-onbellek384-img224_s4         HAZIR 320500537934
+[plan] H09-384    h09-metadata-fuzyon-384          s0 birincil 20261203-091024_h09-metadata-fuzyon-384_s0              HAZIR a909334a2c1a
+[plan] H09-384    h09-metadata-fuzyon-384          s1 birincil 20261203-100713_h09-metadata-fuzyon-384_s1              HAZIR 9dae12299124
+[plan] H09-384    h09-metadata-fuzyon-384          s2 birincil 20261203-123538_h09-metadata-fuzyon-384_s2              HAZIR 8e6cfc22b49c
+[plan] B384-meta  baseline-onbellek384-meta        s0 birincil 20261203-161722_baseline-onbellek384-meta_s0            HAZIR f78f3b101742
+[plan] B384-meta  baseline-onbellek384-meta        s1 birincil 20261203-164301_baseline-onbellek384-meta_s1            HAZIR 36c716de4ba9
+[plan] B384-meta  baseline-onbellek384-meta        s2 birincil 20261203-170707_baseline-onbellek384-meta_s2            HAZIR 6a89834fb6c4
+[plan] H09@K      h09-metadata-fuzyon              s0 birincil 20261203-173108_h09-metadata-fuzyon_s0                  HAZIR 55ada6b7e946
+[plan] H09@K      h09-metadata-fuzyon              s1 birincil 20261203-175457_h09-metadata-fuzyon_s1                  HAZIR 866ab108bcf1
+[plan] H09@K      h09-metadata-fuzyon              s2 birincil 20261204-054724_h09-metadata-fuzyon_s2                  HAZIR e4cbbd6d5b50
+[plan] -> /content/isic34/WS/sonuclar/k5t-plan.csv
+[plan] komut dosyasi -> /content/isic34/WS/sonuclar/k5t-komutlar.sh (30 satir)
++ python -
+PLAN birincil 24/24 HAZIR; toplam HAZIR 30/30
++ TSRC=
++ for f in $KAY/kilit/test.csv /content/test.csv
++ '[' -f /content/drive/MyDrive/isic34_k5_test/kilit/test.csv ']'
++ TSRC=/content/drive/MyDrive/isic34_k5_test/kilit/test.csv
++ break
++ '[' -n /content/drive/MyDrive/isic34_k5_test/kilit/test.csv ']'
+++ sha256sum /content/drive/MyDrive/isic34_k5_test/kilit/test.csv
+++ cut '-d ' -f1
++ T_SHA=296ef2363bbbf398d130494c49637bb2c3ef10aef62097323105657e9072e855
++ '[' 296ef2363bbbf398d130494c49637bb2c3ef10aef62097323105657e9072e855 = 296ef2363bbbf398d130494c49637bb2c3ef10aef62097323105657e9072e855 ']'
++ cp /content/drive/MyDrive/isic34_k5_test/kilit/test.csv data/splits/test.csv
++ python -
+<stdin>:3: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+KILIT_KAYDI sonuclar/k5t-kilit-acilis.json
+++ date -u +%FT%TZ
++ echo 'KILIT_ACILDI 2026-12-04T07:25:30Z'
+KILIT_ACILDI 2026-12-04T07:25:30Z
++ python -
+[kosum] torch 2.14.1+cu130 cuda_available=True
+[kosum] başladı run=20261204-072530_baseline-test_s0 pid=31684
+[kosum] bitti run=20261204-072530_baseline-test_s0 rc=0 sure=27.0s  test_bacc=0.684950239048794, test_auc_makro=0.9560151447759403, test_acc=0.8121693121693122, test_f1_makro=0.7114328272224043, test_nll=0.6802719403705683, test_ece=0.08746653207868497
+TEST_KOSUM baseline-test s0 rc=0 basarili=True
+[kosum] torch 2.14.1+cu130 cuda_available=True
+[kosum] başladı run=20261204-072559_baseline-test_s1 pid=31837
+[kosum] bitti run=20261204-072559_baseline-test_s1 rc=0 sure=26.4s  test_bacc=0.6702126644978806, test_auc_makro=0.95813862499932, test_acc=0.8075396825396826, test_f1_makro=0.7043319216901734, test_nll=0.6614927376244893, test_ece=0.09260001975707904
+TEST_KOSUM baseline-test s1 rc=0 basarili=True
+[kosum] torch 2.14.1+cu130 cuda_available=True
+[kosum] başladı run=20261204-072628_baseline-test_s2 pid=31990
+[kosum] bitti run=20261204-072628_baseline-test_s2 rc=0 sure=26.8s  test_bacc=0.6530872891394301, test_auc_makro=0.9476522357049177, test_acc=0.7996031746031746, test_f1_makro=0.6861038958065027, test_nll=0.8313743556590913, test_ece=0.12144719105627808
+TEST_KOSUM baseline-test s2 rc=0 basarili=True
+[kosum] torch 2.14.1+cu130 cuda_available=True
+[kosum] başladı run=20261204-072657_baseline-onbellek384-test_s0 pid=32145
++ true
++ senkron
++ '[' -d /content/drive/MyDrive ']'
++ mkdir -p /content/drive/MyDrive/isic34_sync_k5t
++ cd /content/isic34/WS
++ cp -ru runs sonuclar kuyruk env /content/drive/MyDrive/isic34_sync_k5t/
++ cp -u /content/k5t.log /content/drive/MyDrive/isic34_sync_k5t/
++ date -u +%FT%TZ
++ sleep 180
+[kosum] bitti run=20261204-072657_baseline-onbellek384-test_s0 rc=0 sure=30.8s  test_bacc=0.6466316546555507, test_auc_makro=0.9560524506476266, test_acc=0.8128306878306878, test_f1_makro=0.6864004494825433, test_nll=0.7105142055640815, test_ece=0.10544777606372477
+TEST_KOSUM baseline-onbellek384-test s0 rc=0 basarili=True
+[kosum] torch 2.14.1+cu130 cuda_available=True
+[kosum] başladı run=20261204-072730_baseline-onbellek384-test_s1 pid=32327
+[kosum] bitti run=20261204-072730_baseline-onbellek384-test_s1 rc=0 sure=30.6s  test_bacc=0.657176590600174, test_auc_makro=0.950939862793179, test_acc=0.7916666666666666, test_f1_makro=0.6929041631010485, test_nll=0.689136152421788, test_ece=0.09646657797158079
+TEST_KOSUM baseline-onbellek384-test s1 rc=0 basarili=True
+[kosum] torch 2.14.1+cu130 cuda_available=True
+[kosum] başladı run=20261204-072803_baseline-onbellek384-test_s2 pid=32503
+[kosum] bitti run=20261204-072803_baseline-onbellek384-test_s2 rc=0 sure=29.8s  test_bacc=0.6421441330489788, test_auc_makro=0.9541287626164648, test_acc=0.8022486772486772, test_f1_makro=0.6767613499349492, test_nll=0.6465247170990903, test_ece=0.0886625792614367
+TEST_KOSUM baseline-onbellek384-test s2 rc=0 basarili=True
+[kosum] torch 2.14.1+cu130 cuda_available=True
+[kosum] başladı run=20261204-072835_h01-la-kayip-test_s0 pid=32672
+[kosum] bitti run=20261204-072835_h01-la-kayip-test_s0 rc=0 sure=25.7s  test_bacc=0.7088776561333229, test_auc_makro=0.9491841405164111, test_acc=0.7665343915343915, test_f1_makro=0.6515330507395244, test_nll=0.6936526225805124, test_ece=0.0600626992761458
+TEST_KOSUM h01-la-kayip-test s0 rc=0 basarili=True
+[kosum] torch 2.14.1+cu130 cuda_available=True
+[kosum] başladı run=20261204-072904_h01-la-kayip-test_s1 pid=32817
+[kosum] bitti run=20261204-072904_h01-la-kayip-test_s1 rc=0 sure=26.2s  test_bacc=0.7262266460590151, test_auc_makro=0.962573469608136, test_acc=0.8068783068783069, test_f1_makro=0.7162772729473351, test_nll=0.6377205107623519, test_ece=0.09073442886903807
+TEST_KOSUM h01-la-kayip-test s1 rc=0 basarili=True
+[kosum] torch 2.14.1+cu130 cuda_available=True
+[kosum] başladı run=20261204-072932_h01-la-kayip-test_s2 pid=32974
+[kosum] bitti run=20261204-072932_h01-la-kayip-test_s2 rc=0 sure=26.9s  test_bacc=0.7214480823734558, test_auc_makro=0.9532071695977832, test_acc=0.7718253968253969, test_f1_makro=0.665884523878036, test_nll=0.7548262817539511, test_ece=0.10574062249411355
+TEST_KOSUM h01-la-kayip-test s2 rc=0 basarili=True
+[kosum] torch 2.14.1+cu130 cuda_available=True
+[kosum] başladı run=20261204-073001_h01-la-kayip-test_s3 pid=33125
++ true
++ senkron
++ '[' -d /content/drive/MyDrive ']'
++ mkdir -p /content/drive/MyDrive/isic34_sync_k5t
++ cd /content/isic34/WS
++ cp -ru runs sonuclar kuyruk env /content/drive/MyDrive/isic34_sync_k5t/
++ cp -u /content/k5t.log /content/drive/MyDrive/isic34_sync_k5t/
++ date -u +%FT%TZ
++ sleep 180
+[kosum] bitti run=20261204-073001_h01-la-kayip-test_s3 rc=0 sure=26.8s  test_bacc=0.7143491273567919, test_auc_makro=0.9495557616322604, test_acc=0.7883597883597884, test_f1_makro=0.6803112883320079, test_nll=0.7197209229540821, test_ece=0.08859880146368468
+TEST_KOSUM h01-la-kayip-test s3 rc=0 basarili=True
+[kosum] torch 2.14.1+cu130 cuda_available=True
+[kosum] başladı run=20261204-073030_h01-la-kayip-test_s4 pid=33284
+[kosum] bitti run=20261204-073030_h01-la-kayip-test_s4 rc=0 sure=27.0s  test_bacc=0.73419580503589, test_auc_makro=0.954088239294504, test_acc=0.7685185185185185, test_f1_makro=0.6754905736333379, test_nll=0.8029123448918519, test_ece=0.12576512620838545
+TEST_KOSUM h01-la-kayip-test s4 rc=0 basarili=True
+[kosum] torch 2.14.1+cu130 cuda_available=True
+[kosum] başladı run=20261204-073100_h05-cozunurluk-384-test_s0 pid=33439
+[kosum] bitti run=20261204-073100_h05-cozunurluk-384-test_s0 rc=0 sure=33.9s  test_bacc=0.7471441523789178, test_auc_makro=0.9616829310275128, test_acc=0.8154761904761905, test_f1_makro=0.7240781646989863, test_nll=0.6860856082282035, test_ece=0.10233976285924354
+TEST_KOSUM h05-cozunurluk-384-test s0 rc=0 basarili=True
+[kosum] torch 2.14.1+cu130 cuda_available=True
+[kosum] başladı run=20261204-073136_h05-cozunurluk-384-test_s1 pid=33628
+[kosum] bitti run=20261204-073136_h05-cozunurluk-384-test_s1 rc=0 sure=33.3s  test_bacc=0.7271920510547166, test_auc_makro=0.9591561039063541, test_acc=0.7996031746031746, test_f1_makro=0.6960643747526125, test_nll=0.6728153580674429, test_ece=0.09025525534279129
+TEST_KOSUM h05-cozunurluk-384-test s1 rc=0 basarili=True
+[kosum] torch 2.14.1+cu130 cuda_available=True
+[kosum] başladı run=20261204-073212_h05-cozunurluk-384-test_s2 pid=33810
+[kosum] bitti run=20261204-073212_h05-cozunurluk-384-test_s2 rc=0 sure=33.0s  test_bacc=0.7253055710406405, test_auc_makro=0.9594343783467982, test_acc=0.8082010582010583, test_f1_makro=0.6906295590368963, test_nll=0.6670438904463549, test_ece=0.08830947680250985
+TEST_KOSUM h05-cozunurluk-384-test s2 rc=0 basarili=True
+[kosum] torch 2.14.1+cu130 cuda_available=True
+[kosum] başladı run=20261204-073248_h05-cozunurluk-384-test_s3 pid=33988
+[kosum] bitti run=20261204-073248_h05-cozunurluk-384-test_s3 rc=0 sure=33.7s  test_bacc=0.7376549141566703, test_auc_makro=0.9658960061190959, test_acc=0.8214285714285714, test_f1_makro=0.7108582948128264, test_nll=0.6174095108608485, test_ece=0.09437334178774442
+TEST_KOSUM h05-cozunurluk-384-test s3 rc=0 basarili=True
++ true
++ senkron
++ '[' -d /content/drive/MyDrive ']'
++ mkdir -p /content/drive/MyDrive/isic34_sync_k5t
++ cd /content/isic34/WS
++ cp -ru runs sonuclar kuyruk env /content/drive/MyDrive/isic34_sync_k5t/
++ cp -u /content/k5t.log /content/drive/MyDrive/isic34_sync_k5t/
++ date -u +%FT%TZ
++ sleep 180
+[kosum] torch 2.14.1+cu130 cuda_available=True
+[kosum] başladı run=20261204-073324_h05-cozunurluk-384-test_s4 pid=34181
+[kosum] bitti run=20261204-073324_h05-cozunurluk-384-test_s4 rc=0 sure=33.9s  test_bacc=0.7521485569653917, test_auc_makro=0.9618720404390914, test_acc=0.8121693121693122, test_f1_makro=0.7056425651417714, test_nll=0.6793511636695293, test_ece=0.09014691164096197
+TEST_KOSUM h05-cozunurluk-384-test s4 rc=0 basarili=True
+[kosum] torch 2.14.1+cu130 cuda_available=True
+[kosum] başladı run=20261204-073400_h05-abl-a-onbellek384-img224-test_s0 pid=34366
+[kosum] bitti run=20261204-073400_h05-abl-a-onbellek384-img224-test_s0 rc=0 sure=30.0s  test_bacc=0.7142300036672843, test_auc_makro=0.9497226797399178, test_acc=0.7764550264550265, test_f1_makro=0.6681044470808306, test_nll=0.7368575590363861, test_ece=0.09332527344425526
+TEST_KOSUM h05-abl-a-onbellek384-img224-test s0 rc=0 basarili=True
+[kosum] torch 2.14.1+cu130 cuda_available=True
+[kosum] başladı run=20261204-073432_h05-abl-a-onbellek384-img224-test_s1 pid=34535
+[kosum] bitti run=20261204-073432_h05-abl-a-onbellek384-img224-test_s1 rc=0 sure=29.7s  test_bacc=0.7317129467460562, test_auc_makro=0.9569831271668877, test_acc=0.7876984126984127, test_f1_makro=0.6815792261304584, test_nll=0.7025904580882965, test_ece=0.09476839557841973
+TEST_KOSUM h05-abl-a-onbellek384-img224-test s1 rc=0 basarili=True
+[kosum] torch 2.14.1+cu130 cuda_available=True
+[kosum] başladı run=20261204-073504_h05-abl-a-onbellek384-img224-test_s2 pid=34699
+[kosum] bitti run=20261204-073504_h05-abl-a-onbellek384-img224-test_s2 rc=0 sure=29.8s  test_bacc=0.726037951645285, test_auc_makro=0.9531068321087351, test_acc=0.7718253968253969, test_f1_makro=0.6727224275970994, test_nll=0.7063948416311383, test_ece=0.08355505983271291
+TEST_KOSUM h05-abl-a-onbellek384-img224-test s2 rc=0 basarili=True
+[kosum] torch 2.14.1+cu130 cuda_available=True
+[kosum] başladı run=20261204-073537_h05-abl-a-onbellek384-img224-test_s3 pid=34868
+[kosum] bitti run=20261204-073537_h05-abl-a-onbellek384-img224-test_s3 rc=0 sure=30.2s  test_bacc=0.7340057416871053, test_auc_makro=0.9581704364224358, test_acc=0.791005291005291, test_f1_makro=0.6940929964504372, test_nll=0.7180225520731924, test_ece=0.09779034048397708
+TEST_KOSUM h05-abl-a-onbellek384-img224-test s3 rc=0 basarili=True
+[kosum] torch 2.14.1+cu130 cuda_available=True
+[kosum] başladı run=20261204-073610_h05-abl-a-onbellek384-img224-test_s4 pid=35038
++ true
++ senkron
++ '[' -d /content/drive/MyDrive ']'
++ mkdir -p /content/drive/MyDrive/isic34_sync_k5t
++ cd /content/isic34/WS
++ cp -ru runs sonuclar kuyruk env /content/drive/MyDrive/isic34_sync_k5t/
++ cp -u /content/k5t.log /content/drive/MyDrive/isic34_sync_k5t/
++ date -u +%FT%TZ
++ sleep 180
+[kosum] bitti run=20261204-073610_h05-abl-a-onbellek384-img224-test_s4 rc=0 sure=31.8s  test_bacc=0.7323913377467737, test_auc_makro=0.9613732935575321, test_acc=0.7837301587301587, test_f1_makro=0.6949510758460441, test_nll=0.720123309687488, test_ece=0.11874334437270014
+TEST_KOSUM h05-abl-a-onbellek384-img224-test s4 rc=0 basarili=True
+[kosum] torch 2.14.1+cu130 cuda_available=True
+[kosum] başladı run=20261204-073644_h09-metadata-fuzyon-384-test_s0 pid=35220
+[kosum] bitti run=20261204-073644_h09-metadata-fuzyon-384-test_s0 rc=0 sure=143.7s  test_bacc=0.7929758547645134, test_auc_makro=0.9658096060534056, test_acc=0.8207671957671958, test_f1_makro=0.7343289580657554, test_nll=0.6099776634984533, test_ece=0.08275259812436407
+TEST_KOSUM h09-metadata-fuzyon-384-test s0 rc=0 basarili=True
+[kosum] torch 2.14.1+cu130 cuda_available=True
+[kosum] başladı run=20261204-073910_h09-metadata-fuzyon-384-test_s1 pid=35920
++ true
++ senkron
++ '[' -d /content/drive/MyDrive ']'
++ mkdir -p /content/drive/MyDrive/isic34_sync_k5t
++ cd /content/isic34/WS
++ cp -ru runs sonuclar kuyruk env /content/drive/MyDrive/isic34_sync_k5t/
++ cp -u /content/k5t.log /content/drive/MyDrive/isic34_sync_k5t/
++ date -u +%FT%TZ
++ sleep 180
+[kosum] bitti run=20261204-073910_h09-metadata-fuzyon-384-test_s1 rc=0 sure=144.3s  test_bacc=0.7438684999687707, test_auc_makro=0.9651829295761394, test_acc=0.8207671957671958, test_f1_makro=0.7064482085849357, test_nll=0.6522815992733255, test_ece=0.0872314053060359
+TEST_KOSUM h09-metadata-fuzyon-384-test s1 rc=0 basarili=True
+[kosum] torch 2.14.1+cu130 cuda_available=True
+[kosum] başladı run=20261204-074137_h09-metadata-fuzyon-384-test_s2 pid=36633
++ true
++ senkron
++ '[' -d /content/drive/MyDrive ']'
++ mkdir -p /content/drive/MyDrive/isic34_sync_k5t
++ cd /content/isic34/WS
++ cp -ru runs sonuclar kuyruk env /content/drive/MyDrive/isic34_sync_k5t/
++ cp -u /content/k5t.log /content/drive/MyDrive/isic34_sync_k5t/
++ date -u +%FT%TZ
++ sleep 180
+[kosum] bitti run=20261204-074137_h09-metadata-fuzyon-384-test_s2 rc=0 sure=145.3s  test_bacc=0.7871150664291545, test_auc_makro=0.9669008706528752, test_acc=0.8009259259259259, test_f1_makro=0.704020388948831, test_nll=0.604912965934411, test_ece=0.0569821149110794
+TEST_KOSUM h09-metadata-fuzyon-384-test s2 rc=0 basarili=True
+[kosum] torch 2.14.1+cu130 cuda_available=True
+[kosum] başladı run=20261204-074405_baseline-onbellek384-meta-test_s0 pid=37346
++ true
++ senkron
++ '[' -d /content/drive/MyDrive ']'
++ mkdir -p /content/drive/MyDrive/isic34_sync_k5t
++ cd /content/isic34/WS
++ cp -ru runs sonuclar kuyruk env /content/drive/MyDrive/isic34_sync_k5t/
++ cp -u /content/k5t.log /content/drive/MyDrive/isic34_sync_k5t/
++ date -u +%FT%TZ
++ sleep 180
+[kosum] bitti run=20261204-074405_baseline-onbellek384-meta-test_s0 rc=0 sure=122.0s  test_bacc=0.7034135427050915, test_auc_makro=0.9668282454365478, test_acc=0.8293650793650794, test_f1_makro=0.7277963996759853, test_nll=0.5633064725330675, test_ece=0.07188165481522595
+TEST_KOSUM baseline-onbellek384-meta-test s0 rc=0 basarili=True
+[kosum] torch 2.14.1+cu130 cuda_available=True
+[kosum] başladı run=20261204-074609_baseline-onbellek384-meta-test_s1 pid=37959
+[kosum] bitti run=20261204-074609_baseline-onbellek384-meta-test_s1 rc=0 sure=124.3s  test_bacc=0.6783179131032602, test_auc_makro=0.9565593481175485, test_acc=0.8187830687830688, test_f1_makro=0.7074319644686519, test_nll=0.6481142575497996, test_ece=0.10084493267078881
+TEST_KOSUM baseline-onbellek384-meta-test s1 rc=0 basarili=True
+[kosum] torch 2.14.1+cu130 cuda_available=True
+[kosum] başladı run=20261204-074816_baseline-onbellek384-meta-test_s2 pid=38579
++ true
++ senkron
++ '[' -d /content/drive/MyDrive ']'
++ mkdir -p /content/drive/MyDrive/isic34_sync_k5t
++ cd /content/isic34/WS
++ cp -ru runs sonuclar kuyruk env /content/drive/MyDrive/isic34_sync_k5t/
++ cp -u /content/k5t.log /content/drive/MyDrive/isic34_sync_k5t/
++ date -u +%FT%TZ
++ sleep 180
+[kosum] bitti run=20261204-074816_baseline-onbellek384-meta-test_s2 rc=0 sure=122.8s  test_bacc=0.7102551995562144, test_auc_makro=0.9610213897256418, test_acc=0.828042328042328, test_f1_makro=0.7210891242625419, test_nll=0.6471855111163093, test_ece=0.09095121119861246
+TEST_KOSUM baseline-onbellek384-meta-test s2 rc=0 basarili=True
+[kosum] torch 2.14.1+cu130 cuda_available=True
+[kosum] başladı run=20261204-075021_h09-metadata-fuzyon-test_s0 pid=39190
++ true
++ senkron
++ '[' -d /content/drive/MyDrive ']'
++ mkdir -p /content/drive/MyDrive/isic34_sync_k5t
++ cd /content/isic34/WS
++ cp -ru runs sonuclar kuyruk env /content/drive/MyDrive/isic34_sync_k5t/
++ cp -u /content/k5t.log /content/drive/MyDrive/isic34_sync_k5t/
++ date -u +%FT%TZ
++ sleep 180
+[kosum] bitti run=20261204-075021_h09-metadata-fuzyon-test_s0 rc=0 sure=121.7s  test_bacc=0.7493739004108715, test_auc_makro=0.9549870025864112, test_acc=0.792989417989418, test_f1_makro=0.6957731645048203, test_nll=0.6661424711920073, test_ece=0.09655950048928535
+TEST_KOSUM h09-metadata-fuzyon-test s0 rc=0 basarili=True
+[kosum] torch 2.14.1+cu130 cuda_available=True
+[kosum] başladı run=20261204-075225_h09-metadata-fuzyon-test_s1 pid=39804
+[kosum] bitti run=20261204-075225_h09-metadata-fuzyon-test_s1 rc=0 sure=120.6s  test_bacc=0.7667489556349213, test_auc_makro=0.962626180375238, test_acc=0.7843915343915344, test_f1_makro=0.7066578229587656, test_nll=0.6237627021805731, test_ece=0.04987780254077972
+TEST_KOSUM h09-metadata-fuzyon-test s1 rc=0 basarili=True
+[kosum] torch 2.14.1+cu130 cuda_available=True
+[kosum] başladı run=20261204-075428_h09-metadata-fuzyon-test_s2 pid=40405
++ true
++ senkron
++ '[' -d /content/drive/MyDrive ']'
++ mkdir -p /content/drive/MyDrive/isic34_sync_k5t
++ cd /content/isic34/WS
++ cp -ru runs sonuclar kuyruk env /content/drive/MyDrive/isic34_sync_k5t/
++ cp -u /content/k5t.log /content/drive/MyDrive/isic34_sync_k5t/
++ date -u +%FT%TZ
++ sleep 180
+[kosum] bitti run=20261204-075428_h09-metadata-fuzyon-test_s2 rc=0 sure=121.8s  test_bacc=0.7653123720596565, test_auc_makro=0.9533311269215142, test_acc=0.7552910052910053, test_f1_makro=0.6709663500961109, test_nll=0.7128216202550413, test_ece=0.04802988061592692
+TEST_KOSUM h09-metadata-fuzyon-test s2 rc=0 basarili=True
+TEST_OZET basarili 30/30
++ python ../SK/kosum.py --kok . durum
++ grep -- -test_s
++ head -40
+20261204-072530_baseline-test_s0                 BİTTİ rc=0 metrics=var 27.0s
+20261204-072559_baseline-test_s1                 BİTTİ rc=0 metrics=var 26.4s
+20261204-072628_baseline-test_s2                 BİTTİ rc=0 metrics=var 26.8s
+20261204-072657_baseline-onbellek384-test_s0     BİTTİ rc=0 metrics=var 30.8s
+20261204-072730_baseline-onbellek384-test_s1     BİTTİ rc=0 metrics=var 30.6s
+20261204-072803_baseline-onbellek384-test_s2     BİTTİ rc=0 metrics=var 29.8s
+20261204-072835_h01-la-kayip-test_s0             BİTTİ rc=0 metrics=var 25.7s
+20261204-072904_h01-la-kayip-test_s1             BİTTİ rc=0 metrics=var 26.2s
+20261204-072932_h01-la-kayip-test_s2             BİTTİ rc=0 metrics=var 26.9s
+20261204-073001_h01-la-kayip-test_s3             BİTTİ rc=0 metrics=var 26.8s
+20261204-073030_h01-la-kayip-test_s4             BİTTİ rc=0 metrics=var 27.0s
+20261204-073100_h05-cozunurluk-384-test_s0       BİTTİ rc=0 metrics=var 33.9s
+20261204-073136_h05-cozunurluk-384-test_s1       BİTTİ rc=0 metrics=var 33.3s
+20261204-073212_h05-cozunurluk-384-test_s2       BİTTİ rc=0 metrics=var 33.0s
+20261204-073248_h05-cozunurluk-384-test_s3       BİTTİ rc=0 metrics=var 33.7s
+20261204-073324_h05-cozunurluk-384-test_s4       BİTTİ rc=0 metrics=var 33.9s
+20261204-073400_h05-abl-a-onbellek384-img224-test_s0 BİTTİ rc=0 metrics=var 30.0s
+20261204-073432_h05-abl-a-onbellek384-img224-test_s1 BİTTİ rc=0 metrics=var 29.7s
+20261204-073504_h05-abl-a-onbellek384-img224-test_s2 BİTTİ rc=0 metrics=var 29.8s
+20261204-073537_h05-abl-a-onbellek384-img224-test_s3 BİTTİ rc=0 metrics=var 30.2s
+20261204-073610_h05-abl-a-onbellek384-img224-test_s4 BİTTİ rc=0 metrics=var 31.8s
+20261204-073644_h09-metadata-fuzyon-384-test_s0  BİTTİ rc=0 metrics=var 143.7s
+20261204-073910_h09-metadata-fuzyon-384-test_s1  BİTTİ rc=0 metrics=var 144.3s
+20261204-074137_h09-metadata-fuzyon-384-test_s2  BİTTİ rc=0 metrics=var 145.3s
+20261204-074405_baseline-onbellek384-meta-test_s0 BİTTİ rc=0 metrics=var 122.0s
+20261204-074609_baseline-onbellek384-meta-test_s1 BİTTİ rc=0 metrics=var 124.3s
+20261204-074816_baseline-onbellek384-meta-test_s2 BİTTİ rc=0 metrics=var 122.8s
+20261204-075021_h09-metadata-fuzyon-test_s0      BİTTİ rc=0 metrics=var 121.7s
+20261204-075225_h09-metadata-fuzyon-test_s1      BİTTİ rc=0 metrics=var 120.6s
+20261204-075428_h09-metadata-fuzyon-test_s2      BİTTİ rc=0 metrics=var 121.8s
+++ wc -l
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261201-133702_baseline_s0/metrics.json
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261201-135513_baseline_s1/metrics.json
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261201-141326_baseline_s2/metrics.json
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261202-115232_h01-la-kayip_s0/metrics.json
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261202-121201_h01-la-kayip_s1/metrics.json
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261202-123126_h01-la-kayip_s2/metrics.json
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261202-174254_h05-cozunurluk-384_s0/metrics.json
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261202-183059_h05-cozunurluk-384_s1/metrics.json
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261202-191806_h05-cozunurluk-384_s2/metrics.json
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261203-002821_h05-abl-a-onbellek384-img224_s0/metrics.json
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261203-005157_h05-abl-a-onbellek384-img224_s1/metrics.json
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261203-011449_h05-abl-a-onbellek384-img224_s2/metrics.json
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261203-040604_h05-cozunurluk-384_s3/metrics.json
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261203-045435_h05-cozunurluk-384_s4/metrics.json
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261203-054234_h01-la-kayip_s3/metrics.json
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261203-060321_h01-la-kayip_s4/metrics.json
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261203-071607_h05-abl-a-onbellek384-img224_s3/metrics.json
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261203-073933_h05-abl-a-onbellek384-img224_s4/metrics.json
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261203-080234_baseline-onbellek384_s0/metrics.json
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261203-082524_baseline-onbellek384_s1/metrics.json
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261203-084813_baseline-onbellek384_s2/metrics.json
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261203-091024_h09-metadata-fuzyon-384_s0/metrics.json
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261203-100713_h09-metadata-fuzyon-384_s1/metrics.json
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261203-123538_h09-metadata-fuzyon-384_s2/metrics.json
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261203-161722_baseline-onbellek384-meta_s0/metrics.json
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261203-164301_baseline-onbellek384-meta_s1/metrics.json
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261203-170707_baseline-onbellek384-meta_s2/metrics.json
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261203-173108_h09-metadata-fuzyon_s0/metrics.json
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261203-175457_h09-metadata-fuzyon_s1/metrics.json
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261204-054724_h09-metadata-fuzyon_s2/metrics.json
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261204-072530_baseline-test_s0/metrics.json
+++ echo runs/20261204-072530_baseline-test_s0/metrics.json
+++ grep -q -- -test_s
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261204-072559_baseline-test_s1/metrics.json
+++ echo runs/20261204-072559_baseline-test_s1/metrics.json
+++ grep -q -- -test_s
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261204-072628_baseline-test_s2/metrics.json
+++ echo runs/20261204-072628_baseline-test_s2/metrics.json
+++ grep -q -- -test_s
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261204-072657_baseline-onbellek384-test_s0/metrics.json
+++ echo runs/20261204-072657_baseline-onbellek384-test_s0/metrics.json
+++ grep -q -- -test_s
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261204-072730_baseline-onbellek384-test_s1/metrics.json
+++ echo runs/20261204-072730_baseline-onbellek384-test_s1/metrics.json
+++ grep -q -- -test_s
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261204-072803_baseline-onbellek384-test_s2/metrics.json
+++ echo runs/20261204-072803_baseline-onbellek384-test_s2/metrics.json
+++ grep -q -- -test_s
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261204-072835_h01-la-kayip-test_s0/metrics.json
+++ echo runs/20261204-072835_h01-la-kayip-test_s0/metrics.json
+++ grep -q -- -test_s
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261204-072904_h01-la-kayip-test_s1/metrics.json
+++ echo runs/20261204-072904_h01-la-kayip-test_s1/metrics.json
+++ grep -q -- -test_s
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261204-072932_h01-la-kayip-test_s2/metrics.json
+++ echo runs/20261204-072932_h01-la-kayip-test_s2/metrics.json
+++ grep -q -- -test_s
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261204-073001_h01-la-kayip-test_s3/metrics.json
+++ echo runs/20261204-073001_h01-la-kayip-test_s3/metrics.json
+++ grep -q -- -test_s
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261204-073030_h01-la-kayip-test_s4/metrics.json
+++ echo runs/20261204-073030_h01-la-kayip-test_s4/metrics.json
+++ grep -q -- -test_s
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261204-073100_h05-cozunurluk-384-test_s0/metrics.json
+++ echo runs/20261204-073100_h05-cozunurluk-384-test_s0/metrics.json
+++ grep -q -- -test_s
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261204-073136_h05-cozunurluk-384-test_s1/metrics.json
+++ echo runs/20261204-073136_h05-cozunurluk-384-test_s1/metrics.json
+++ grep -q -- -test_s
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261204-073212_h05-cozunurluk-384-test_s2/metrics.json
+++ echo runs/20261204-073212_h05-cozunurluk-384-test_s2/metrics.json
+++ grep -q -- -test_s
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261204-073248_h05-cozunurluk-384-test_s3/metrics.json
+++ echo runs/20261204-073248_h05-cozunurluk-384-test_s3/metrics.json
+++ grep -q -- -test_s
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261204-073324_h05-cozunurluk-384-test_s4/metrics.json
+++ echo runs/20261204-073324_h05-cozunurluk-384-test_s4/metrics.json
+++ grep -q -- -test_s
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261204-073400_h05-abl-a-onbellek384-img224-test_s0/metrics.json
+++ echo runs/20261204-073400_h05-abl-a-onbellek384-img224-test_s0/metrics.json
+++ grep -q -- -test_s
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261204-073432_h05-abl-a-onbellek384-img224-test_s1/metrics.json
+++ grep -q -- -test_s
+++ echo runs/20261204-073432_h05-abl-a-onbellek384-img224-test_s1/metrics.json
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261204-073504_h05-abl-a-onbellek384-img224-test_s2/metrics.json
+++ echo runs/20261204-073504_h05-abl-a-onbellek384-img224-test_s2/metrics.json
+++ grep -q -- -test_s
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261204-073537_h05-abl-a-onbellek384-img224-test_s3/metrics.json
+++ echo runs/20261204-073537_h05-abl-a-onbellek384-img224-test_s3/metrics.json
+++ grep -q -- -test_s
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261204-073610_h05-abl-a-onbellek384-img224-test_s4/metrics.json
+++ echo runs/20261204-073610_h05-abl-a-onbellek384-img224-test_s4/metrics.json
+++ grep -q -- -test_s
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261204-073644_h09-metadata-fuzyon-384-test_s0/metrics.json
+++ echo runs/20261204-073644_h09-metadata-fuzyon-384-test_s0/metrics.json
+++ grep -q -- -test_s
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261204-073910_h09-metadata-fuzyon-384-test_s1/metrics.json
+++ echo runs/20261204-073910_h09-metadata-fuzyon-384-test_s1/metrics.json
+++ grep -q -- -test_s
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261204-074137_h09-metadata-fuzyon-384-test_s2/metrics.json
+++ echo runs/20261204-074137_h09-metadata-fuzyon-384-test_s2/metrics.json
+++ grep -q -- -test_s
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261204-074405_baseline-onbellek384-meta-test_s0/metrics.json
+++ echo runs/20261204-074405_baseline-onbellek384-meta-test_s0/metrics.json
+++ grep -q -- -test_s
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261204-074609_baseline-onbellek384-meta-test_s1/metrics.json
+++ echo runs/20261204-074609_baseline-onbellek384-meta-test_s1/metrics.json
+++ grep -q -- -test_s
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261204-074816_baseline-onbellek384-meta-test_s2/metrics.json
+++ echo runs/20261204-074816_baseline-onbellek384-meta-test_s2/metrics.json
+++ grep -q -- -test_s
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261204-075021_h09-metadata-fuzyon-test_s0/metrics.json
+++ echo runs/20261204-075021_h09-metadata-fuzyon-test_s0/metrics.json
+++ grep -q -- -test_s
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261204-075225_h09-metadata-fuzyon-test_s1/metrics.json
+++ echo runs/20261204-075225_h09-metadata-fuzyon-test_s1/metrics.json
+++ grep -q -- -test_s
+++ for f in runs/*/metrics.json
+++ grep -q '"test_' runs/20261204-075428_h09-metadata-fuzyon-test_s2/metrics.json
+++ echo runs/20261204-075428_h09-metadata-fuzyon-test_s2/metrics.json
+++ grep -q -- -test_s
++ echo TEST_ANAHTAR_TEST_DISI=0
+TEST_ANAHTAR_TEST_DISI=0
++ python scripts/k5_test_analiz.py --mod test --r1-csv sonuclar/k5-val-yeniden-uretim-k5t-gpu.csv
++ tee sonuclar/k5t-analiz-ozet.txt
+[k5-analiz] TEST P1: GECTI (A-olcutu) Delta +7.53 GA [+5.27, +9.89] Holm alt +4.97 p 0.0002 bayrak -
+[k5-analiz] TEST P2: GECTI (A-olcutu) Delta +6.31 GA [+3.95, +8.77] Holm alt +3.95 p 0.0002 bayrak -
+[k5-analiz] -> /content/isic34/WS/sonuclar/k5-test-{kosum,kol-ozet,karsilastirma}.csv, -analiz.md, -bootstrap.json
++ python scripts/runs_paketle.py --kok . --cikti /content/isic34/paket_out_k5t --sadece-kuyruk k5t
+[runs_paketle] /content/isic34/paket_out_k5t/runs_763384c7c431_20261204-075636.zip (2.38 MiB, 309 dosya)
++ mkdir -p /content/isic34/paket_out_k5t/sonuclar_k5t
++ cp sonuclar/k5-test-analiz.md sonuclar/k5-test-bootstrap.json sonuclar/k5-test-ckpt-listesi.csv sonuclar/k5-test-ckpt-listesi-ek.csv sonuclar/k5-test-karsilastirma.csv sonuclar/k5-test-kol-ozet.csv sonuclar/k5-test-kosum.csv sonuclar/k5t-analiz-ozet.txt sonuclar/k5t-birim-kontrol-colab.txt sonuclar/k5t-kilit-acilis.json sonuclar/k5t-komutlar.sh sonuclar/k5t-plan.csv sonuclar/k5t-R1.txt sonuclar/k5-val-yeniden-uretim-k5t-gpu.csv sonuclar/k5-test-ckpt-listesi-ek.csv /content/isic34/paket_out_k5t/sonuclar_k5t/
++ ls -la /content/isic34/paket_out_k5t
+total 2448
+drwxr-xr-x 3 root root    4096 Dec  4 07:56 .
+drwxr-xr-x 8 root root    4096 Dec  4 07:56 ..
+-rw-r--r-- 1 root root 2490395 Dec  4 07:56 runs_763384c7c431_20261204-075636.zip
+drwxr-xr-x 2 root root    4096 Dec  4 07:56 sonuclar_k5t
++ senkron
++ '[' -d /content/drive/MyDrive ']'
++ mkdir -p /content/drive/MyDrive/isic34_sync_k5t
++ cd /content/isic34/WS
++ cp -ru runs sonuclar kuyruk env /content/drive/MyDrive/isic34_sync_k5t/
++ cp -u /content/k5t.log /content/drive/MyDrive/isic34_sync_k5t/

@@ -1,0 +1,72 @@
+{
+ "_aciklama": "ON-KAYIT (deney-yurutucu, K4b tur 4, 2026-12-03; tur4a ile AYNI anda, kosumdan ONCE yazildi). YEDEK KUYRUK: tur4a asama-1 ya da asama-2 kapisinda durursa (bir kart kolunun ihlali — TEKNIK NOT 4), kart-disi isler (K s3,s4 + B384 s0-s2) bu tek asamali kuyrukla kosar. Satirlar tur4a asama-3 satirlarinin AYNISI; kurallar tur4a.beklenti.json asama 3'ten AYNEN alindi. Esik gevsetilmedi. TEKNIK NOT 1 (referans kolu): beklenti_kontrol.py kosumlari kuyruk adina gore suzer -> on-ucus referansi 'ebeveyn-k-onucus' (K komutu aynen, asama 2, s0,s1; tur3 K on-ucus satiriyla birebir — tur4_birim_kontrol K4) kuyruk ICINDE kosar (H09 karti: tur-4 kuyrugunda ZORUNLU, H09/H10/H08b paylasir). TEKNIK NOT 2 (paylasilan kurallar): 'sure_orani' ve 'ikincil_aralik' varyanta gore SUZULEMEZ -> kartlardaki EN GENIS deger yazildi ve hangi kartin daha dar degeri oldugu her kuralda acikca belirtildi; dar degerler scripts/tur4_ikincil.py ile kart tanimiyla (on-ucus `epoch_sure_ort_sn` orani) mekanik uygulanir. Bu bir gevsetme degil, arac kisiti (tur2/tur3 TEKNIK NOT 2 ile ayni cozum); kurallar kosumdan ONCE yazildi. TEKNIK NOT 3 (kuyruk-disi referans): asama-3 'tavan'/'sure_orani' referansi K (h05-abl-a-onbellek384-img224, tur3-v2 kuyrugu) ya da H05 (tur2) -> beklenti_kontrol.py 'veri yok' UYARISI verir (son asama, kapi degil); tur4_ikincil.py K s0-s2 (20261203-002821/-005157/-011449) + s3,s4 ile eslestirilmis olarak denetler. TEKNIK NOT 4 (kademeli kuyruk riski — tur3 dersi): bir kolun asama-1/2 IHLALI butun kuyrugu durdurur (sonraki asama baslamaz). Bu nedenle kart-disi isler (K s3,s4, B384) icin hazir yedek: kuyruk/tur4a-v2 (yalniz asama 3: K s3,s4 + B384 s0-s2; beklentisi simdiden yazili); karta ozgu dusus icin tur4b-h09 / tur4b-h10. Sans duzeyi 7 sinif BAcc = 0.143. On-ucus yalniz SAGLIK kapisidir; kart siralamasi/budamasi icin kullanilmaz (SIRALAMA Tur 4).",
+ "metrik": "val_bacc",
+ "yon": "max",
+ "asama": {
+  "3": {
+   "aciklama": "TAM — tur4a asama 3 aynen: K s3,s4 -> B384 s0-s2.",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "farkli_seedler_farkli"
+    },
+    {
+     "tur": "kollar_farkli"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 5
+    },
+    {
+     "tur": "aralik",
+     "varyant": "h05-abl-a-onbellek384-img224",
+     "alt": 0.62,
+     "ust": 0.84,
+     "kaynak": "tur3 A(a)=K tam aralik [0.62, 0.84] aynen (SIRALAMA Tur 3 A(a)): notlar/literatur-cipa.md §3.3 YESIL alt 0.62, KIRMIZI sizinti tavani 0.84; K s0-s2 0.7820/0.7683/0.7889"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "baseline-onbellek384",
+     "alt": 0.62,
+     "ust": 0.8,
+     "kaynak": "SIRALAMA Tur 4 adalet kolu saglik: val_bacc in [0.62, 0.80] (cipa YESIL bandi); 0.80-0.84 SARI -> beklenti-ihlali teshisi (ihlal burada SARI'yi da yakalar), > 0.84 KIRMIZI, < 0.62 hata sorusturmasi"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_auc_makro",
+     "alt": 0.9,
+     "ust": 0.995,
+     "_not": "kart taslaklari asama 3 (baseline 256 olcum 0.960-0.964, K 0.962-0.965)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "tam_protokol",
+     "alt": 1,
+     "ust": 1
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "egitim_sure_sn",
+     "alt": 60,
+     "ust": 2700,
+     "_not": "K: tur3 A(a) tam ust 2700; B384: baseline 1081 s x 1.4 = 1513 s"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "param_sayisi",
+     "alt": 4016515,
+     "ust": 4016515,
+     "_not": "H09 yok: butun kollar 4 016 515"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "onbellek_kisa_kenar",
+     "alt": 384,
+     "ust": 384
+    }
+   ]
+  }
+ }
+}

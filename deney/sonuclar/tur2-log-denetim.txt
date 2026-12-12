@@ -1,0 +1,19 @@
+[GECTI] LOG 20261202-153818_h04-randaugment-duman_s0: varyant=h04-randaugment-duman val_bacc=0.26298321561479454 param=4016515 ob=256 egitim_sure_sn=60.9
+[GECTI] LOG 20261202-153931_h05-cozunurluk-384-duman_s0: varyant=h05-cozunurluk-384-duman val_bacc=0.31865269233690297 param=4016515 ob=384 egitim_sure_sn=106.2
+[GECTI] LOG 20261202-154130_h06-renk-sog-duman_s0: varyant=h06-renk-sog-duman val_bacc=0.352937121358174 param=4016515 ob=256 egitim_sure_sn=66.5
+[GECTI] LOG 20261202-154246_ebeveyn-h01-onucus_s0: varyant=ebeveyn-h01-onucus val_bacc=0.6466174379655081 param=4016515 ob=256 egitim_sure_sn=216.5
+[GECTI] LOG 20261202-154634_ebeveyn-h01-onucus_s1: varyant=ebeveyn-h01-onucus val_bacc=0.6651201693341412 param=4016515 ob=256 egitim_sure_sn=213.3
+[GECTI] LOG 20261202-155018_h04-randaugment-onucus_s0: varyant=h04-randaugment-onucus val_bacc=0.6323374032961644 param=4016515 ob=256 egitim_sure_sn=253.4
+[GECTI] LOG 20261202-155443_h04-randaugment-onucus_s1: varyant=h04-randaugment-onucus val_bacc=0.656234059433709 param=4016515 ob=256 egitim_sure_sn=254.7
+[GECTI] LOG 20261202-155908_h05-cozunurluk-384-onucus_s0: varyant=h05-cozunurluk-384-onucus val_bacc=0.6976373969150205 param=4016515 ob=384 egitim_sure_sn=534.0
+[GECTI] LOG 20261202-160821_h05-cozunurluk-384-onucus_s1: varyant=h05-cozunurluk-384-onucus val_bacc=0.676932349673275 param=4016515 ob=384 egitim_sure_sn=526.8
+[GECTI] LOG 20261202-161734_h06-renk-sog-onucus_s0: varyant=h06-renk-sog-onucus val_bacc=0.7075610530724983 param=4016515 ob=256 egitim_sure_sn=350.7
+[GECTI] LOG 20261202-162347_h06-renk-sog-onucus_s1: varyant=h06-renk-sog-onucus val_bacc=0.7048147484644947 param=4016515 ob=256 egitim_sure_sn=332.9
+[GECTI] LOG 20261202-162933_h04-randaugment_s0: varyant=h04-randaugment val_bacc=0.7571304821772007 param=4016515 ob=256 egitim_sure_sn=1450.4
+[GECTI] LOG 20261202-165355_h04-randaugment_s1: varyant=h04-randaugment val_bacc=0.7736480976980359 param=4016515 ob=256 egitim_sure_sn=1464.0
+[GECTI] LOG 20261202-171829_h04-randaugment_s2: varyant=h04-randaugment val_bacc=0.7624036908781621 param=4016515 ob=256 egitim_sure_sn=1454.2
+[GECTI] LOG 20261202-174254_h05-cozunurluk-384_s0: varyant=h05-cozunurluk-384 val_bacc=0.7681883734957847 param=4016515 ob=384 egitim_sure_sn=2863.0
+[GECTI] LOG 20261202-183059_h05-cozunurluk-384_s1: varyant=h05-cozunurluk-384 val_bacc=0.769437256653515 param=4016515 ob=384 egitim_sure_sn=2796.5
+[GECTI] LOG 20261202-191806_h05-cozunurluk-384_s2: varyant=h05-cozunurluk-384 val_bacc=0.7774207910185561 param=4016515 ob=384 egitim_sure_sn=2811.1
+
+[tur2-birim] 17/17 GECTI
