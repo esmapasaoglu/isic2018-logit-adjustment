@@ -1,0 +1,41 @@
+% Hero figür: B384'e göre test BAcc kazancının ayrıştırılması (Giriş, Şekil 1).
+% Kanıt: CMP.P1.{delta,ga_alt,ga_ust}; PH.gain-B384.{delta,ga_alt,ga_ust}; PH.K-B384pLA.{delta,ga_alt,ga_ust}; PH.Kshare_pLA.test
+% Değerler puan (oran x 100). Hata çubukları: %95 sınıf-tabakalı bootstrap GA (asimetrik).
+\providecolor{renkLA}{RGB}{0,84,159}
+\providecolor{renkPLA}{RGB}{214,118,20}
+\providecolor{renkCE}{RGB}{115,115,115}
+\providecolor{renkNotr}{RGB}{30,30,30}
+\pgfplotsset{herobar/.style={
+  xbar, bar shift=0pt, bar width=15pt, draw=none, fill=#1,
+  error bars/.cd, x dir=both, x explicit,
+  error bar style={line width=1.1pt, color=renkNotr}, error mark options={rotate=90, mark size=3.5pt, line width=1.1pt, color=renkNotr}}}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.62\textwidth, height=5.6cm,
+  xmin=-2.6, xmax=13, ymin=0.45, ymax=3.55,
+  ytick={1,2,3},
+  yticklabels={
+    {\textbf{Eğitimli LA'nın ek katkısı}\\K $-$ (B384 + pLA)},
+    {\textbf{Eğitimsiz önsel düzeltmesi}\\(yeniden eğitim yok)\\(B384 + pLA) $-$ B384},
+    {\textbf{Eğitimli logit-ayarlı kayıp}\\K $-$ B384 (P1)}},
+  yticklabel style={font=\small, align=right},
+  xtick={-2,0,2,4,6,8,10,12},
+  xticklabel style={font=\small},
+  xlabel={Test BAcc kazancı (puan) ve \%95 bootstrap GA},
+  xlabel style={font=\small},
+  xmajorgrids=true, grid style={gray!22},
+  axis lines*=left, axis line style={gray!60}, tick style={gray!60},
+  clip=false,
+]
+\addplot[herobar=renkLA] table[x=d, y=y, x error plus=ep, x error minus=em, row sep=\\]
+  {d y ep em\\ 7.534 3 2.359 2.266\\};
+\addplot[herobar=renkPLA] table[x=d, y=y, x error plus=ep, x error minus=em, row sep=\\]
+  {d y ep em\\ 6.993 2 1.977 1.806\\};
+\addplot[herobar=renkCE] table[x=d, y=y, x error plus=ep, x error minus=em, row sep=\\]
+  {d y ep em\\ 0.542 1 1.828 1.863\\};
+\draw[renkNotr, line width=0.9pt] (axis cs:0,0.45) -- (axis cs:0,3.55);
+\node[anchor=west, font=\small, text=renkLA]  at (axis cs:10.15,3) {\textbf{+7.53}};
+\node[anchor=west, font=\small, text=renkPLA, align=left] at (axis cs:9.20,2) {\textbf{+6.99}\\[-1pt]P1 kazancının \textbf{\%92.8}'i};
+\node[anchor=west, font=\small, text=renkCE, align=left]  at (axis cs:2.62,1) {\textbf{+0.54}\\[-1pt]GA sıfırı kapsar};
+\end{axis}
+\end{tikzpicture}

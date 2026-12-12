@@ -1,0 +1,40 @@
+% Veri: figures/data/fig_ladder.dat (figures/scripts/fig_ladder.py)
+% Kanit: K5.*.test_bacc_ort/std, PH.b256pLA.*, PH.B384pLA.*, PH.B384metapLA.*
+% Ortak palet: renkCE (düz CE), renkPLA (eğitimsiz LA), renkLA (eğitimli LA).
+\providecolor{renkLA}{RGB}{0,84,159}
+\providecolor{renkPLA}{RGB}{214,118,20}
+\providecolor{renkCE}{RGB}{115,115,115}
+\pgfplotsset{laddergrp/.style n args={3}{
+  only marks, mark=#2, mark size=2.8pt, color=#1,
+  error bars/.cd, x dir=both, x explicit, error bar style={line width=1.6pt, color=#1},
+  /pgfplots/y filter/.expression={\thisrow{gc}==#3 ? y : nan}}}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.56\textwidth, height=8cm,
+  xlabel={Test BAcc (üç tohum ortalaması $\pm$ 1 SD)},
+  xmin=0.62, xmax=0.80, ymin=0.4, ymax=9.6,
+  ytick={1,2,3,4,5,6,7,8,9},
+  yticklabels={
+    {H09@K (eğitimli LA + metadata)},
+    {B384-meta + pLA},
+    {B384-meta (CE + metadata)},
+    {H01 (eğitimli LA, 256)},
+    {baseline256 + pLA},
+    {baseline256 (CE)},
+    {K (eğitimli LA, 384/224)},
+    {B384 + pLA},
+    {B384 (CE)}},
+  yticklabel style={font=\small, align=right},
+  xticklabel style={font=\small, /pgf/number format/fixed, /pgf/number format/precision=2}, xlabel style={font=\small},
+  xmajorgrids=true, grid style={gray!22},
+  axis line style={gray!60}, tick style={gray!60},
+  extra y ticks={3.5,6.5}, extra y tick labels={},
+  extra y tick style={grid=major, major grid style={gray!55, dashed}, tick style={draw=none}},
+  legend style={at={(0.5,-0.18)}, anchor=north, legend columns=3, font=\small, draw=none, /tikz/every even column/.append style={column sep=14pt}},
+]
+\addplot[laddergrp={renkCE}{square*}{1}] table[x=mean, y=y, x error=std] {figures/data/fig_ladder.dat};
+\addplot[laddergrp={renkPLA}{triangle*}{2}] table[x=mean, y=y, x error=std] {figures/data/fig_ladder.dat};
+\addplot[laddergrp={renkLA}{*}{3}] table[x=mean, y=y, x error=std] {figures/data/fig_ladder.dat};
+\legend{Düz CE, CE + eğitimsiz LA ($\tau{=}1$), Eğitimli LA}
+\end{axis}
+\end{tikzpicture}

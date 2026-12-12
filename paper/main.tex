@@ -1,0 +1,385 @@
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+\else
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage[turkish,shorthands=off]{babel}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{makecell}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage[title]{appendix}
+
+% Ortak figür paleti (tüm figürler): renk = yöntem ailesi
+\definecolor{renkLA}{RGB}{0,84,159}    % eğitimli logit-ayarlı kayıp
+\definecolor{renkPLA}{RGB}{214,118,20} % eğitimsiz (post-hoc) logit ayarı
+\definecolor{renkCE}{RGB}{115,115,115} % düz CE / nötr
+\definecolor{renkNotr}{RGB}{30,30,30}
+
+% ORCID iD logosu (sn-jnl'in \orcid'i eksik Orcidlogo.eps ister; vektörel yeniden tanım)
+\definecolor{orcidyesil}{HTML}{A6CE39}
+\gdef\orcidlogo{\begin{tikzpicture}[baseline=-0.55ex]\fill[orcidyesil] (0,0) circle (0.85ex);\node[text=white, inner sep=0pt, font=\sffamily\bfseries\fontsize{4.6}{4.6}\selectfont] at (0,0) {iD};\end{tikzpicture}}
+\gdef\orcid#1{\,\href{https://orcid.org/#1}{\orcidlogo}}
+
+\raggedbottom
+
+\begin{document}
+
+\title[ISIC 2018'de Kazancın Ayrıştırılması]{ISIC 2018'de Dengeli Doğruluk Kazancının Ayrıştırılması: Eğitim-Zamanı ve Eğitimsiz Logit Ayarının Eşleştirilmiş Karşılaştırması}
+
+\author*[1]{\fnm{Esmanur} \sur{Paşaoğlu}\orcid{0009-0003-4251-3576}}\email{260801005@ostimteknik.edu.tr}
+
+\author[1]{\fnm{İlker} \sur{Yoncacı}\orcid{0009-0005-4263-9632}}\email{ilker.yoncaci@ostimteknik.edu.tr}
+
+\affil*[1]{\orgname{OSTİM Teknik Üniversitesi}, \orgaddress{\street{OSTİM, 100. Yıl Bulvarı No:55/F}, \postcode{06374}, \city{Yenimahalle}, \state{Ankara}, \country{Türkiye}}}
+
+\abstract{Dermoskopik görüntü sınıflandırmasında sınıf dengesizliği, düz çapraz entropiyle eğitilen ağların karar eşiğini çoğunluk sınıfı lehine kaydırır; bildirilen kazançlar ise kayıp, çözünürlük ve metadata etkilerini çoğunlukla ayırmaz. Bu çalışma, ISIC (International Skin Imaging Collaboration) 2018 Task 3'te EfficientNet-B0 rakip protokolüne göre elde edilen kazancın kaynağını ayrıştırır. Rakip, yayımlanmış eğitim ayarlarıyla (beyan edilen uygulama farkları dışında) ve hiperparametre araması yapılmadan koşulmuştur. Buna karşılık yapılandırma (eğitim-zamanı logit-ayarlı kayıp, 384 piksel önbellek, 224 piksel eğitim girdisi), ön-kayıtlı, tek-değişkenli bir hipotez döngüsünün ablasyon kolları arasından, bir iç doğrulama aramasının sonunda ve test açılmadan önce seçilmiştir. Yapılandırma, aynı önbellekli rakiple ve eğitimsiz (post-hoc) logit ayarıyla eşleştirilmiş kollarda, bir kez açılan 1\,512 görüntülük resmî test kümesinde değerlendirilir. Yapılandırma dengeli doğruluğu aynı önbellekli rakibe göre $+7.53$ puan artırır (\%95 bootstrap güven aralığı $[+5.27,\,+9.89]$; üç tohum); rakip protokol uygulamamıza göre fark $+5.46$ puandır ($[+3.13,\,+7.91]$). Ancak eğitimsiz logit ayarı bu kazancın \%92.8'ini yeniden üretir ve yapılandırma bu kolun yalnız $+0.54$ puan üzerinde kalır ($[-1.32,\,+2.37]$); metadata'lı ailede karşılık gelen fark $+0.69$ puandır ($[-1.15,\,+2.52]$). Eğitimsiz kıyaslar ön-kayıtsız keşiftir. Katkı, bildirilen kazancın büyük bölümünün karar eşiği kaymasıyla açıklanabildiğini düşündüren, eğitimsiz bir eşik kontrolü içeren eşleştirilmiş bir karşılaştırmadır. Sonuçlar klinik bir iddia taşımaz.}
+
+\keywords{Dermoskopik görüntü sınıflandırma, Sınıf dengesizliği, Logit ayarı, Dengeli doğruluk, ISIC 2018, Ön-kayıtlı değerlendirme}
+
+
+\maketitle
+
+\section{Giriş}\label{sec:giris}
+
+Pigmentli deri lezyonlarının dermoskopik görüntülerden sınıflandırılması, ISIC (International Skin Imaging Collaboration) 2018 Task 3 ile ortak bir ölçüt kazanmıştır: HAM10000 tabanlı yedi sınıflı görev, 1\,512 görüntülük resmî test kümesi ve dengeli doğruluk (balanced accuracy, BAcc) metriği \cite{codella_2019_isic2018,tschandl_2018_ham10000}. Bu ortak ölçüt yöntemlerin kıyaslanmasını mümkün kılar, ancak kıyasın geçerliliği protokol ayrıntılarına bağlıdır; ISIC veri setlerinde kullanım ve protokol tutarsızlıkları belgelenmiştir \cite{cassidy_2022_isicanalysis}. Bu çalışma algoritmik bir ölçüm çalışmasıdır, klinik bir iddia taşımaz.
+
+Görevin belirleyici özelliği sınıf dengesizliğidir. Çoğunluk sınıfı melanositik nevüs (NV), eğitim kümesinin çoğunu oluşturur; dermatofibrom (DF) ve vasküler lezyon (VASC) gibi azınlık sınıflarının örnek sayısı çok azdır. Düz çapraz entropi (cross-entropy, CE) ile eğitilen bir ağ, eğitim dağılımındaki sınıf olasılıklarını öğrenir ve karar sınırını çoğunluk sınıfı lehine kaydırır. Aşağıda rakip protokol olarak kullandığımız EfficientNet-B0 kurulumunda NV duyarlılığı 0.927, DF duyarlılığı 0.500'dür. BAcc sınıf duyarlılıklarının ortalaması olduğundan bu kayma doğrudan metriğe yansır: dengeli hatayı en aza indiren kural, sonsal olasılığı sınıf önseline bölen kuraldır \cite{menon_2021_logitadjust}.
+
+Literatür bu kaymayı farklı noktalardan ele alır: yeniden örnekleme, yeniden ağırlıklandırma ve karar-sonrası düzeltme \cite{zhang_2023_longtailsurvey}. Dermoskopide ters-frekans ağırlığı BAcc'ı artırır \cite{gessert_2018_isic2018}; odak kaybının kazancı sınırlı kalmıştır \cite{gessert_2020_effnetmeta}. Logit ayarı (logit adjustment, LA) \cite{menon_2021_logitadjust}, aynı sınıf-önsel ofsetini eğitim sırasında kayba (eğitim-zamanı LA) ya da eğitilmiş ağın çıktısına (eğitimsiz, post-hoc LA; pLA) uygular. Sınıflayıcı çıktısının önsel düzeltmesi daha eski bir fikirdir \cite{saerens_2002_priors,elkan_2001_costsensitive}. ISIC 2018 sonuçları ise aynı koşulda üretilmemiştir: yarışmanın ilk sıraları ensemble ve dış veri kullanır \cite{codella_2019_isic2018}; tek modelli çalışmalar farklı kayıp, çözünürlük ve değerlendirme düzenleri kullanır \cite{gessert_2018_isic2018,karabiyik_2026_scefficientnet}. Bu yüzden bir kazancın kayıptan, girdi çözünürlüğünden, metadata'dan ya da basit bir eşik kaymasından geldiği çoğu raporda ayrışmaz. Aramamızda ISIC 2018'de eğitim-zamanı ve eğitimsiz LA'yı eşleştirilmiş kollar ve birden çok tohumla doğrudan karşılaştıran bir çalışma bulunamadı; aramanın kapsamlı olduğu iddia edilmez.
+
+Bu makale, Karabiyik ve ark.'nın \cite{karabiyik_2026_scefficientnet} düz CE'li EfficientNet-B0 protokolünü rakip alır ve onu tek-değişkenli, ön-kayıtlı bir manipülasyon döngüsüyle iyileştirmeye çalışır. Test öncesinde seçilen yapılandırma (K), LA kaybı, 384 piksel kısa-kenarlı önbellek kaynağı ve 224 piksel eğitim girdisinden oluşur; K, döngünün hipotez zincirinin ucu değil, iç doğrulama BAcc'ı ve süre gerekçesiyle seçilen bir ablasyondur (Bölüm~\ref{sec:yontem}) ve bir yöntem önerisi değildir. K'yi aynı önbellekle eğitilmiş rakibe (B384) göre, metadata kullanan hâlini (H09@K) metadata'lı rakibe (B384-meta) göre ölçeriz. K'nin kazancını ayrıca B384'e eğitimsiz pLA uygulanarak elde edilen sonuçla karşılaştırırız. Amaç, kazancın ne kadarının kayba, ne kadarının karar eşiğinin kaymasına ait olduğunu göstermektir. Şekil~\ref{fig:hero} ana bulguyu özetler: eğitimli LA'nın kazancının neredeyse tamamı, aynı ofsetin yeniden eğitim olmadan uygulanmasıyla da elde edilir.
+
+\begin{figure}[!htbp]
+\centering
+\input{figures/fig_hero}
+\caption{Ana bulgu: B384'e göre test BAcc kazancının ayrıştırılması (resmî test, 1\,512 görüntü; üç tohum; \%95 sınıf-tabakalı bootstrap GA). Eğitimli LA'nın kazancının \%92.8'i, aynı ofsetin yeniden eğitim olmadan uygulanmasıyla (pLA) da elde edilir; iki kolun farkının GA'sı sıfırı kapsar. pLA kıyasları ön-kayıtsız keşiftir.}\label{fig:hero}
+\end{figure}
+
+Bu çalışmanın başlıca katkıları şunlardır:
+\begin{itemize}
+  \item \textbf{Kazancın kaynağını eşleştirilmiş kollarla ayrıştırıyoruz.} K, B384'e göre test BAcc'ını $+7.53$ puan artırır ($[+5.27,\,+9.89]$, Holm $m=2$; rakip protokol uygulamamıza göre $+5.46$). Ancak yeniden eğitim gerektirmeyen pLA bu kazancın \%92.8'ini üretir ve K, B384+pLA'nın yalnız $+0.54$ puan ($[-1.32,\,+2.37]$) üzerinde kalır. Test tarafındaki bu kıyas ön-kayıtsızdır; iç doğrulamadaki ön-kayıtlı benzer ölçüt de eğitim-zamanı katkıyı desteklememişti.
+  \item \textbf{Metadata katkısını sınıyoruz.} Yaş, cinsiyet ve konum kullanan H09@K, B384-meta'ya göre $+6.31$ puan ($[+3.95,\,+8.77]$) kazanır. Test anında tüm metadata maskelendiğinde H09@K'nin K'ye göre kazancının \%72.4'ü korunduğundan metadata bilgisinin etkisi dal-eğitimi etkisinden ayrışmaz.
+  \item \textbf{Tekrar üretilebilir bir değerlendirme protokolü sunuyoruz.} Ön-kayıtlı hipotez döngüsünü, tek açılışlı test kilidini (30 test koşumu) ve sınıf-tabakalı bootstrap güven aralığını ($B=10\,000$) tek protokolde birleştiriyor; elenen ve askıya alınan hipotez kartlarını da raporluyoruz.
+\end{itemize}
+
+Bu makalenin geri kalanı şu şekilde düzenlenmiştir: Bölüm~\ref{sec:ilgili} ilgili çalışmaları, Bölüm~\ref{sec:yontem} rakip protokolü, LA kaybını, pLA'yı ve ön-kayıtlı döngüyü anlatır. Bölüm~\ref{sec:kurulum} veri bölmelerini, rakipten sapmaları ve test kilidini, Bölüm~\ref{sec:bulgular} test sonuçlarını, kazancın kaynağı analizini ve başarısız denemeleri sunar. Bölüm~\ref{sec:tartisma} bulguları yorumlar ve sınırlılıkları ele alır; Bölüm~\ref{sec:sonuc} sonuçlarla gelecek çalışmaları verir.
+
+\section{İlgili Çalışmalar}\label{sec:ilgili}
+
+\subsection{ISIC 2018 Task 3 ve raporlama heterojenliği}
+HAM10000 \cite{tschandl_2018_ham10000} üzerine kurulu ISIC 2018 Task 3, yedi sınıflı ve resmî metriği dengeli doğruluk olan bir yarışma görevidir \cite{codella_2019_isic2018}. Bu görevde yayımlanan sonuçlar aynı koşulda üretilmemiştir. Yarışmanın ilk sıraları ensemble ve dış veri kullanır \cite{codella_2019_isic2018}; tek modelli çalışmalar ağırlıklı CE ve çok-kırpma değerlendirmesiyle \cite{gessert_2018_isic2018}, dengesiz küçük veri için tek-model kurgusuyla \cite{yao_2022_singlemodel} ya da kısa rejimli düz CE ile \cite{karabiyik_2026_scefficientnet} raporlanır. Türkçe literatürde de HAM10000'in yedi sınıfı üzerinde VGG-16 ile k-katlı çapraz doğrulama \cite{cevik_2019_vgg16ham} ve kısmi AlexNet aktarımıyla birlikte DCGAN tabanlı veri genişletme \cite{firildak_2020_transfergan} gibi farklı eğitim ve değerlendirme düzenleri kullanılmıştır. ISIC veri setlerinde kullanım, kopya ve protokol tutarsızlıkları ayrıca belgelenmiştir \cite{cassidy_2022_isicanalysis}; algoritma ile okuyucu kıyasları da bağlam sunar \cite{tschandl_2019_humanvsmachine}. Bu çalışma sıralamaya girmeyi hedeflemez. Ensemble, dış veri ve test-zamanı artırma kullanmaz; Karabiyik ve ark.'nın protokolünü yeniden kurup replikasyon kapısından geçirir ve kolları eşleştirir.
+
+\subsection{Sınıf dengesizliği: kayıplar, eşik kayması ve yeniden kalibrasyon}
+Derin uzun-kuyruk öğrenmesi, yeniden örnekleme, yeniden ağırlıklandırma ve karar-sonrası düzeltme olmak üzere müdahale noktalarına göre derlenmiştir \cite{zhang_2023_longtailsurvey}; evrişimli ağlarda dengesizliğin etkisi sistematik biçimde incelenmiştir \cite{buda_2018_imbalancecnn}. Etkin örnek sayısına dayalı sınıf-dengeli kayıp \cite{cui_2019_classbalanced} ve odak kaybı \cite{lin_2017_focal} yeniden ağırlıklandırma ailesindedir; odak kaybı nesne tespiti için önerilmiştir ve dermoskopide kazancının sınırlı kaldığı bildirilmiştir \cite{gessert_2020_effnetmeta}. Dermoskopide ters-frekans ağırlığı ve dengeli yığın örneklemesi dengeli doğruluğu artırır, genel doğruluğu ise düşürür \cite{gessert_2018_isic2018}. HAM10000'de de dengesiz eğitimin dermatofibrom ve vasküler lezyon sınıflarını kaçırdığı, DCGAN görüntülerini klasik veri artırmayla birleştirip yalnız eğitim kümesine ekleyen dengelemenin ise genel doğruluğu az değiştirip makro-F1'i artırdığı bildirilmiştir \cite{ozdemir_2026_dcganimbalance}.
+
+Sınıf önselini logit düzeyinde ele alan yöntemler bu çalışmanın merkezindedir. Logit ayarı \cite{menon_2021_logitadjust}, dengeli hata için Fisher-tutarlı bir kayıp (eğitim-zamanı) ve aynı ofseti eğitilmiş ağa uygulayan eğitimsiz bir kural sunar; yazarlar ikisinin konveks hedefte aynı çözüme gittiğini, konveks olmayan ağlarda ise ayrışabileceğini belirtir. Sınıflayıcı çıktısının yeni sınıf önsellerine eğitimsiz düzeltilmesi daha eskidir \cite{saerens_2002_priors}; temsil ve sınıflayıcının ayrı ele alınması sınıflayıcının yeniden dengelenmesini temsil öğrenmesinden ayırır \cite{kang_2020_decoupling}. Dermoskopide logit ayarı daha çok bir temel çizgi olarak yer almıştır. Aramamızda ISIC 2018 Task 3'te eğitim-zamanı ve eğitimsiz logit ayarını eşleştirilmiş kollar, birden çok tohum ve bootstrap güven aralığı (GA) ile doğrudan ayıran bir çalışma bulunamadı; aramanın kapsamlı olduğu iddia edilmez. Bu çalışma iki biçimi aynı veri, model ve önbellek üzerinde kıyaslar ve kazancın hangi payının eşik kaymasıyla yeniden üretilebildiğini ölçer.
+
+\subsection{Girdi çözünürlüğü ve önbellek}
+EfficientNet, derinlik, genişlik ve çözünürlüğü birlikte ölçekler \cite{tan_2019_efficientnet}. Dermoskopide çok-çözünürlüklü EfficientNet toplulukları kullanılmıştır, ancak model ve çözünürlük birlikte değiştiğinden çözünürlüğün katkısı ayrışmaz \cite{gessert_2020_effnetmeta}; çok-ölçekli füzyonda kırpma, yeniden boyutlandırmadan iyi sonuç vermiştir \cite{mahbod_2020_msmcnn}. Eğitim ve test çözünürlüğü uyumsuzluğu nesnelerin görünür boyutunu değiştirir \cite{touvron_2019_fixres}; tıbbi görüntülemede çözünürlüğün etkisi göreve bağlıdır \cite{sabottke_2020_resolution}. Önbellek kaynağı çözünürlüğü ile eğitim girdisi çözünürlüğünü ayıran tek-değişkenli bir ablasyon HAM10000 için bulunamadı. Burada ikisi ayrı faktör olarak ölçülür; çözünürlük etkisi n=3--5 tohumla belirsiz kalır ve nedensel iddia olarak sunulmaz.
+
+\subsection{Metadata füzyonu}
+Yaş, cinsiyet ve konumu görüntüyle birleştiren çok-modlu sınıflayıcılar dermoskopide yaygındır \cite{yap_2018_multimodal}. EfficientNet gövdesine çok katmanlı algılayıcı (MLP) metadata dalı ekleyen tarif \cite{gessert_2020_effnetmeta} ISIC 2019 yarışmasında kullanılmış; metadata kazancı çapraz doğrulamada küçüktür ve resmî testte görünmemiştir. Dikkat tabanlı füzyon da önerilmiştir \cite{pacheco_2021_metablock}. Bu çalışma Gessert ve ark.'nın tarifini ISIC 2018'e taşır ve kazancı metadata'lı bir rakiple karşılaştırır. Test-anı maskeleme metadata bilgisini dal eğitiminin etkisinden ayıramaz; bu sınır Tartışma'da ele alınır.
+
+\subsection{Deney disiplini ve istatistik}
+Ön-kayıt sosyal bilimlerde yaygınlaşmış bir uygulamadır \cite{nosek_2018_preregistration}; makine öğrenmesinde karşılığı hipotezi ve analiz planını sonuçlardan önce sabitlemektir. Test kümesine uyarlamalı biçimde tekrar bakmak geçerliliği bozar \cite{dwork_2015_reusableholdout}; tıbbi görüntülemede sızıntı, zayıf temel çizgi ve eksik istatistik raporu sık hata kaynaklarıdır \cite{varoquaux_2022_mlmedimaging}. Tekrar üretilebilirlik raporu \cite{pineau_2021_reproducibility}, kıyas varyansının rastgelelik kaynaklarına bağlılığı \cite{bouthillier_2021_variance} ve tohum seçiminin sonucu oynatması \cite{picard_2021_seed} az tohumlu iddiaları sınırlar. HAM10000'de EfficientNet-B0 ve MobileNetV2 ile tekrarlı çapraz doğrulamada doğruluk görece kararlı kalırken makro-F1'in tohum ve kat bileşimine göre dalgalandığı ve bu değişkenliğin çoğunun kat bileşiminden kaynaklandığı bildirilmiştir \cite{dagogluhark_2025_beyondaccuracy}. Bootstrap \cite{efron_1979_bootstrap} ve Holm düzeltmesi \cite{holm_1979_sequential} bu çalışmada GA ve çoklu karşılaştırma için kullanılır. Ön-kayıt, tek-seferlik test kilidi ve Holm düzeltmesinin birlikte uygulandığı bir ISIC raporu bulamadık. Bu çalışma üçünü bir protokolde toplar; protokolün sınırları üç tohum ve GA'nın tohum varyansını yansıtmamasıdır.
+
+\section{Yöntem}\label{sec:yontem}
+
+Bu çalışma yeni bir mimari ya da kayıp önermez. Rakip protokolü yeniden kurar, tek bir kayıp değişikliğini önbellek ve metadata'dan ayırarak ölçer kartları ön-kayıtlı bir döngüyle sınar ve kolları tek açılışlı bir test kilidiyle değerlendirir. İncelenen yapılandırma K'dir; K bir yöntem iddiası taşımaz ve seçim yolu aşağıda anlatılır.
+
+\subsection{Problem ve gösterim}
+Eğitim kümesi $\{(x_i,y_i)\}_{i=1}^{n}$, $y_i\in\{1,\dots,C\}$, $C=7$ sınıflıdır: melanom (MEL), NV, bazal hücreli karsinom (BCC), aktinik keratoz ve intraepitelyal karsinom (AKIEC), benign keratoz benzeri lezyon (BKL), DF ve VASC. $\pi_c=n_c/n$ eğitim kümesindeki sınıf sıklığıdır. Ağ $x$'i $\mathbf z\in\mathbb R^{C}$ logitlerine, $\mathbf p=\mathrm{softmax}(\mathbf z)$ olasılıklarına eşler; karar $\hat y=\arg\max_c z_c$'dir. Başarı ölçütü BAcc'tır \cite{brodersen_2010_balancedaccuracy}, yani sınıf duyarlılıklarının (recall) ortalaması: $\mathrm{BAcc}=\frac{1}{C}\sum_{c=1}^{C}\mathrm{TP}_c/n_c$. BAcc, ISIC 2018'in resmî metriğidir \cite{codella_2019_isic2018} ve çoğunluk sınıfına ağırlık vermez. İkincil metrikler sınıf duyarlılıkları ve makro eğri altı alandır (alıcı işletim karakteristiği eğrisinin altındaki alan, AUC; bire-karşı-hepsi ortalaması). Dengeli hatayı en aza indiren kural $\arg\max_c P(c\mid x)/\pi_c$'dir \cite{menon_2021_logitadjust}. Düz CE $P(c\mid x)$'i eğitim dağılımında öğrendiğinden, çoğunluk sınıfı NV lehine önyargılı bir karar sınırı üretir.
+
+\subsection{Rakip protokol ve tek-fark ilkesi}
+Rakip protokol, Karabiyik ve ark.'nın \cite{karabiyik_2026_scefficientnet} Tablo~4 eğitim düzenidir: ImageNet ön-eğitimli EfficientNet-B0, CE, Adam (sabit öğrenme oranı $10^{-4}$, ağırlık sönümü 0), yığın boyu 32, 20 epoch, $224\times224$ girdi, yatay ve dikey çevirme ve ColorJitter 0.2.
+
+Bizim uygulamamız (baseline256) buna rastgele yeniden boyutlandırılmış kırpma (RRC, ölçek 0.08--1.0), otomatik karma duyarlık (AMP) ile 16 bit kayan nokta (fp16), 256 kısa-kenarlı önbellek ve iç doğrulamada en iyi epoch seçimini ekler (Bölüm~\ref{sec:kurulum}, sapmalar (i)--(v)). Model, EfficientNet-B0'dır (\texttt{efficientnet\_b0.ra\_in1k}, timm 1.0.31) \cite{tan_2019_efficientnet,wightman_2019_timm}; yeni baş 7 sınıflı doğrusal katmandır. Değerlendirmede görüntü $224\times224$'e sıkıştırılır. Rakip koda yama uygulanmadı; sarmalayıcı yalnız veri yolunu, kayıp seçimini ve metrik köprüsünü sağlar.
+
+Kıyaslar tek-fark ilkesiyle kurulur: karşılaştırılan iki kol tek bir faktörde ayrışır. B384, rakip komutun yalnız 384 kısa-kenarlı önbellekle koşulmasıdır; K ile B384 yalnız kayıpta farklıdır. B384-meta, B384'e aşağıdaki metadata dalının eklenmesidir (düz CE); H09@K ile B384-meta yine yalnız kayıpta farklıdır. Böylece kayıp değişikliği önbellek çözünürlüğünden ve metadata'dan ayrılır. Rakip görüntü-tek olduğundan metadata'lı kolun adil referansı B384-meta'dır.
+
+\subsection{Logit-ayarlı kayıp ve eğitimsiz logit ayarı}
+LA kaybı \cite{menon_2021_logitadjust}, logitlere sınıf önselinin logaritmasını ekleyerek CE alır:
+\begin{equation}\label{eq:la}
+\mathcal L_{\mathrm{LA}}(y,\mathbf z)=-\log\frac{\exp\!\big(z_y+\tau\log\pi_y\big)}{\sum_{j=1}^{C}\exp\!\big(z_j+\tau\log\pi_j\big)},\qquad \tau=1,
+\end{equation}
+$\pi$ yalnız eğitim kümesinden hesaplanır; çıkarımda ham $\mathbf z$ kullanılır, kayıp değerlendirmede yer almaz. pLA ise CE ile eğitilmiş ağın kayıtlı olasılıklarına
+\begin{equation}\label{eq:pla}
+\hat y=\arg\max_{c}\big[\log p_c-\tau\log\pi_c\big]
+\end{equation}
+kuralını uygular; yeniden eğitim gerektirmez.
+
+İki biçim aynı hedefe işaret eder. Eşitlik~\eqref{eq:la}'nın popülasyon düzeyindeki en küçükleyicisinde $\mathrm{softmax}(\mathbf z+\log\pi)=P(\cdot\mid x)$ olur, yani $z_c=\log P(c\mid x)-\log\pi_c+g(x)$; $\arg\max_c z_c$ Eşitlik~\eqref{eq:pla}'nın $\tau=1$ kuralıyla çakışır. Eşdeğerlik fonksiyon sınıfı ve en iyileme tam olduğunda geçerlidir. Sonlu örnek, erken durdurma ve konveks olmayan ağda iki biçim farklı çözümlere varabilir; Menon ve ark. da bu ayrımı belirtir \cite{menon_2021_logitadjust}. Sınıf önselinin sınıflayıcı çıktısında eğitimsiz düzeltilmesi daha eski bir fikirdir \cite{saerens_2002_priors}. Bu nedenle pLA, LA kaybının sınır kontrolü olarak ön-kayıtsız keşif kolu biçiminde hesaplanır: B384, B384-meta ve baseline256 için $\tau=1$, ayrıca $\tau\in\{0,0.25,0.5,0.75,1,1.25,1.5,2\}$ ızgarası betimsel olarak taranır. LA kayıplı kola pLA uygulamak önseli iki kez düzeltir; K'ye uygulanan pLA yalnız betimseldir. Kart düzeyinde (iç doğrulama) bu kıyas önceden kaydedilmişti: H01 kartı, eğitim-zamanı katkı iddiasını $\Delta_{\mathrm{LA}}=\mathrm{BAcc}(\mathrm{H01})-\mathrm{BAcc}(\text{baseline256}+\mathrm{pLA})\ge+1.0$ puan ve en az 2/3 pozitif tohum şartına bağladı; ölçülen $\Delta_{\mathrm{LA}}$ $+0.73$ puandır ve şart sağlanmadı. Bu ön-kayıtlı negatif iç doğrulama bilgisi test öncesinde mevcuttu; buna rağmen P1, pLA'sız B384'e karşı kuruldu. Test tarafındaki pLA kıyasları ise ön-kayıtsızdır.
+
+\subsection{Önbellek kaynağı ve eğitim çözünürlüğü}
+Görüntüler bir kez kısa kenarı 256 ya da 384 olacak biçimde yeniden boyutlandırılıp \texttt{uint8} bellek-eşlemeli diziye yazılır (341$\times$256 ve 512$\times$384). Eğitimde RRC kırpması önbellekten alınıp ağ girdisi çözünürlüğüne indirilir. Kaynak çözünürlüğü (256 ya da 384) ile girdi çözünürlüğü (224 ya da 384) bu yüzden ayrı faktörlerdir. K, 384 önbellek kaynağını 224 girdiyle birleştirir; koşum betiği girdi $\ne224$, kayıp $\ne$ LA ya da önbellek kısa kenarı $\ne384$ ise durur. Zincir baseline $\rightarrow$ H01 (LA, 256 önbellek) $\rightarrow$ H05 (LA, 384 girdi) biçimindedir; K, kartların ön-kayıtlı karar zincirinin ucu (H05) değildir; H05 kazancını kaynak ve girdi çözünürlüğüne ayıran bir ablasyondur ve test öncesinde iç doğrulama BAcc'ı ile epoch süresi gerekçesiyle seçilmiştir. K bir hipotez kartı değildir.
+
+\subsection{Metadata dalı}
+H09@K, K'ye hasta metadata'sı (yaş, cinsiyet, konum) ekler; dal Gessert ve ark.'nın \cite{gessert_2020_effnetmeta} EfficientNet ve MLP tarifini izler. H09-384, aynı dalın H05'e eklendiği ikincil keşif koludur. Öznitelik vektörü 18 boyutludur: standartlaştırılmış yaş ve yaş-eksik göstergesi, iki cinsiyet göstergesi, 14 konum bir-sıcak kodu; yaş ortalaması, standart sapması ve konum sözlüğü yalnız eğitim kümesinden alınır. Dal, iki bloklu bir MLP'dir (her blok: doğrusal 256, toplu normalleştirme (BN), doğrultulmuş doğrusal birim (ReLU), dropout 0.4); çıktısı gövdenin 1280 boyutlu özniteliğiyle birleştirilip $\mathrm{Linear}(1280{+}256,7)$ başına verilir. Eğitimde öznitelik grubu başına $p=0.1$ olasılıkla eksik maskesi uygulanır. K'ye göre ek parametre 73\,472'dir. Dal, K ve B384-meta'da aynıdır. Değerlendirmede ek olarak öznitelik gruplarının (yaş, cinsiyet, konum, tümü) maskelendiği modlar çalıştırılır.
+
+Maliyet: LA kaybı örnek başına $O(C)$ ek işlem getirir; önbellek yalnız bellek ve disk boyutunu etkiler; metadata dalı yukarıdaki 73\,472 parametreyi ekler.
+
+\subsection{Ön-kayıtlı tek-değişkenli manipülasyon döngüsü}
+Hipotez kartlarının yapılandırmaları bir döngüyle sınanır; K'nin seçim yolu yukarıda verilmiştir. Ön-kayıt fikri sosyal bilimlerden uyarlanmıştır \cite{nosek_2018_preregistration}; makine öğrenmesine özgü bir standart yoktur. Döngü şöyle işler.
+\begin{enumerate}
+  \item \textbf{Hipotez kartı.} Koşumdan önce yazılır, sonradan değiştirilmez (düzeltme yeni kart olur). Alanlar: ebeveyn varyant ve referans doğrulama BAcc'ı, ebeveynden değişen tek şey, beklenen kazanç aralığı ve kaynağı, ana metrik, bütçe ve karar eşikleri. Ana metrik iç doğrulama BAcc'ıdır ($\Delta_b$); test'e bakılmaz.
+  \item \textbf{Aşamalar.} Duman (tek tohum, 2 epoch, alt küme), kısa ön-uçuş (3 epoch), tam protokol (tohum 0--2, ebeveynle eşleştirilmiş).
+  \item \textbf{Karar kuralı.} $\Delta_b$, ebeveyne göre iç doğrulama BAcc farkıdır; $\Delta_5$ son beş epoch (16--20) ortalamasındaki farktır. Karar etiketleri kartın akıbetini adlandırır. TUT (kartı sürdür): $\Delta_b\ge+1.0$ ve $\Delta_5\ge+1.0$ puan, tohumların en az 2/3'ünde $\Delta_b>0$ ve İNCELE tetiklenmemiş. ÖLDÜR (kartı ele): $\Delta_b\le+0.5$ ya da $\Delta_5\le0$ (sonraki turlarda ayrıca makro AUC çöküşü ya da epoch süresi kapısının aşılması). İNCELE (sızıntı denetimi iste): kartın literatür-çıpalı kazanç tavanı ya da mutlak doğrulama BAcc'ı 0.84 aşılırsa; kartta önceden yazılmış bir sızıntı ve kayıt kontrol listesi uygulanır. UZAT (ek tohum koş): ara bantta tohum 3 ve 4.
+  \item \textbf{Ebeveyn kuralı.} Bir sonraki turun ebeveyni, TUT alan kartların en yüksek $\Delta_b$'lisidir. Kartlar birleştirilmez: ikame niteliğindeki müdahaleler önseli iki kez düzeltir.
+  \item \textbf{Eşikler gevşetilmez.} Bir kural lafzen ya da ruhen ihlal edilirse sapma ve gerekçesi kayda geçer (Bölüm~\ref{sec:bulgular}).
+\end{enumerate}
+
+\subsection{Test kilidi ve karşılaştırma istatistiği}
+Test kümesi döngü boyunca kilitlidir. Kollar ve karşılaştırmalar (iki birincil, kalanı ikincil ya da keşif) kilit açılmadan önce sabitlenir; test anahtarı yalnız test varyantlarında okunur; çıkarım iç doğrulamada seçilmiş dondurulmuş kontrol noktasıyla yapılır; kilit bir kez açılır. Bu, test kümesinin uyarlamalı yeniden kullanımının geçerliliği bozma riskine \cite{dwork_2015_reusableholdout} karşı önlemdir. Kontrol noktası ve test dosyası özetleri (R2, R3), tek model BAcc'ının 0.885'i aşması (R4), test kazancının doğrulama kazancını 4 puandan fazla aşması (R5) ve test anahtarı hijyeni (R6) kırmızı bayrak olarak denetlenir. pLA ve diğer keşif analizleri kayıtlı test olasılıkları üzerinde hesaplanır, ikinci açılış değildir.
+
+Karşılaştırma $V$ (test edilen) ve $R$ (referans) için tohumlara göre eşleştirilmiş farktır:
+\begin{equation}\label{eq:delta}
+\Delta=\frac1S\sum_{s=1}^{S}\Big[\mathrm{BAcc}(V_s)-\mathrm{BAcc}(R_s)\Big],
+\end{equation}
+$S=3$; her tohumun tahmini ayrı değerlendirilir, olasılıklar ortalanmaz. Belirsizlik için test görüntüleri sınıf-tabakalı bootstrap ile $B=10\,000$ kez yeniden örneklenir \cite{efron_1979_bootstrap}; her sınıf içinden yerine koyarak çekilen aynı indis kümeleri tüm koşumlara ve tüm karşılaştırmalara uygulanır (tohum 20261203). GA, $\Delta^{*}$ dağılımının 2.5 ve 97.5 yüzdeliğidir. Birincil karşılaştırmalar P1 (K $-$ B384) ve P2 (H09@K $-$ B384-meta) olarak önceden sabitlenir; farklar puan ($=100\times$ oran) olarak verilir. Holm düzeltmesi \cite{holm_1979_sequential} $m=2$ ile uygulanır: küçük $p$'li olanın $\%97.5$ GA alt sınırı (1.25. yüzdelik) sıfırın üstündeyse reddedilir; ancak o zaman ikincisi $\%95$ GA'sıyla sınanır. Bir karşılaştırma yalnız Holm alt sınırı $>0$, $\Delta\ge+1.0$ puan ve kırmızı bayrağın bulunmaması durumunda geçer. Diğer karşılaştırmalar ikincil (düzeltmesiz) ya da ön-kayıtsız keşiftir, karar üretmez. Bootstrap yalnız test örneklemesini yansıtır; tohum varyansı tohum bazlı farklar ve eşleştirilmiş $t$-testiyle (düzeltmesiz) kısmen raporlanır.
+
+
+\section{Deneysel Kurulum}\label{sec:kurulum}
+
+\subsection{Veri ve bölmeler}
+Değerlendirme, HAM10000 \cite{tschandl_2018_ham10000} tabanlı ISIC 2018 Task 3 üzerindedir \cite{codella_2019_isic2018,isic_2018_challengedata}; sınıflar, metrikler, kollar, eğitimsiz pLA ve karşılaştırma istatistiği Bölüm~\ref{sec:yontem}'de tanımlıdır. Resmî eğitim kümesi (10\,015 görüntü) lezyon kimliğine göre gruplu ve sınıf tabakalı olarak 8\,511 eğitim ve 1\,504 iç doğrulama görüntüsüne bölündü (tohum 42). 193 görüntülük resmî doğrulama kümesi yalnız raporlanır; 1\,512 görüntülük resmî test kümesi kilitli tutuldu. NV oranı eğitimde \%67.0, testte \%60.1; DF oranı \%1.2 ve \%2.9'dur (sınıf destekleri Tablo~\ref{tab:sinif-recall}'de).
+
+\subsection{Kollar ve rakipten sapmalar}
+Rakip protokol, Karabiyik ve ark.'nın \cite{karabiyik_2026_scefficientnet} Tablo~4 eğitim düzenidir; bizim uygulamamız (baseline256) ondan beş noktada ayrılır. (i) Rakibin 5-kat lezyon-gruplu, havuzlanmış kat-dışı (out-of-fold, OOF) değerlendirmesi yerine tek lezyon-gruplu, tabakalı iç doğrulama kullandık; test kilitli olduğundan seçim bir iç doğrulama kümesinde yapılmalıydı. Eğitim kümesi biraz büyür; tek kat nedeniyle DF ve VASC için tohum varyansı daha gürültülüdür. (ii) Rakip son epoch'u kullanır; test anında tek dondurulmuş kontrol noktası gerektiğinden biz iç doğrulama BAcc'ı en yüksek epoch'u seçtik. Seçim raporlanan aynı kümede yapıldığından o BAcc iyimserdir; test BAcc'ı seçime girmez. (iii) Rakip 32 bit kayan nokta (FP32) kullanır; biz T4 grafik işlemcisinde (GPU) hız için AMP fp16 kullandık. FP32 koşumu olmadığından etkisi ölçülmedi, ihmal edilebilir olması beklenir; eşit olasılıklı bir örnekte kararı değiştirdiği görüldü (SAPMA-1). (iv) Rakip görüntüleri tam çözünürlükte okur; biz, iki merkezî işlemci (CPU) çekirdekli Colab'da JPEG çözmenin veri hattını darboğaza sokması nedeniyle görüntüleri önceden boyutlandırıp önbelleğe aldık. baseline256 ve H01 256, diğer kollar 384 kısa-kenarlı önbellekte koştu. P1, P2 ve pLA kıyaslarında iki kol aynı önbelleği paylaştığından önbellek farkı bu kıyaslara girmez; baseline256 ile 384 kolları arasındaki kıyaslar (rakip protokole göre $+5.46$ ve $+9.11$; B384 $-$ baseline256) önbellek farkını da taşır. 256'dan 384'e geçişin etkisi iç doğrulamada $+1.55$, test'te $-2.08$ puandır ($[-4.08,\,-0.04]$); yön tutarsızdır (Bölüm~\ref{sec:bulgular}). (v) Rakip görüntüleri kırpmadan $224\times224$'e yeniden boyutlandırır; biz RRC (ölçek 0.08--1.0) kullandık. RRC düzenlileştirir, ama küçük kırpmalarda lezyonun bir kısmı kadraj dışında kalabilir. Net etkisi ölçülmedi; iç doğrulamadaki replikasyon değerimizin rakibin bildirdiğinin üstünde olmasına katkı vermiş olabilir (Bölüm~\ref{sec:bulgular}). Tohum değerleri, kütüphane sürümleri, donanım, ön-eğitim ağırlık etiketi ve belirlenimcilik de rakipten farklıdır; etkilerinin küçük olması beklenir, ölçülmedi.
+
+\subsection{Tekrar ve test kilidi}
+Eğitimler Google Colab'da 2026-12-01 ile 2026-12-04 arasında koşuldu. Birincil tekrar üç tohumdur (s0--s2); H01, H05 ve K için s3, s4 farklı oturumda ikincil olarak koşuldu ve yalnız belirtilen yerde ($n=5$) kullanılır. Sanal makinenin kaybolması H09@K s2 koşumunu yarıda kesti; yarım koşum geçersiz sayılıp yeniden yapıldı. Test kilidi 2026-12-04T07:25:30Z'de bir kez açıldı ve 30 test koşumu değerlendirildi; satır sonu uyuşmazlığıyla düşen bir ön-deneme test dosyasına erişmedi. R2, R3, R4 ve R6 kırmızı bayrakları tetiklenmedi; R5'te test ile iç doğrulama kazancı arasındaki fark P1'de $+0.72$, P2'de $+3.20$ puandır (eşik 4 puan; P2'de marj 0.80).
+
+\textbf{SAPMA-1} (ön-kayıtlı kuraldan sapma kaydı). Ön-kayıtlı R1 ölçütü (belirlenimci yeniden üretim) iki GPU denemesinde tutmadı: cuDNN \emph{benchmark} kapalıyken K ve H09-384 birebir yeniden üretildi, ancak baseline256'da bir görüntüde iki sınıfın olasılığı eşit olduğundan fp16 eşitlik çevirmesi kararı değiştirdi; benchmark açıkken sonuçlar belirlenimsizdi. Test öncesinde kullanıcı kararıyla belirlenimci yol seçildi ve R1 yeniden tanımlandı: K ve H09-384 s0 için $|\Delta\mathrm{BAcc}|\le10^{-6}$; baseline256 s0 için argmax farkı olan her örneğin olasılık marjı $<10^{-3}$ ve en çok iki örnek. Güncellenmiş R1 test öncesinde sağlandı; diğer eşikler değişmedi.
+
+
+\section{Bulgular ve Değerlendirme}\label{sec:bulgular}
+
+\subsection{Ana test sonuçları}
+Tablo~\ref{tab:ana-test}'de görüntü-tek kollar arasında en yüksek test BAcc'ı K'dedir (0.724); rakip protokol 0.669, B384 0.649 verir. Metadata'lı kollarda H09@K 0.760, B384-meta 0.697'dir. İkincil satır hariç makro AUC 0.953--0.961 aralığında kalır (K 0.953, B384 0.954). BAcc artışına AUC artışı eşlik etmediğinden fark, ayrışabilirlikten çok karar noktasındaki kaymayla uyumludur.
+
+Birincil karşılaştırmalar Tablo~\ref{tab:karsilastirma}'dedir. P1'de K, B384'ün $+7.53$ puan üzerindedir ($[+5.27,\,+9.89]$; Holm alt sınırı $+4.97$); P2'de H09@K, B384-meta'nın $+6.31$ puan üzerindedir ($[+3.95,\,+8.77]$). İkisi de ön-kayıtlı ölçütü sağladı. Tohum bazlı farklar her iki karşılaştırmada pozitiftir (P1: $+6.76$, $+7.45$, $+8.39$; P2: $+4.60$, $+8.84$, $+5.51$); eşleştirilmiş $t$-testi $p=0.0039$ ve $p=0.039$ verir ($n=3$, düzeltmesiz).
+
+P1 tek başına okunmamalıdır. B384, rakip protokolün 2.08 puan altındadır ($[-4.08,\,-0.04]$), yani P1'in tabanı düşüktür. Rakip protokole göre K farkı $+5.46$ ($[+3.13,\,+7.91]$), H09@K farkı $+9.11$ ($[+6.42,\,+11.89]$) olur. Şekil~\ref{fig:forest} bu farkları pLA kıyaslarıyla aynı eksende gösterir.
+
+\begin{table}[!htbp]
+\centering\small\setlength{\tabcolsep}{3pt}
+\caption{ISIC 2018 resmî test kümesi (1\,512 görüntü), üç tohum ortalaması. Kalın = sütunun en iyisi (ikincil H09-384 hariç).}\label{tab:ana-test}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc}
+\toprule
+Kol & \makecell{Test\\BAcc} & \makecell{İç doğr.\\BAcc} & \makecell{Makro\\AUC} & \makecell{MEL\\duyarlılık} & \makecell{DF\\duyarlılık} \\
+\midrule
+baseline256 (rakip)        & 0.669 $\pm$ 0.016 & 0.696 & 0.954 & 0.571 & 0.500 \\
+B384 (adil rakip)          & 0.649 $\pm$ 0.008 & 0.712 & 0.954 & 0.581 & 0.508 \\
+H01 (LA-kayıp)             & 0.719 $\pm$ 0.009 & 0.757 & 0.955 & 0.634 & 0.727 \\
+H05 (LA, 384 girdi)        & 0.733 $\pm$ 0.012 & 0.772 & 0.960 & 0.643 & 0.667 \\
+K (LA, 384 önbellek, 224)  & 0.724 $\pm$ 0.009 & 0.780 & 0.953 & 0.614 & 0.712 \\
+\midrule
+B384-meta (metadata'lı rakip) & 0.697 $\pm$ 0.017 & 0.772 & \textbf{0.961} & 0.561 & 0.644 \\
+H09@K (K + metadata)       & \textbf{0.760 $\pm$ 0.010} & \textbf{0.803} & 0.957 & \textbf{0.676} & \textbf{0.833} \\
+\midrule
+H09-384 (ikincil, keşif)   & 0.775 $\pm$ 0.027 & 0.828 & 0.966 & 0.731 & 0.788 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+\begin{table}[!htbp]
+\centering\small
+\caption{Tohum-eşleştirilmiş BAcc farkları $\Delta$ (puan) ve sınıf-tabakalı bootstrap \%95 GA ($B=10\,000$). Holm: P1 ve P2 için düzeltmeli alt sınır.}\label{tab:karsilastirma}
+\begin{tabularx}{\textwidth}{l>{\raggedright\arraybackslash}Xcccl}
+\toprule
+Kimlik & Karşılaştırma (V $-$ R) & \makecell{$\Delta$\\{[puan]}} & \makecell{\%95 GA\\{[puan]}} & \makecell{Holm GA alt\\{[puan]}} & Statü \\
+\midrule
+P1        & K $-$ B384                     & $+7.53$ & $[+5.27,\,+9.89]$ & $+4.97$ & birincil \\
+P2        & H09@K $-$ B384-meta            & $+6.31$ & $[+3.95,\,+8.77]$ & $+3.95$ & birincil \\
+RAKIP-K   & K $-$ baseline256              & $+5.46$ & $[+3.13,\,+7.91]$ & -- & ikincil \\
+RAKIP-H09@K & H09@K $-$ baseline256        & $+9.11$ & $[+6.42,\,+11.89]$ & -- & ikincil \\
+\midrule
+PH-K      & K $-$ (B384+pLA)               & $+0.54$ & $[-1.32,\,+2.37]$ & -- & keşif \\
+PH-H09K   & H09@K $-$ (B384-meta+pLA)      & $+0.69$ & $[-1.15,\,+2.52]$ & -- & keşif \\
+PH-meta   & H09@K $-$ (B384+pLA)           & $+4.19$ & $[+1.78,\,+6.65]$ & -- & keşif \\
+PH-B384   & (B384+pLA) $-$ B384            & $+6.99$ & $[+5.19,\,+8.97]$ & -- & keşif \\
+PH-b256   & (baseline256+\allowbreak pLA) $-$ baseline256 & $+5.77$ & $[+4.18,\,+7.44]$ & -- & keşif \\
+\midrule
+I-LA      & H01 $-$ baseline256 (LA, 256)  & $+4.94$ & $[+2.40,\,+7.56]$ & -- & ikincil \\
+I-önbellek & B384 $-$ baseline256 (256$\to$384) & $-2.08$ & $[-4.08,\,-0.04]$ & -- & ikincil \\
+I-kaynak  & K $-$ H01 (önbellek kaynağı)   & $+0.51$ & $[-1.49,\,+2.53]$ & -- & ikincil \\
+I-çözünürlük & H05 $-$ K ($n{=}5$ tohum)       & $+1.02$ & $[-1.24,\,+3.32]$ & -- & ikincil \\
+I-meta224 & H09@K $-$ K                    & $+3.65$ & $[+1.31,\,+6.03]$ & -- & ikincil \\
+I-meta-rakip & B384-meta $-$ B384          & $+4.87$ & $[+2.57,\,+7.13]$ & -- & ikincil \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\input{figures/fig_forest}
+\caption{İkincil ve keşif karşılaştırmalarıyla birlikte test BAcc farkları (puan) ve \%95 bootstrap GA'ları; kesikli çizgi sıfır farkı gösterir.}\label{fig:forest}
+\end{figure}
+
+\subsection{Kazancın kaynağı: eğitimsiz logit ayarı}
+Eğitimsiz pLA, B384'e $+6.99$ puan ekler ($[+5.19,\,+8.97]$); bu P1'in \%92.8'idir (nokta oranı, GA'sız). İç doğrulamada aynı oran \%86.8'dir. K, B384+pLA'nın yalnız $+0.54$ puan üzerindedir ($[-1.32,\,+2.37]$, $p_{\mathrm{boot}}=0.573$). Sıfır fark dışlanamıyor; GA geniş ve $n=3$ olduğundan eşdeğerlik de gösterilmiş değildir. GA üst sınırı P1'in \%31.5'ine denk gelir: eğitim-zamanı LA'ya atfedilebilecek payın bootstrap üst sınırı budur. Metadata'lı ailede de durum aynıdır: H09@K, B384-meta+pLA'ya göre $+0.69$ puandır ($[-1.15,\,+2.52]$). Bu karşılaştırmaların hepsi ön-kayıtsız keşiftir.
+
+Şekil~\ref{fig:ladder}'de her üç kol ailesinde eğitimli-LA ortalaması, eğitimsiz kolun $\pm1$ standart sapma (SD) aralığı içindedir. Eğitimli LA'lı H01 (0.719), eğitimsiz baseline256+pLA'nın (0.727) 0.82 puan altındadır. $\tau$ iç doğrulamada seçildiğinde ($\tau^{*}$: B384 için 1.25, baseline256 için 1.5) CE+pLA kolları test'te 0.730 ve 0.743 verir; K'nin 0.724'ünün altında kalmaz (bu karşılaştırmalar için GA hesaplanmadı). K'ye eklenen pLA iç doğrulamada kazanç getirmedi ($\tau^{*}=0$); test'te $\tau=0.75$'te 0.737'ye çıkıp $\tau=2$'de 0.673'e iner (test'te $\tau$ seçilmedi, betimsel). P1'in büyük bölümü düz CE kolunun karar eşiği düzeltilerek yeniden üretilebildiğinden, $+7.53$ puan bir yöntem üstünlüğü olarak okunmamalıdır.
+
+\begin{figure}[!htbp]
+\centering
+\input{figures/fig_ladder}
+\caption{Kol başına test BAcc (üç tohum ortalaması $\pm$ 1 SD): düz CE, CE + eğitimsiz post-hoc LA ($\tau{=}1$) ve eğitimli LA, üç kol ailesi için.}\label{fig:ladder}
+\end{figure}
+
+\subsection{Sınıf duyarlılığı}
+Tablo~\ref{tab:sinif-recall}'de K, baseline256'ya göre DF'de 0.500'den 0.712'ye, VASC'ta 0.676'dan 0.800'e, BCC'de 0.659'dan 0.717'ye çıkar; NV duyarlılığı 0.927'den 0.845'e düşer. Azınlıktan NV'ye kaçışa bağlı BAcc kaybı 18.08 puandan (baseline256) 7.23'e (K) ve 4.29'a (H09@K) iner. Kazanç, azınlık sınıflarında NV bedeliyle gelmiştir. DF (44) ve VASC (35) destekleri küçüktür; tek görüntü duyarlılığı 2.3 ve 2.9 puan oynatır. Sınıf bazlı değerler betimseldir, GA içermez.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Test kümesinde sınıf bazlı duyarlılık (recall), üç tohum ortalaması; son satır düşük = iyi. Kalın = satırın en iyisi.}\label{tab:sinif-recall}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc}
+\toprule
+Sınıf (test $n$) & baseline256 & B384 & K & H09@K \\
+\midrule
+MEL (171)   & 0.571 & 0.581 & 0.614 & \textbf{0.676} \\
+NV (909)    & 0.927 & \textbf{0.930} & 0.845 & 0.817 \\
+BCC (93)    & 0.659 & 0.674 & \textbf{0.717} & 0.695 \\
+AKIEC (43)  & 0.698 & 0.612 & 0.698 & \textbf{0.752} \\
+BKL (217)   & 0.654 & 0.627 & 0.682 & \textbf{0.711} \\
+DF (44)     & 0.500 & 0.508 & 0.712 & \textbf{0.833} \\
+VASC (35)   & 0.676 & 0.610 & 0.800 & \textbf{0.838} \\
+\midrule
+NV'ye kaçış kaynaklı BAcc kaybı [puan] & 18.08 & 17.31 & 7.23 & \textbf{4.29} \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Metadata kullanan kollar ve test-anı maskeleme}
+Test anında öznitelik gruplarını maskelemek (Tablo~\ref{tab:metadata-maske}) H09@K'yi 0.760'tan 0.750'ye (tümü maskeli) indirir; K 0.724'tür. Maskeleme, H09@K'nin K'ye göre kazancının \%72.4'ünü bırakır; B384-meta için bu oran \%82.9'dur. Tek tek maskelemeler 0.755--0.758 verir. Yalnız test anındaki maskeleme, metadata bilgisini dal eğitiminin temsile etkisinden ayıramaz; metadata'sız ya da karıştırılmış metadata'yla eğitilmiş kontrol kolu yoktur. P2 farkı bu nedenle metadata bilgisine atfedilemez.
+
+\begin{table}[!htbp]
+\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Metadata'lı kolların test BAcc değeri; öznitelik grupları yalnızca test anında maskelendi. Kalın = satırın en iyisi.}\label{tab:metadata-maske}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc}
+\toprule
+Kol & Tam & \makecell{Tümü\\maskeli} & \makecell{Yaş\\maskeli} & \makecell{Cinsiyet\\maskeli} & \makecell{Konum\\maskeli} & \makecell{Görüntü-tek\\referans} \\
+\midrule
+H09@K (referans K)         & \textbf{0.760} & 0.750 & 0.755 & 0.758 & 0.755 & 0.724 \\
+B384-meta (referans B384)  & 0.697 & 0.689 & 0.692 & \textbf{0.700} & 0.695 & 0.649 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Replikasyon ve doğrulama--test uyumu}
+Rakip protokol replikasyon kapısını geçti (Tablo~\ref{tab:replikasyon}): iç doğrulama BAcc'ı $0.696\pm0.007$, literatür aralığı 0.66--0.76 içindedir. Literatür satırları aynı koşulda üretilmemiştir. Codella ve ark.'nın ilk beşi (0.845--0.885) ensemble ve dış veri kullanır; tek modelli sonuçlarımız bunun altındadır ve en iyi sonuç iddiası yapılmaz. Replikasyon değerimiz Karabiyik ve ark.'nın bildirdiği $0.658$'in üstündedir; bunda RRC ve en iyi epoch seçimi (Bölüm~\ref{sec:kurulum}, (ii) ve (v)) payı olabilir, payı ölçülmedi. Tüm kollarda iç doğrulama BAcc'ı test'ten yüksektir (K: 0.780 ve 0.724); K bu doğrulamada seçildiğinden doğrulama değeri iyimsermiş olabilir. Kol sırası yüksek uyum gösterir: Spearman $\rho$, iç doğrulama--test için 0.857, resmî doğrulama--test için 0.952 ($n=8$ kol).
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Rakip protokol replikasyonu ve literatür bağlamı. Literatür satırları aynı koşulda üretilmemiştir, ilgili yayından alınmıştır.}\label{tab:replikasyon}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xc>{\raggedright\arraybackslash}X}
+\toprule
+Kaynak & Koşul & BAcc & Not \\
+\midrule
+Bu çalışma, baseline256 & iç doğrulama (1\,504), $n{=}3$ tohum  & $0.696 \pm 0.007$ & replikasyon kapısı YEŞİL \\
+Bu çalışma, baseline256 & resmî test (1\,512), $n{=}3$ tohum & $0.669 \pm 0.016$ & tek model \\
+Karabiyik ve ark.\ \cite{karabiyik_2026_scefficientnet}, Tab.~4 & B0, düz CE, lezyon-gruplu 5-kat OOF & $0.658 \pm 0.019$ & literatürden alınmıştır \\
+Gessert ve ark.\ \cite{gessert_2018_isic2018}, Tab.~II & DenseNet121, ağırlıksız CE, 5-kat CV & $0.757$ & literatürden alınmıştır \\
+Karabiyik ve ark.\ \cite{karabiyik_2026_scefficientnet}, Tab.~10 & B4, CE+WRS, resmî test, tek model & $0.654 \pm 0.009$ & literatürden alınmıştır \\
+Karabiyik ve ark.\ \cite{karabiyik_2026_scefficientnet}, Tab.~10 & B4, 5-kat ensemble, resmî test & $0.703 \pm 0.008$ & literatürden alınmıştır, ensemble \\
+Codella ve ark.\ \cite{codella_2019_isic2018}, Tab.~2 & resmî test, ilk 5 (ensemble, dış veri) & $0.845$--$0.885$ & yalnız bağlam \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Başarısız denemelerin analizi}
+Ön-kayıtlı döngüde her kart tek bir manipülasyonu ebeveynine karşı iç doğrulamada sınar; test'e kartlar için bakılmadı. Tablo~\ref{tab:basarisiz} sonuçları özetler. H02 (ters-frekans ağırlıklı CE) ve H03 (sınıf-dengeli örnekleme) baseline256'ya göre $+4.74$ ve $+3.47$ puanla kuralı geçti (TUT), ama ebeveyn olmadılar; kural lafzen H02'yi ebeveyn seçerdi. H01'in doğrulama kazancı $+6.09$ puan olup ön-kayıtlı beklenti tavanını aştığından H01 TUT değil İNCELE aldı. İNCELE kontrol listesi sızıntı bulmadan kapanınca H01 ebeveyn yapıldı; bu, ön-kayıtlı ebeveyn kuralından gerekçeli bir sapmadır.
+
+Ön-kayıtlı kuralla elenenler şunlardır. H04 (RandAugment, $+0.74$) küçük artışını son epoch'larda sürdüremedi. H06 (Shades of Gray, $-0.44$) için ön-uçuştaki üstünlük tam eğitimde kayboldu. H07 (kosinüs öğrenme oranı, $-0.71$) 20 epoch'ta seçim gürültüsünü azaltmadı: en iyi epoch $\geq 16$ olan tohum 3'te yalnız 1'dir. H08 (yalnız-geometrik RandAugment) süre kapısına takıldı: geometrik artırma CPU veri hattını darboğaza soktu ve ön-uçuş epoch süresi oranı $1.516\times$ ile eşik $1.5\times$'i aştı; etkinlik ölçülmedi. Yalnız 3 epoch'luk iki tohumlu ön-uçuş vardır (0.709 ve 0.670; H05 ön-uçuşu 0.698 ve 0.677) ve etkinlik kanıtı sayılmaz. H08b ve H10 ön-kayıtlıdır ama askıya alındı: tur 4'te farklı oturumdaki H01 s3 ve s4 koşumları, H01'in ilk üç tohumlu iç doğrulama ortalamasına göre $+1.89$ puan kayma gösterdi; K-ebeveynli kıyas güvenilmez bulundu ve ön-kayıtlı yedek moda (ebeveyn H05) geçilince bu iki kart bırakıldı. Tam protokol koşumu olmadığından hücreleri \texttt{--}'dir. H05'ten sonra görüntü-tek hiçbir kart TUT almadı; metadata'lı H09'un iç doğrulamadaki kazancı aşağıda ayrıca ele alınır. Bu, K'nin taranan alanda en iyi olduğunu göstermez.
+
+K5 aşama-2 ön-uçuşunda (3 epoch) iki metadata'lı kolun kazancı ön-kayıtlı beklenti tavanını aştı. Eşik gevşetilmedi. Sızıntı hipotezi (yasak sütun, doğrulama etiketi) birim denetimleriyle desteklenmedi ama reddedilmedi. Ön-kayıtlı yedek kuyruk (yalnız aşama 3) koşuldu; test tarafında R4 (0.885) yalnız kaba bir üst sınır denetimidir ve küçük ölçekli bir sızıntıyı dışlamaz; sızıntı hipotezi açık kalmaktadır. Bu nedenle metadata'lı kollardaki fark metadata bilgisine atfedilmez: test-anı maskeleme, H09@K'nin K'ye göre kazancının büyük kısmının (\%72.4) metadata yokken de sürdüğünü gösterir. Mekanizma ipucu iç doğrulamadan gelir ve ikincil kol H09-384'ün iç doğrulama verisine dayanır: H09-384'ün H05'e göre iç doğrulama kazancının ($+5.60$ puan) yaklaşık \%75'i DF sınıfındandır ($+4.20$ puan); konum maskelendiğinde DF duyarlılığı üç tohum ortalamasında 0.96'dan 0.80'e iner ($n_{\mathrm{DF}}=17$, tohum başına). Bu düşüş maskeleme yolunun fiilen devrede olduğunu da gösterir. H09@K için yalnız s2 kaydı vardır (0.941'den 0.882'ye). Ön-kayıtlı dış-kaynak alt grubunda (316 görüntü) metadata dalının görüntü-tek eşine göre farkı iki çiftte de küçülür: H09@K $-$ K tüm testte $+3.65$, dış kaynakta $-0.91$ puandır (H09@K 0.681, K 0.690); B384-meta $-$ B384 tüm testte $+4.87$, dış kaynakta $+2.93$ puandır. Bu, metadata--kaynak kısayolu hipoteziyle uyumludur, ama onu kanıtlamaz.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Başarısız veya askıdaki hipotez kartları: iç doğrulama BAcc (tam protokol, $n{=}3$ tohum), ebeveyne göre fark ve mekanizma. -- = tam protokol koşumu yok.}\label{tab:basarisiz}
+\begin{tabularx}{\textwidth}{l>{\raggedright\arraybackslash}Xccc>{\raggedright\arraybackslash}X}
+\toprule
+Kart & Müdahale (ebeveyn) & \makecell{İç doğr.\\BAcc} & \makecell{Ebeveyn\\BAcc} & $\Delta$ [puan] & Mekanizma \\
+\midrule
+H02 & ters-frekans ağırlıklı CE (baseline256)        & 0.743 & 0.696 & $+4.74$ & kuralı geçti, ebeveyn değil \\
+H03 & sınıf-dengeli örnekleme (baseline256)          & 0.731 & 0.696 & $+3.47$ & kuralı geçti, ebeveyn değil \\
+H04 & RandAugment (H01)                              & 0.764 & 0.757 & $+0.74$ & artış son epoch'larda sürmedi \\
+H06 & Shades of Gray, $p{=}6$ (H01)                  & 0.753 & 0.757 & $-0.44$ & ön-uçuş üstünlüğü tam eğitimde kayboldu \\
+H07 & kosinüs öğrenme oranı (H05)                    & 0.765 & 0.772 & $-0.71$ & seçim gürültüsü azalmadı (en iyi epoch $\geq16$: 1/3 tohum) \\
+H08 & yalnız-geometrik RandAugment (H05)             & -- & -- & -- & CPU veri hattı darboğazı (süre oranı $1.516\times$, eşik $1.5\times$) \\
+H08b & geometrik RandAugment, 224 px (K)             & -- & -- & -- & askıda: oturum kayması $+1.89$ puan, K-ebeveynli kıyas güvenilmez \\
+H10 & RRC ölçeği 0.25--1 (K)                         & -- & -- & -- & askıda: H08b ile aynı neden \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\section{Tartışma}\label{sec:tartisma}
+
+\subsection{Bulguların yorumu}
+En tutarlı okuma, K'nin kazancının büyük bölümünün karar eşiğinin kaymasından geldiğidir. Eşitlik~\eqref{eq:la} ile Eşitlik~\eqref{eq:pla} aynı sınıf-önsel ofsetini farklı yerlerde uygular; popülasyon düzeyinde ikisi aynı kurala varır \cite{menon_2021_logitadjust}. Düz CE ile eğitilmiş B384'e yeniden eğitim olmadan uygulanan ofset, P1 farkının büyük bölümünü üretti (Bölüm~\ref{sec:bulgular}) ve K bu kolun yalnız $+0.54$ puan üzerinde kaldı; GA sıfırı içerir. Makro AUC'nin kollar arasında dar bir aralıkta (0.953--0.961) kalması da aynı yöne işaret eder: ayrışabilirlik değişmemiş, karar noktası kaymıştır. Sınıf bazında görünen tablo kaymanın bedelini gösterir: baseline256'ya göre K'de DF ve VASC duyarlılığı yükselirken NV duyarlılığı 0.927'den 0.845'e iner. Bu, maliyet-duyarlı karar kuramının öngördüğü türden bir takastır \cite{elkan_2001_costsensitive,saerens_2002_priors}; temsil ile sınıflayıcının ayrı ele alınabileceği bulgusuyla da uyumludur \cite{kang_2020_decoupling}. Ancak temsilin iki kolda eşdeğer olduğunu doğrudan sınamadık; bu bir mekanizma önerisidir, kanıtlanmış bir ayrıştırma değildir.
+
+Eğitim-zamanı LA'nın eğitimsiz kurala üstünlüğü görülmedi, yokluğu da kanıtlanmadı. Menon ve ark. konveks olmayan ağlarda iki biçimin ayrışabileceğini, deneylerinde ise kayıp biçiminin hafifçe önde olduğunu bildirir \cite{menon_2021_logitadjust}. Bizde K lehine $+0.54$ ve H09@K lehine $+0.69$ puan görülür, ama H01 baseline256+pLA'nın $0.82$ puan altındadır; işaret tutarsızdır ve GA'lar geniştir. Bu yüzden \%31.5'lik üst sınır, eğitim-zamanı LA'ya atfedilebilecek payın bu veriyle bulunabilecek en iyimser değeri olarak okunmalıdır.
+
+\subsection{Literatürle kıyas}
+Metadata dalıyla eğitilmiş kolların görüntü-tek eşlerine göre farkı literatürle aynı yönde değildir. Gessert ve ark. \cite{gessert_2020_effnetmeta} metadata'nın çapraz doğrulamada küçük kazanç getirdiğini, ISIC 2019 resmî testinde ise $-0.2$ puan değiştirdiğini bildirir. Bizde metadata dalıyla eğitilmiş rakip kol, B384'ün $+4.87$ puan ($[+2.57,\,+7.13]$) üzerindedir; maskeleme bu farkın büyük kısmının test anında metadata yokken de sürdüğünü gösterdiğinden fark metadata bilgisine atfedilmez. Literatürdeki ISIC 2019 resmî test sonucuyla görünen çelişki bu yüzden bir metadata etkisi olarak yorumlanmaz; veri seti, ağırlıklı CE kullanımı, eğitim süresi ve değerlendirme düzeni de farklıdır. Mekanizma ipucu ve sızıntı hipotezinin durumu Bölüm~\ref{sec:bulgular}'da ve Tablo~\ref{tab:metadata-maske}'dedir. Metadata'lı ailede de eşik kayması baskındır: B384-meta'ya pLA uygulandığında kazancın $+5.62$ puan olması ve H09@K'nin bu kolun yalnız $+0.69$ puan üzerinde kalması, metadata'lı ailede de büyük payın eşik kaymasında olduğunu gösterir. Metadata dalıyla eğitilmiş H09@K, görüntü-tek B384+pLA'nın $+4.19$ puan ($[+1.78,\,+6.65]$, keşif) üzerindedir; bu fark da aynı gerekçeyle metadata bilgisine atfedilmez.
+
+Çözünürlük sonuçları belirsizdir. B384, rakip protokolün 2.08 puan altındadır; K'nin 384 önbellek kaynağı H01'e göre $+0.51$ puan ($[-1.49,\,+2.53]$), 384 girdi K'ye göre $+1.02$ puan ($[-1.24,\,+3.32]$, $n=5$) verir. Eğitim ve test çözünürlüğü uyumsuzluğu \cite{touvron_2019_fixres} K'nin 224 girdisini açıklayabilir, ancak etkiler sıfırdan ayrılamıyor. Dermoskopide çok-çözünürlüklü çalışmalarda model ve çözünürlük birlikte değiştiğinden \cite{gessert_2020_effnetmeta} ve tıbbi görüntülemede çözünürlüğün etkisi göreve bağlı olduğundan \cite{sabottke_2020_resolution}, bu bulgu da genellenemez.
+
+\subsection{Sınırlılıklar}
+Bulgular tek veri setine (ISIC 2018 Task 3), tek mimariye (EfficientNet-B0), 20 epoch'luk kısa bir rejime ve kol başına üç tohuma dayanır; DF (44) ve VASC (35) test destekleri küçüktür. Bootstrap GA tohum varyansını içermez ve K iç doğrulamada seçildiği için doğrulama sonuçları iyimserdir. Test öncesinde R1 ölçütü SAPMA-1 ile belirlenimci yola göre yeniden tanımlandı (Bölüm~\ref{sec:kurulum}). Eğitimsiz pLA kıyasları ön-kayıtsız keşiftir ve eğitim-zamanı LA yalnız $\tau=1$ ile eğitildi. Metadata'sız ya da karıştırılmış metadata'yla eğitilmiş bir kontrol kolu olmadığından metadata bilgisi dal eğitiminden ayrılamaz ve küçük bir sızıntı dışlanamaz. Nitel hata analizi yapılmadı; sonuçlar klinik karar desteği için kanıt oluşturmaz.
+
+\section{Sonuç}\label{sec:sonuc}
+
+Bu makale, dermoskopik görüntü sınıflandırmasında bildirilen dengeli doğruluk kazançlarının gerçekte nereden geldiğini ayrıştırmayı amaçlamıştır. Problem şudur: ISIC 2018 Task 3 gibi yoğun dengesiz bir görevde düz çapraz entropiyle eğitilen ağ, karar eşiğini çoğunluk sınıfı NV lehine kaydırır. Rakip protokolde NV duyarlılığı 0.927, DF duyarlılığı 0.500'dür. Literatürdeki iyileştirmeler ise kayıp, girdi çözünürlüğü, metadata ve basit bir eşik kaymasının etkilerini çoğunlukla birbirinden ayırmadan raporlar.
+
+Bu amaçla Karabiyik ve ark.'nın düz CE'li EfficientNet-B0 protokolü rakip alınmış, replikasyon kapısından geçirilmiş ve ön-kayıtlı, tek-değişkenli bir hipotez döngüsüyle iyileştirilmeye çalışılmıştır. Her müdahale, koşumdan önce yazılmış beklenti ve öldürme kuralıyla sınanmıştır. Döngünün kolları arasından iç doğrulamada seçilen K (eğitim-zamanı logit-ayarlı kayıp, 384 piksel önbellek kaynağı, 224 piksel eğitim girdisi), iki kolla eşleştirilmiştir: aynı önbellekle eğitilmiş rakip (B384) ve aynı sınıf-önsel ofsetinin yeniden eğitim olmadan rakibin çıktısına uygulandığı eğitimsiz logit ayarı (pLA). Resmî test kümesi (1\,512 görüntü) yalnız bir kez açılmış; 30 test koşumu üç tohumla değerlendirilmiş ve farklar sınıf-tabakalı bootstrap güven aralıklarıyla ($B=10\,000$, Holm $m=2$) raporlanmıştır.
+
+Temel bulgular üç noktada toplanır. Birincisi, K, B384'e göre test BAcc'ını $+7.53$ puan ($[+5.27,\,+9.89]$) artırır; rakip protokol uygulamamıza göre fark $+5.46$ puandır. İkincisi, bu kazancın \%92.8'i yeniden eğitim gerektirmeyen pLA ile elde edilir (Şekil~\ref{fig:hero}). K, B384+pLA'nın yalnız $+0.54$ puan ($[-1.32,\,+2.37]$) üzerinde kalır. Kazanç ağırlıkla azınlık sınıflarının duyarlılığındaki artıştan gelir ve NV duyarlılığındaki düşüşle ödenir. Üçüncüsü, metadata kullanan H09@K, metadata'lı rakibe göre $+6.31$ puan ($[+3.95,\,+8.77]$) kazanır, ancak eşleştirilmiş pLA kolunun yalnız $+0.69$ puan ($[-1.15,\,+2.52]$) üzerindedir. Test-anı maskeleme deneyi (\%72.4 korunum) metadata bilgisini dal eğitiminden ayırmaya yetmez.
+
+Çalışmanın katkısı, bildirilen kazancın büyük bölümünün karar eşiği kaymasıyla açıklanabildiğini düşündüren, eğitimsiz eşik kontrollü eşleştirilmiş bir karşılaştırma protokolüdür. Bu bulgu, dengesizlik yöntemlerinin yalnız düz CE'li rakibe karşı değil, aynı koşulda pLA uygulanmış rakibe karşı da raporlanması gerektiğini düşündürür. pLA kıyaslarının ön-kayıtsız keşif olduğu ve bulguların tek veri seti, tek mimari ve üç tohuma dayandığı akılda tutulmalıdır; sonuçlar klinik bir iddia taşımaz.
+
+\subsection{Gelecek Çalışmalar}
+Bölüm~\ref{sec:tartisma}'deki sınırlılıklardan dört uzantı çıkar: eğitim-zamanı logit ayarının $\tau\ne1$ ile eğitilmesi, metadata'sız ya da karıştırılmış metadata'lı bir kontrol kolu, en az beş tohum ve eşik kayması yorumunun nitel hata analiziyle sınanması.
+
+\backmatter
+
+\section*{Beyanlar}
+
+\bmhead{Fon desteği}
+Bu çalışma herhangi bir kamu, ticari veya kâr amacı gütmeyen kuruluştan özel bir fon/hibe desteği almamıştır.
+
+\bmhead{Çıkar çatışması}
+Yazarlar çıkar çatışması bulunmadığını beyan eder.
+
+\bmhead{Veri erişimi}
+Kullanılan ISIC 2018 Task 3 verisi kamuya açıktır (CC-BY-NC) \cite{isic_2018_challengedata,tschandl_2018_ham10000}.
+
+\bmhead{Kod erişimi}
+% Kullanıcı daha sonra dolduracak.
+
+\bmhead{ORCID}
+Esmanur Paşaoğlu: \href{https://orcid.org/0009-0003-4251-3576}{0009-0003-4251-3576}; İlker Yoncacı: \href{https://orcid.org/0009-0005-4263-9632}{0009-0005-4263-9632}.
+
+\bmhead{Yazar katkıları}
+İ. Yoncacı çalışmayı tasarladı; E. Paşaoğlu deneyleri yürüttü, analizleri yaptı ve metni yazdı. İ. Yoncacı çalışmaya danışmanlık yaptı ve metni eleştirel olarak gözden geçirdi. Tüm yazarlar son metni okuyup onayladı.
+
+\bmhead{Yapay zekâ beyanı}
+Bu makalenin hazırlanmasında; dil ve anlatım bütünlüğünün iyileştirilmesi amacıyla yapay zekâ araçlarından sınırlı destek alınmıştır. Çalışmaya ait kodların oluşturulmasında yapay zekâ araçlarından yardım alınmış olmakla birlikte, tüm kodlar yazarlar tarafından geliştirilip uyarlanmış ve tamamı yazarlar tarafından doğrulanarak onaylanmıştır. Çalışmanın bilimsel içeriği, analizi ve özgün katkısı tamamen yazarlara aittir; yazarlar içeriğin tüm sorumluluğunu üstlenir.
+
+\bmhead{Etik onay, katılım ve yayın onayı}
+Uygulanamaz.
+
+\bibliography{references}
+
+\end{document}

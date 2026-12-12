@@ -1,0 +1,47 @@
+% Veri: figures/data/fig_forest.dat (figures/scripts/fig_forest.py ile DWS/sonuclar CSV'lerinden uretilir)
+% Kanit: CMP.P1/P2/RAKIP-K/RAKIP-H09@K/I-onbellek, PH.K-B384pLA, PH.H09K-B384metapLA
+% Ortak palet: renkLA (birincil), renkNotr (ikincil), renkPLA (eğitimsiz LA keşfi), renkCE (önbellek etkisi).
+\providecolor{renkLA}{RGB}{0,84,159}
+\providecolor{renkPLA}{RGB}{214,118,20}
+\providecolor{renkCE}{RGB}{115,115,115}
+\providecolor{renkNotr}{RGB}{30,30,30}
+\pgfplotsset{forestgrp/.style n args={3}{
+  only marks, mark=#2, mark size=2.6pt, color=#1,
+  error bars/.cd, x dir=both, x explicit, error bar style={line width=1.6pt, color=#1},
+  /pgfplots/y filter/.expression={\thisrow{gc}==#3 ? y : nan}}}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.56\textwidth, height=7.2cm,
+  xlabel={Test BAcc farkı (puan) ve \%95 bootstrap GA},
+  xmin=-6, xmax=13, ymin=0.4, ymax=7.6,
+  ytick={1,2,3,4,5,6,7},
+  yticklabels={
+    {B384 $-$ baseline256},
+    {H09@K $-$ (B384-meta + pLA)},
+    {K $-$ (B384 + pLA)},
+    {H09@K $-$ baseline256},
+    {K $-$ baseline256},
+    {H09@K $-$ B384-meta (P2)},
+    {K $-$ B384 (P1)}},
+  yticklabel style={font=\small, align=right},
+  xticklabel style={font=\small}, xlabel style={font=\small},
+  xmajorgrids=true, grid style={gray!22},
+  axis line style={gray!60}, tick style={gray!60},
+  legend style={at={(0.5,-0.2)}, anchor=north, legend columns=2, font=\small, draw=none, /tikz/every even column/.append style={column sep=14pt}, legend cell align=left},
+]
+\addplot[forestgrp={renkLA}{*}{1}] table[x expr=\thisrow{delta}*100, y=y,
+  x error plus expr=(\thisrow{hi}-\thisrow{delta})*100,
+  x error minus expr=(\thisrow{delta}-\thisrow{lo})*100] {figures/data/fig_forest.dat};
+\addplot[forestgrp={renkNotr}{square*}{2}] table[x expr=\thisrow{delta}*100, y=y,
+  x error plus expr=(\thisrow{hi}-\thisrow{delta})*100,
+  x error minus expr=(\thisrow{delta}-\thisrow{lo})*100] {figures/data/fig_forest.dat};
+\addplot[forestgrp={renkPLA}{triangle*}{3}] table[x expr=\thisrow{delta}*100, y=y,
+  x error plus expr=(\thisrow{hi}-\thisrow{delta})*100,
+  x error minus expr=(\thisrow{delta}-\thisrow{lo})*100] {figures/data/fig_forest.dat};
+\addplot[forestgrp={renkCE}{diamond*}{4}] table[x expr=\thisrow{delta}*100, y=y,
+  x error plus expr=(\thisrow{hi}-\thisrow{delta})*100,
+  x error minus expr=(\thisrow{delta}-\thisrow{lo})*100] {figures/data/fig_forest.dat};
+\addplot[renkNotr, line width=0.9pt, forget plot] coordinates {(0,0.4) (0,7.6)};
+\legend{Birincil (Holm{,} $m{=}2$), İkincil (rakip protokol), Eğitimsiz LA (keşif), Önbellek çözünürlüğü etkisi}
+\end{axis}
+\end{tikzpicture}
