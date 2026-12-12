@@ -60,7 +60,7 @@ Literatür bu kaymayı farklı noktalardan ele alır: yeniden örnekleme, yenide
 
 Bu makale, Karabiyik ve ark.'nın \cite{karabiyik_2026_scefficientnet} düz CE'li EfficientNet-B0 protokolünü rakip alır ve onu tek-değişkenli, ön-kayıtlı bir manipülasyon döngüsüyle iyileştirmeye çalışır. Test öncesinde seçilen yapılandırma (K), LA kaybı, 384 piksel kısa-kenarlı önbellek kaynağı ve 224 piksel eğitim girdisinden oluşur; K, döngünün hipotez zincirinin ucu değil, iç doğrulama BAcc'ı ve süre gerekçesiyle seçilen bir ablasyondur (Bölüm~\ref{sec:yontem}) ve bir yöntem önerisi değildir. K'yi aynı önbellekle eğitilmiş rakibe (B384) göre, metadata kullanan hâlini (H09@K) metadata'lı rakibe (B384-meta) göre ölçeriz. K'nin kazancını ayrıca B384'e eğitimsiz pLA uygulanarak elde edilen sonuçla karşılaştırırız. Amaç, kazancın ne kadarının kayba, ne kadarının karar eşiğinin kaymasına ait olduğunu göstermektir. Şekil~\ref{fig:hero} ana bulguyu özetler: eğitimli LA'nın kazancının neredeyse tamamı, aynı ofsetin yeniden eğitim olmadan uygulanmasıyla da elde edilir.
 
-\begin{figure}[!htbp]
+\begin{figure}[!tp]
 \centering
 \input{figures/fig_hero}
 \caption{Ana bulgu: B384'e göre test BAcc kazancının ayrıştırılması (resmî test, 1\,512 görüntü; üç tohum; \%95 sınıf-tabakalı bootstrap GA). Eğitimli LA'nın kazancının \%92.8'i, aynı ofsetin yeniden eğitim olmadan uygulanmasıyla (pLA) da elde edilir; iki kolun farkının GA'sı sıfırı kapsar. pLA kıyasları ön-kayıtsız keşiftir.}\label{fig:hero}
@@ -172,7 +172,7 @@ Birincil karşılaştırmalar Tablo~\ref{tab:karsilastirma}'dedir. P1'de K, B384
 
 P1 tek başına okunmamalıdır. B384, rakip protokolün 2.08 puan altındadır ($[-4.08,\,-0.04]$), yani P1'in tabanı düşüktür. Rakip protokole göre K farkı $+5.46$ ($[+3.13,\,+7.91]$), H09@K farkı $+9.11$ ($[+6.42,\,+11.89]$) olur. Şekil~\ref{fig:forest} bu farkları pLA kıyaslarıyla aynı eksende gösterir.
 
-\begin{table}[!htbp]
+\begin{table}[!tp]
 \centering\small\setlength{\tabcolsep}{3pt}
 \caption{ISIC 2018 resmî test kümesi (1\,512 görüntü), üç tohum ortalaması. Kalın = sütunun en iyisi (ikincil H09-384 hariç).}\label{tab:ana-test}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc}
@@ -192,35 +192,40 @@ H09-384 (ikincil, keşif)   & 0.775 $\pm$ 0.027 & 0.828 & 0.966 & 0.731 & 0.788 
 \bottomrule
 \end{tabular*}
 \end{table}
-\begin{table}[!htbp]
-\centering\small
-\caption{Tohum-eşleştirilmiş BAcc farkları $\Delta$ (puan) ve sınıf-tabakalı bootstrap \%95 GA ($B=10\,000$). Holm: P1 ve P2 için düzeltmeli alt sınır.}\label{tab:karsilastirma}
-\begin{tabularx}{\textwidth}{l>{\raggedright\arraybackslash}Xcccl}
+\begin{table}[!tp]
+\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Tohum-eşleştirilmiş test BAcc farkları $\Delta$ (puan) ve sınıf-tabakalı bootstrap \%95 GA ($B=10\,000$). Holm-düzeltilmiş alt sınır yalnız birincil kıyaslar için verilir.}\label{tab:karsilastirma}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrcc@{}}
 \toprule
-Kimlik & Karşılaştırma (V $-$ R) & \makecell{$\Delta$\\{[puan]}} & \makecell{\%95 GA\\{[puan]}} & \makecell{Holm GA alt\\{[puan]}} & Statü \\
+Kimlik & Karşılaştırma ($V - R$) & $\Delta$ & \%95 GA & \makecell{Holm\\alt sınır} \\
 \midrule
-P1        & K $-$ B384                     & $+7.53$ & $[+5.27,\,+9.89]$ & $+4.97$ & birincil \\
-P2        & H09@K $-$ B384-meta            & $+6.31$ & $[+3.95,\,+8.77]$ & $+3.95$ & birincil \\
-RAKIP-K   & K $-$ baseline256              & $+5.46$ & $[+3.13,\,+7.91]$ & -- & ikincil \\
-RAKIP-H09@K & H09@K $-$ baseline256        & $+9.11$ & $[+6.42,\,+11.89]$ & -- & ikincil \\
-\midrule
-PH-K      & K $-$ (B384+pLA)               & $+0.54$ & $[-1.32,\,+2.37]$ & -- & keşif \\
-PH-H09K   & H09@K $-$ (B384-meta+pLA)      & $+0.69$ & $[-1.15,\,+2.52]$ & -- & keşif \\
-PH-meta   & H09@K $-$ (B384+pLA)           & $+4.19$ & $[+1.78,\,+6.65]$ & -- & keşif \\
-PH-B384   & (B384+pLA) $-$ B384            & $+6.99$ & $[+5.19,\,+8.97]$ & -- & keşif \\
-PH-b256   & (baseline256+\allowbreak pLA) $-$ baseline256 & $+5.77$ & $[+4.18,\,+7.44]$ & -- & keşif \\
-\midrule
-I-LA      & H01 $-$ baseline256 (LA, 256)  & $+4.94$ & $[+2.40,\,+7.56]$ & -- & ikincil \\
-I-önbellek & B384 $-$ baseline256 (256$\to$384) & $-2.08$ & $[-4.08,\,-0.04]$ & -- & ikincil \\
-I-kaynak  & K $-$ H01 (önbellek kaynağı)   & $+0.51$ & $[-1.49,\,+2.53]$ & -- & ikincil \\
-I-çözünürlük & H05 $-$ K ($n{=}5$ tohum)       & $+1.02$ & $[-1.24,\,+3.32]$ & -- & ikincil \\
-I-meta224 & H09@K $-$ K                    & $+3.65$ & $[+1.31,\,+6.03]$ & -- & ikincil \\
-I-meta-rakip & B384-meta $-$ B384          & $+4.87$ & $[+2.57,\,+7.13]$ & -- & ikincil \\
+\multicolumn{5}{@{}l}{\textit{Birincil (Holm, $m=2$)}} \\
+P1           & K $-$ B384                           & $+7.53$ & $[+5.27,\,+9.89]$  & $+4.97$ \\
+P2           & H09@K $-$ B384-meta                  & $+6.31$ & $[+3.95,\,+8.77]$  & $+3.95$ \\
+\addlinespace
+\multicolumn{5}{@{}l}{\textit{İkincil: rakip protokol (önbellek farkı dahil)}} \\
+RAKIP-K      & K $-$ baseline256                    & $+5.46$ & $[+3.13,\,+7.91]$  & -- \\
+RAKIP-H09@K  & H09@K $-$ baseline256                & $+9.11$ & $[+6.42,\,+11.89]$ & -- \\
+\addlinespace
+\multicolumn{5}{@{}l}{\textit{Keşif: eğitimsiz logit ayarı (test sonrası)}} \\
+PH-K         & K $-$ (B384 + pLA)                   & $+0.54$ & $[-1.32,\,+2.37]$  & -- \\
+PH-H09K      & H09@K $-$ (B384-meta + pLA)          & $+0.69$ & $[-1.15,\,+2.52]$  & -- \\
+PH-meta      & H09@K $-$ (B384 + pLA)               & $+4.19$ & $[+1.78,\,+6.65]$  & -- \\
+PH-B384      & (B384 + pLA) $-$ B384                & $+6.99$ & $[+5.19,\,+8.97]$  & -- \\
+PH-b256      & (baseline256 + pLA) $-$ baseline256  & $+5.77$ & $[+4.18,\,+7.44]$  & -- \\
+\addlinespace
+\multicolumn{5}{@{}l}{\textit{İkincil: ablasyon}} \\
+I-LA         & H01 $-$ baseline256 (LA, 256)        & $+4.94$ & $[+2.40,\,+7.56]$  & -- \\
+I-önbellek   & B384 $-$ baseline256 (256$\to$384)   & $-2.08$ & $[-4.08,\,-0.04]$  & -- \\
+I-kaynak     & K $-$ H01 (önbellek kaynağı)         & $+0.51$ & $[-1.49,\,+2.53]$  & -- \\
+I-çözünürlük & H05 $-$ K ($n{=}5$ tohum)            & $+1.02$ & $[-1.24,\,+3.32]$  & -- \\
+I-meta224    & H09@K $-$ K                          & $+3.65$ & $[+1.31,\,+6.03]$  & -- \\
+I-meta-rakip & B384-meta $-$ B384                   & $+4.87$ & $[+2.57,\,+7.13]$  & -- \\
 \bottomrule
-\end{tabularx}
+\end{tabular*}
 \end{table}
 
-\begin{figure}[!htbp]
+\begin{figure}[!tp]
 \centering
 \input{figures/fig_forest}
 \caption{İkincil ve keşif karşılaştırmalarıyla birlikte test BAcc farkları (puan) ve \%95 bootstrap GA'ları; kesikli çizgi sıfır farkı gösterir.}\label{fig:forest}
@@ -231,7 +236,7 @@ Eğitimsiz pLA, B384'e $+6.99$ puan ekler ($[+5.19,\,+8.97]$); bu P1'in \%92.8'i
 
 Şekil~\ref{fig:ladder}'de her üç kol ailesinde eğitimli-LA ortalaması, eğitimsiz kolun $\pm1$ standart sapma (SD) aralığı içindedir. Eğitimli LA'lı H01 (0.719), eğitimsiz baseline256+pLA'nın (0.727) 0.82 puan altındadır. $\tau$ iç doğrulamada seçildiğinde ($\tau^{*}$: B384 için 1.25, baseline256 için 1.5) CE+pLA kolları test'te 0.730 ve 0.743 verir; K'nin 0.724'ünün altında kalmaz (bu karşılaştırmalar için GA hesaplanmadı). K'ye eklenen pLA iç doğrulamada kazanç getirmedi ($\tau^{*}=0$); test'te $\tau=0.75$'te 0.737'ye çıkıp $\tau=2$'de 0.673'e iner (test'te $\tau$ seçilmedi, betimsel). P1'in büyük bölümü düz CE kolunun karar eşiği düzeltilerek yeniden üretilebildiğinden, $+7.53$ puan bir yöntem üstünlüğü olarak okunmamalıdır.
 
-\begin{figure}[!htbp]
+\begin{figure}[!tp]
 \centering
 \input{figures/fig_ladder}
 \caption{Kol başına test BAcc (üç tohum ortalaması $\pm$ 1 SD): düz CE, CE + eğitimsiz post-hoc LA ($\tau{=}1$) ve eğitimli LA, üç kol ailesi için.}\label{fig:ladder}
@@ -240,7 +245,7 @@ Eğitimsiz pLA, B384'e $+6.99$ puan ekler ($[+5.19,\,+8.97]$); bu P1'in \%92.8'i
 \subsection{Sınıf duyarlılığı}
 Tablo~\ref{tab:sinif-recall}'de K, baseline256'ya göre DF'de 0.500'den 0.712'ye, VASC'ta 0.676'dan 0.800'e, BCC'de 0.659'dan 0.717'ye çıkar; NV duyarlılığı 0.927'den 0.845'e düşer. Azınlıktan NV'ye kaçışa bağlı BAcc kaybı 18.08 puandan (baseline256) 7.23'e (K) ve 4.29'a (H09@K) iner. Kazanç, azınlık sınıflarında NV bedeliyle gelmiştir. DF (44) ve VASC (35) destekleri küçüktür; tek görüntü duyarlılığı 2.3 ve 2.9 puan oynatır. Sınıf bazlı değerler betimseldir, GA içermez.
 
-\begin{table}[!htbp]
+\begin{table}[!tp]
 \centering\small
 \caption{Test kümesinde sınıf bazlı duyarlılık (recall), üç tohum ortalaması; son satır düşük = iyi. Kalın = satırın en iyisi.}\label{tab:sinif-recall}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc}
@@ -263,7 +268,7 @@ NV'ye kaçış kaynaklı BAcc kaybı [puan] & 18.08 & 17.31 & 7.23 & \textbf{4.2
 \subsection{Metadata kullanan kollar ve test-anı maskeleme}
 Test anında öznitelik gruplarını maskelemek (Tablo~\ref{tab:metadata-maske}) H09@K'yi 0.760'tan 0.750'ye (tümü maskeli) indirir; K 0.724'tür. Maskeleme, H09@K'nin K'ye göre kazancının \%72.4'ünü bırakır; B384-meta için bu oran \%82.9'dur. Tek tek maskelemeler 0.755--0.758 verir. Yalnız test anındaki maskeleme, metadata bilgisini dal eğitiminin temsile etkisinden ayıramaz; metadata'sız ya da karıştırılmış metadata'yla eğitilmiş kontrol kolu yoktur. P2 farkı bu nedenle metadata bilgisine atfedilemez.
 
-\begin{table}[!htbp]
+\begin{table}[!tp]
 \centering\small\setlength{\tabcolsep}{3pt}
 \caption{Metadata'lı kolların test BAcc değeri; öznitelik grupları yalnızca test anında maskelendi. Kalın = satırın en iyisi.}\label{tab:metadata-maske}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc}
@@ -279,20 +284,23 @@ B384-meta (referans B384)  & 0.697 & 0.689 & 0.692 & \textbf{0.700} & 0.695 & 0.
 \subsection{Replikasyon ve doğrulama--test uyumu}
 Rakip protokol replikasyon kapısını geçti (Tablo~\ref{tab:replikasyon}): iç doğrulama BAcc'ı $0.696\pm0.007$, literatür aralığı 0.66--0.76 içindedir. Literatür satırları aynı koşulda üretilmemiştir. Codella ve ark.'nın ilk beşi (0.845--0.885) ensemble ve dış veri kullanır; tek modelli sonuçlarımız bunun altındadır ve en iyi sonuç iddiası yapılmaz. Replikasyon değerimiz Karabiyik ve ark.'nın bildirdiği $0.658$'in üstündedir; bunda RRC ve en iyi epoch seçimi (Bölüm~\ref{sec:kurulum}, (ii) ve (v)) payı olabilir, payı ölçülmedi. Tüm kollarda iç doğrulama BAcc'ı test'ten yüksektir (K: 0.780 ve 0.724); K bu doğrulamada seçildiğinden doğrulama değeri iyimsermiş olabilir. Kol sırası yüksek uyum gösterir: Spearman $\rho$, iç doğrulama--test için 0.857, resmî doğrulama--test için 0.952 ($n=8$ kol).
 
-\begin{table}[!htbp]
-\centering\small
+\begin{table}[!tp]
+\centering\small\setlength{\tabcolsep}{4pt}
 \caption{Rakip protokol replikasyonu ve literatür bağlamı. Literatür satırları aynı koşulda üretilmemiştir, ilgili yayından alınmıştır.}\label{tab:replikasyon}
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xc>{\raggedright\arraybackslash}X}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}Xc@{}}
 \toprule
-Kaynak & Koşul & BAcc & Not \\
+Kaynak & Koşul & BAcc \\
 \midrule
-Bu çalışma, baseline256 & iç doğrulama (1\,504), $n{=}3$ tohum  & $0.696 \pm 0.007$ & replikasyon kapısı YEŞİL \\
-Bu çalışma, baseline256 & resmî test (1\,512), $n{=}3$ tohum & $0.669 \pm 0.016$ & tek model \\
-Karabiyik ve ark.\ \cite{karabiyik_2026_scefficientnet}, Tab.~4 & B0, düz CE, lezyon-gruplu 5-kat OOF & $0.658 \pm 0.019$ & literatürden alınmıştır \\
-Gessert ve ark.\ \cite{gessert_2018_isic2018}, Tab.~II & DenseNet121, ağırlıksız CE, 5-kat CV & $0.757$ & literatürden alınmıştır \\
-Karabiyik ve ark.\ \cite{karabiyik_2026_scefficientnet}, Tab.~10 & B4, CE+WRS, resmî test, tek model & $0.654 \pm 0.009$ & literatürden alınmıştır \\
-Karabiyik ve ark.\ \cite{karabiyik_2026_scefficientnet}, Tab.~10 & B4, 5-kat ensemble, resmî test & $0.703 \pm 0.008$ & literatürden alınmıştır, ensemble \\
-Codella ve ark.\ \cite{codella_2019_isic2018}, Tab.~2 & resmî test, ilk 5 (ensemble, dış veri) & $0.845$--$0.885$ & yalnız bağlam \\
+\multicolumn{3}{@{}l}{\textit{Bu çalışma: baseline256 (rakip protokol uygulaması)}} \\
+İç doğrulama & 1\,504 görüntü, 3 tohum; replikasyon: YEŞİL & $0.696 \pm 0.007$ \\
+Resmî test   & 1\,512 görüntü, 3 tohum; tek model              & $0.669 \pm 0.016$ \\
+\addlinespace
+\multicolumn{3}{@{}l}{\textit{Literatür}} \\
+Karabiyik ve ark.\ \cite{karabiyik_2026_scefficientnet}, Tab.~4  & B0, düz CE, lezyon-gruplu 5-kat OOF    & $0.658 \pm 0.019$ \\
+Gessert ve ark.\ \cite{gessert_2018_isic2018}, Tab.~II           & DenseNet121, ağırlıksız CE, 5-kat CV   & $0.757$ \\
+Karabiyik ve ark.\ \cite{karabiyik_2026_scefficientnet}, Tab.~10 & B4, CE+WRS, resmî test, tek model      & $0.654 \pm 0.009$ \\
+Karabiyik ve ark.\ \cite{karabiyik_2026_scefficientnet}, Tab.~10 & B4, 5-kat ensemble, resmî test         & $0.703 \pm 0.008$ \\
+Codella ve ark.\ \cite{codella_2019_isic2018}, Tab.~2            & Resmî test, ilk 5; ensemble, dış veri & $0.845$--$0.885$ \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -304,12 +312,12 @@ Codella ve ark.\ \cite{codella_2019_isic2018}, Tab.~2 & resmî test, ilk 5 (ense
 
 K5 aşama-2 ön-uçuşunda (3 epoch) iki metadata'lı kolun kazancı ön-kayıtlı beklenti tavanını aştı. Eşik gevşetilmedi. Sızıntı hipotezi (yasak sütun, doğrulama etiketi) birim denetimleriyle desteklenmedi ama reddedilmedi. Ön-kayıtlı yedek kuyruk (yalnız aşama 3) koşuldu; test tarafında R4 (0.885) yalnız kaba bir üst sınır denetimidir ve küçük ölçekli bir sızıntıyı dışlamaz; sızıntı hipotezi açık kalmaktadır. Bu nedenle metadata'lı kollardaki fark metadata bilgisine atfedilmez: test-anı maskeleme, H09@K'nin K'ye göre kazancının büyük kısmının (\%72.4) metadata yokken de sürdüğünü gösterir. Mekanizma ipucu iç doğrulamadan gelir ve ikincil kol H09-384'ün iç doğrulama verisine dayanır: H09-384'ün H05'e göre iç doğrulama kazancının ($+5.60$ puan) yaklaşık \%75'i DF sınıfındandır ($+4.20$ puan); konum maskelendiğinde DF duyarlılığı üç tohum ortalamasında 0.96'dan 0.80'e iner ($n_{\mathrm{DF}}=17$, tohum başına). Bu düşüş maskeleme yolunun fiilen devrede olduğunu da gösterir. H09@K için yalnız s2 kaydı vardır (0.941'den 0.882'ye). Ön-kayıtlı dış-kaynak alt grubunda (316 görüntü) metadata dalının görüntü-tek eşine göre farkı iki çiftte de küçülür: H09@K $-$ K tüm testte $+3.65$, dış kaynakta $-0.91$ puandır (H09@K 0.681, K 0.690); B384-meta $-$ B384 tüm testte $+4.87$, dış kaynakta $+2.93$ puandır. Bu, metadata--kaynak kısayolu hipoteziyle uyumludur, ama onu kanıtlamaz.
 
-\begin{table}[!htbp]
-\centering\small
+\begin{table}[!tp]
+\centering\small\setlength{\tabcolsep}{4pt}
 \caption{Başarısız veya askıdaki hipotez kartları: iç doğrulama BAcc (tam protokol, $n{=}3$ tohum), ebeveyne göre fark ve mekanizma. -- = tam protokol koşumu yok.}\label{tab:basarisiz}
-\begin{tabularx}{\textwidth}{l>{\raggedright\arraybackslash}Xccc>{\raggedright\arraybackslash}X}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}Xccr>{\raggedright\arraybackslash}X@{}}
 \toprule
-Kart & Müdahale (ebeveyn) & \makecell{İç doğr.\\BAcc} & \makecell{Ebeveyn\\BAcc} & $\Delta$ [puan] & Mekanizma \\
+Kart & Müdahale (ebeveyn) & \makecell{İç doğr.\\BAcc} & \makecell{Ebeveyn\\BAcc} & \makecell{$\Delta$\\{[puan]}} & Mekanizma \\
 \midrule
 H02 & ters-frekans ağırlıklı CE (baseline256)        & 0.743 & 0.696 & $+4.74$ & kuralı geçti, ebeveyn değil \\
 H03 & sınıf-dengeli örnekleme (baseline256)          & 0.731 & 0.696 & $+3.47$ & kuralı geçti, ebeveyn değil \\
